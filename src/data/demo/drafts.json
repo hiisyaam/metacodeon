@@ -1,0 +1,227 @@
+{
+  "summary": {
+    "open": 4,
+    "invoiced": 3,
+    "value": 822
+  },
+  "items": [
+    {
+      "id": "D-1042",
+      "customerId": "c-theo",
+      "customer": "Theo Janssen",
+      "created": "2026-09-05T11:40:00",
+      "createdBy": "u-lena",
+      "status": "open",
+      "items": 2,
+      "total": 164,
+      "lines": [
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 1,
+          "price": 120
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 1,
+          "price": 44
+        }
+      ],
+      "note": "Wholesale sample set"
+    },
+    {
+      "id": "D-1043",
+      "customerId": "c-yara",
+      "customer": "Yara Haddad",
+      "created": "2026-09-05T09:15:00",
+      "createdBy": "u-iris",
+      "status": "open",
+      "items": 2,
+      "total": 50,
+      "lines": [
+        {
+          "productId": "SS-1016",
+          "name": "Enamel plant mister",
+          "qty": 1,
+          "price": 32
+        },
+        {
+          "productId": "SS-1013",
+          "name": "Wool felt coasters, set of 4",
+          "qty": 1,
+          "price": 18
+        }
+      ],
+      "note": "Gift for a wedding, ship by the 12th"
+    },
+    {
+      "id": "D-1044",
+      "customerId": "c-owen",
+      "customer": "Owen Gallagher",
+      "created": "2026-09-04T16:20:00",
+      "createdBy": "u-omar",
+      "status": "invoiced",
+      "items": 5,
+      "total": 150,
+      "lines": [
+        {
+          "productId": "SS-1016",
+          "name": "Enamel plant mister",
+          "qty": 2,
+          "price": 32
+        },
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        },
+        {
+          "productId": "SS-1011",
+          "name": "Soy candle, cedar",
+          "qty": 2,
+          "price": 26
+        }
+      ],
+      "note": "Replacement after breakage"
+    },
+    {
+      "id": "D-1045",
+      "customerId": "c-greta",
+      "customer": "Greta Lindgren",
+      "created": "2026-09-04T10:05:00",
+      "createdBy": "u-lena",
+      "status": "open",
+      "items": 3,
+      "total": 114,
+      "lines": [
+        {
+          "productId": "SS-1009",
+          "name": "Oak serving board",
+          "qty": 1,
+          "price": 56
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-1046",
+      "customerId": "c-ines",
+      "customer": "Ines Carvalho",
+      "created": "2026-09-03T14:30:00",
+      "createdBy": "u-iris",
+      "status": "invoiced",
+      "items": 3,
+      "total": 94,
+      "lines": [
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 1,
+          "price": 36
+        },
+        {
+          "productId": "SS-1007",
+          "name": "Linen napkins, set of 6",
+          "qty": 1,
+          "price": 38
+        },
+        {
+          "productId": "SS-1015",
+          "name": "Paper desk calendar 2027",
+          "qty": 1,
+          "price": 20
+        }
+      ],
+      "note": "Studio pickup on Saturday"
+    },
+    {
+      "id": "D-1047",
+      "customerId": "c-zoe",
+      "customer": "Zoe Whitfield",
+      "created": "2026-08-26T09:00:00",
+      "createdBy": "u-lena",
+      "status": "expired",
+      "items": 3,
+      "total": 204,
+      "lines": [
+        {
+          "productId": "SS-1020",
+          "name": "Wool throw, charcoal",
+          "qty": 1,
+          "price": 120
+        },
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 2,
+          "price": 42
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-1048",
+      "customerId": "c-nia",
+      "customer": "Nia Campbell",
+      "created": "2026-09-02T17:45:00",
+      "createdBy": "u-rhea",
+      "status": "open",
+      "items": 1,
+      "total": 34,
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        }
+      ],
+      "note": "Requested a linen swatch first"
+    },
+    {
+      "id": "D-1049",
+      "customerId": "c-kenji",
+      "customer": "Kenji Mori",
+      "created": "2026-09-01T12:10:00",
+      "createdBy": "u-lena",
+      "status": "invoiced",
+      "items": 5,
+      "total": 216,
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 2,
+          "price": 42
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        },
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 2,
+          "price": 42
+        }
+      ],
+      "note": "Invoice due in 14 days"
+    }
+  ]
+}

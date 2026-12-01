@@ -1,0 +1,184 @@
+{
+  "c-mara": {
+    "phone": "+1 (206) 555-0117",
+    "address": {
+      "line1": "1140 Pike Street",
+      "city": "Seattle",
+      "region": "WA",
+      "postal": "98101",
+      "country": "United States"
+    },
+    "tags": ["Gift buyer", "Newsletter"],
+    "lifetime": {
+      "aov": 70.81,
+      "returns": 1,
+      "refunded": 42.0,
+      "sessions": 96,
+      "openRate": 61
+    },
+    "loyalty": {
+      "tier": "Gold",
+      "points": 2124,
+      "nextTier": "Platinum",
+      "toNext": 876
+    },
+    "topProducts": ["SS-1005", "SS-1002", "SS-1010"],
+    "channels": {
+      "email": true,
+      "sms": false,
+      "post": true
+    },
+    "timeline": [
+      {
+        "at": "2026-09-05T14:21:00",
+        "title": "Order placed",
+        "text": "One wool throw and a pair of candles.",
+        "tone": "primary"
+      },
+      {
+        "at": "2026-08-22T10:04:00",
+        "title": "Reached Gold",
+        "text": "Crossed 2,000 points on the summer restock.",
+        "tone": "good"
+      },
+      {
+        "at": "2026-07-14T16:48:00",
+        "title": "Return accepted",
+        "text": "A mug arrived chipped; replaced free.",
+        "tone": "warn"
+      },
+      {
+        "at": "2024-02-11T09:12:00",
+        "title": "Account created",
+        "text": "Signed up from the Instagram shop.",
+        "tone": "primary"
+      }
+    ],
+    "notes": [
+      {
+        "userId": "u-omar",
+        "at": "2026-08-23T09:40:00",
+        "text": "Asks about wholesale every autumn. Worth a call before the winter drop."
+      },
+      {
+        "userId": "u-lena",
+        "at": "2026-07-15T13:05:00",
+        "text": "Replacement mug sent by express, no charge."
+      }
+    ]
+  },
+  "c-jonas": {
+    "phone": "+1 (718) 555-0164",
+    "address": {
+      "line1": "62 Wythe Avenue",
+      "city": "Brooklyn",
+      "region": "NY",
+      "postal": "11249",
+      "country": "United States"
+    },
+    "tags": ["Studio pickup"],
+    "lifetime": {
+      "aov": 69.17,
+      "returns": 0,
+      "refunded": 0.0,
+      "sessions": 34,
+      "openRate": 22
+    },
+    "loyalty": {
+      "tier": "Silver",
+      "points": 830,
+      "nextTier": "Gold",
+      "toNext": 1170
+    },
+    "topProducts": ["SS-1003", "SS-1008"],
+    "channels": {
+      "email": false,
+      "sms": false,
+      "post": false
+    },
+    "timeline": [
+      {
+        "at": "2026-09-05T11:47:00",
+        "title": "Order placed",
+        "text": "Two notebooks and a letter opener.",
+        "tone": "primary"
+      },
+      {
+        "at": "2026-06-02T18:30:00",
+        "title": "Left a review",
+        "text": "Five stars on the dotted notebook.",
+        "tone": "good"
+      },
+      {
+        "at": "2025-06-03T08:15:00",
+        "title": "Account created",
+        "text": "Came in from a search for dotted notebooks.",
+        "tone": "primary"
+      }
+    ],
+    "notes": [
+      {
+        "userId": "u-lena",
+        "at": "2026-06-04T10:20:00",
+        "text": "Prefers studio pickup; do not add shipping."
+      }
+    ]
+  },
+  "c-aiko": {
+    "phone": "+1 (512) 555-0198",
+    "address": {
+      "line1": "907 Rainey Street",
+      "city": "Austin",
+      "region": "TX",
+      "postal": "78701",
+      "country": "United States"
+    },
+    "tags": ["Gift buyer", "Newsletter", "Early access"],
+    "lifetime": {
+      "aov": 74.99,
+      "returns": 2,
+      "refunded": 88.0,
+      "sessions": 143,
+      "openRate": 74
+    },
+    "loyalty": {
+      "tier": "Gold",
+      "points": 2249,
+      "nextTier": "Platinum",
+      "toNext": 751
+    },
+    "topProducts": ["SS-1004", "SS-1011", "SS-1013"],
+    "channels": {
+      "email": true,
+      "sms": true,
+      "post": true
+    },
+    "timeline": [
+      {
+        "at": "2026-09-05T09:33:00",
+        "title": "Order placed",
+        "text": "A candle restock for the holidays.",
+        "tone": "primary"
+      },
+      {
+        "at": "2026-05-19T12:00:00",
+        "title": "Joined early access",
+        "text": "Opted into the pre-launch list.",
+        "tone": "good"
+      },
+      {
+        "at": "2023-11-20T20:41:00",
+        "title": "Account created",
+        "text": "First order the same evening.",
+        "tone": "primary"
+      }
+    ],
+    "notes": [
+      {
+        "userId": "u-omar",
+        "at": "2026-05-20T09:00:00",
+        "text": "Happy to be quoted in the newsletter."
+      }
+    ]
+  }
+}

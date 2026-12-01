@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "col-autumn",
+      "name": "Autumn Drop",
+      "type": "manual",
+      "products": 14,
+      "status": "published",
+      "featured": true,
+      "updated": "2026-08-29",
+      "description": "The seasonal edit: throws, candles and the new stoneware."
+    },
+    {
+      "id": "col-bestsellers",
+      "name": "Bestsellers",
+      "type": "automatic",
+      "products": 12,
+      "status": "published",
+      "featured": true,
+      "updated": "2026-09-05",
+      "description": "Top twelve by units sold in the last 30 days."
+    },
+    {
+      "id": "col-kitchen",
+      "name": "Kitchen",
+      "type": "automatic",
+      "products": 38,
+      "status": "published",
+      "featured": false,
+      "updated": "2026-09-01",
+      "description": "Everything tagged kitchen."
+    },
+    {
+      "id": "col-textiles",
+      "name": "Textiles",
+      "type": "automatic",
+      "products": 22,
+      "status": "published",
+      "featured": false,
+      "updated": "2026-08-26",
+      "description": "Linen, wool and cotton."
+    },
+    {
+      "id": "col-stationery",
+      "name": "Stationery",
+      "type": "automatic",
+      "products": 31,
+      "status": "published",
+      "featured": false,
+      "updated": "2026-08-30",
+      "description": "Notebooks, pens and paper goods."
+    },
+    {
+      "id": "col-gifts",
+      "name": "Gifts under thirty",
+      "type": "manual",
+      "products": 26,
+      "status": "published",
+      "featured": true,
+      "updated": "2026-09-03",
+      "description": "Small things that wrap well."
+    },
+    {
+      "id": "col-bath",
+      "name": "Bath",
+      "type": "automatic",
+      "products": 11,
+      "status": "published",
+      "featured": false,
+      "updated": "2026-08-08",
+      "description": "Towels, caddies and soap dishes."
+    },
+    {
+      "id": "col-winter",
+      "name": "Winter collection",
+      "type": "manual",
+      "products": 9,
+      "status": "draft",
+      "featured": false,
+      "updated": "2026-09-05",
+      "description": "Launches after the photoshoot on the 10th."
+    },
+    {
+      "id": "col-lastchance",
+      "name": "Last chance",
+      "type": "manual",
+      "products": 7,
+      "status": "hidden",
+      "featured": false,
+      "updated": "2026-07-30",
+      "description": "Discontinued lines at cost."
+    }
+  ]
+}

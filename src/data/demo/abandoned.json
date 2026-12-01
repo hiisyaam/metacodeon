@@ -1,0 +1,236 @@
+{
+  "summary": {
+    "week": 38,
+    "value": 2140,
+    "recoveredPct": 19,
+    "recoveredValue": 410
+  },
+  "items": [
+    {
+      "id": "chk-7310",
+      "name": "Priyanka Shah",
+      "email": "priyanka.s@proton.me",
+      "customerId": null,
+      "items": 1,
+      "total": 28,
+      "step": "payment",
+      "abandonedAt": "2026-09-05T14:02:00",
+      "recovery": "unsent",
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": "chk-7311",
+      "name": "Callum Reid",
+      "email": "callum.reid@gmail.com",
+      "customerId": null,
+      "items": 2,
+      "total": 40,
+      "step": "shipping",
+      "abandonedAt": "2026-09-05T12:35:00",
+      "recovery": "sent",
+      "lines": [
+        {
+          "productId": "SS-1015",
+          "name": "Paper desk calendar 2027",
+          "qty": 2,
+          "price": 20
+        }
+      ]
+    },
+    {
+      "id": "chk-7312",
+      "name": "Marta Nowak",
+      "email": "marta.n@icloud.com",
+      "customerId": null,
+      "items": 2,
+      "total": 96,
+      "step": "review",
+      "abandonedAt": "2026-09-05T10:20:00",
+      "recovery": "opened",
+      "lines": [
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 2,
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": "chk-7313",
+      "name": "Ben Okafor",
+      "email": "ben.okafor@outlook.com",
+      "customerId": null,
+      "items": 2,
+      "total": 240,
+      "step": "payment",
+      "abandonedAt": "2026-09-05T08:41:00",
+      "recovery": "recovered",
+      "lines": [
+        {
+          "productId": "SS-1020",
+          "name": "Wool throw, charcoal",
+          "qty": 2,
+          "price": 120
+        }
+      ]
+    },
+    {
+      "id": "chk-7314",
+      "name": "Sana Iqbal",
+      "email": "sana.iqbal@hey.com",
+      "customerId": null,
+      "items": 2,
+      "total": 66,
+      "step": "shipping",
+      "abandonedAt": "2026-09-04T21:15:00",
+      "recovery": "unsent",
+      "lines": [
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 1,
+          "price": 24
+        }
+      ]
+    },
+    {
+      "id": "chk-7315",
+      "name": "Tom\u00e1s Vieira",
+      "email": "tomas.vieira@gmail.com",
+      "customerId": null,
+      "items": 1,
+      "total": 20,
+      "step": "payment",
+      "abandonedAt": "2026-09-04T18:50:00",
+      "recovery": "sent",
+      "lines": [
+        {
+          "productId": "SS-1015",
+          "name": "Paper desk calendar 2027",
+          "qty": 1,
+          "price": 20
+        }
+      ]
+    },
+    {
+      "id": "chk-7316",
+      "name": "Hilde Berg",
+      "email": "hilde.berg@proton.me",
+      "customerId": null,
+      "items": 1,
+      "total": 34,
+      "step": "review",
+      "abandonedAt": "2026-09-04T13:05:00",
+      "recovery": "unsent",
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        }
+      ]
+    },
+    {
+      "id": "chk-7317",
+      "name": "Ravi Menon",
+      "email": "ravi.menon@outlook.com",
+      "customerId": "c-ravi",
+      "items": 4,
+      "total": 102,
+      "step": "payment",
+      "abandonedAt": "2026-09-04T09:30:00",
+      "recovery": "opened",
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        },
+        {
+          "productId": "SS-1008",
+          "name": "Brass letter opener",
+          "qty": 2,
+          "price": 22
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 1,
+          "price": 24
+        }
+      ]
+    },
+    {
+      "id": "chk-7318",
+      "name": "Lucia Ferrer",
+      "email": "lucia.ferrer@icloud.com",
+      "customerId": null,
+      "items": 4,
+      "total": 136,
+      "step": "shipping",
+      "abandonedAt": "2026-09-03T20:10:00",
+      "recovery": "sent",
+      "lines": [
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 2,
+          "price": 24
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 2,
+          "price": 44
+        }
+      ]
+    },
+    {
+      "id": "chk-7319",
+      "name": "Elena Petrova",
+      "email": "elena.petrova@gmail.com",
+      "customerId": "c-elena",
+      "items": 4,
+      "total": 122,
+      "step": "payment",
+      "abandonedAt": "2026-09-03T15:25:00",
+      "recovery": "recovered",
+      "lines": [
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1013",
+          "name": "Wool felt coasters, set of 4",
+          "qty": 2,
+          "price": 18
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 1,
+          "price": 44
+        }
+      ]
+    }
+  ]
+}

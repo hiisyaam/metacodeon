@@ -1,0 +1,67 @@
+/*
+ * Status words map to one of the product's tones; the word is always shown next
+ * to the color so color alone never carries meaning.
+ */
+export type Tone = 'good' | 'warn' | 'bad' | 'info' | 'ink' | 'neutral' | 'line' | 'default';
+
+const MAP: Record<string, Tone> = {
+  paid: 'good',
+  active: 'good',
+  delivered: 'good',
+  fulfilled: 'good',
+  live: 'good',
+  published: 'good',
+  approved: 'good',
+  won: 'good',
+  completed: 'good',
+  complete: 'good',
+  resolved: 'good',
+  connected: 'good',
+  'in stock': 'good',
+  'on time': 'good',
+  open: 'good',
+  pending: 'warn',
+  scheduled: 'warn',
+  'low stock': 'warn',
+  processing: 'warn',
+  review: 'warn',
+  'in review': 'warn',
+  'needs review': 'warn',
+  partial: 'warn',
+  'partially refunded': 'warn',
+  unfulfilled: 'warn',
+  'awaiting payment': 'warn',
+  waiting: 'warn',
+  'on hold': 'warn',
+  trial: 'warn',
+  refunded: 'bad',
+  ended: 'bad',
+  failed: 'bad',
+  'out of stock': 'bad',
+  cancelled: 'bad',
+  canceled: 'bad',
+  overdue: 'bad',
+  declined: 'bad',
+  lost: 'bad',
+  disputed: 'bad',
+  urgent: 'bad',
+  blocked: 'bad',
+  returned: 'bad',
+  shipped: 'neutral',
+  draft: 'neutral',
+  archived: 'neutral',
+  paused: 'neutral',
+  'in transit': 'neutral',
+  closed: 'neutral',
+  hidden: 'neutral',
+  inactive: 'neutral',
+  featured: 'info',
+  new: 'info',
+  vip: 'info',
+  owner: 'info',
+  admin: 'info',
+};
+
+export function toneFor(status: string): Tone {
+  return MAP[status.toLowerCase()] ?? 'default';
+}

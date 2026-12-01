@@ -1,0 +1,1376 @@
+{
+  "summary": {
+    "month": 2418,
+    "fulfilledPct": 86,
+    "toPack": 341,
+    "today": 24,
+    "deltaPct": 8,
+    "avgOrder": 53.1,
+    "returnRatePct": 1.8,
+    "returnRateDelta": -0.4
+  },
+  "items": [
+    {
+      "id": 10482,
+      "customerId": "c-mara",
+      "customer": "Mara Oduya",
+      "placed": "2026-09-05T14:21:00",
+      "status": "paid",
+      "items": 3,
+      "subtotal": 96,
+      "shipping": 0,
+      "total": 96,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Seattle",
+        "region": "WA",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        },
+        {
+          "productId": "SS-1019",
+          "name": "Ceramic bud vase",
+          "qty": 1,
+          "price": 30
+        },
+        {
+          "productId": "SS-1007",
+          "name": "Linen napkins, set of 6",
+          "qty": 1,
+          "price": 38
+        }
+      ]
+    },
+    {
+      "id": 10481,
+      "customerId": "c-jonas",
+      "customer": "Jonas Lindqvist",
+      "placed": "2026-09-05T13:58:00",
+      "status": "shipped",
+      "items": 1,
+      "subtotal": 42,
+      "shipping": 0,
+      "total": 42,
+      "payment": "paypal",
+      "channel": "instagram",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Brooklyn",
+        "region": "NY",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10480,
+      "customerId": "c-aiko",
+      "customer": "Aiko Reyes",
+      "placed": "2026-09-05T13:40:00",
+      "status": "pending",
+      "items": 6,
+      "subtotal": 188.5,
+      "shipping": 0,
+      "total": 188.5,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Austin",
+        "region": "TX",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        },
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 2,
+          "price": 34
+        },
+        {
+          "productId": "SS-1022",
+          "name": "Linen tea towel, stripe",
+          "qty": 1,
+          "price": 14.5
+        }
+      ]
+    },
+    {
+      "id": 10479,
+      "customerId": "c-dev",
+      "customer": "Dev Bhatt",
+      "placed": "2026-09-05T13:12:00",
+      "status": "paid",
+      "items": 2,
+      "subtotal": 64,
+      "shipping": 0,
+      "total": 64,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Chicago",
+        "region": "IL",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": 10478,
+      "customerId": "c-sofie",
+      "customer": "Sofie Kruse",
+      "placed": "2026-09-05T12:47:00",
+      "status": "refunded",
+      "items": 1,
+      "subtotal": 28,
+      "shipping": 0,
+      "total": 28,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Copenhagen",
+        "region": "",
+        "country": "DK"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10477,
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "placed": "2026-09-05T12:05:00",
+      "status": "shipped",
+      "items": 4,
+      "subtotal": 132,
+      "shipping": 0,
+      "total": 132,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Toronto",
+        "region": "ON",
+        "country": "CA"
+      },
+      "lines": [
+        {
+          "productId": "SS-1011",
+          "name": "Soy candle, cedar",
+          "qty": 2,
+          "price": 26
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1007",
+          "name": "Linen napkins, set of 6",
+          "qty": 1,
+          "price": 38
+        }
+      ]
+    },
+    {
+      "id": 10476,
+      "customerId": "c-felix",
+      "customer": "Felix Brandt",
+      "placed": "2026-09-05T12:01:00",
+      "status": "paid",
+      "items": 1,
+      "subtotal": 34,
+      "shipping": 0,
+      "total": 34,
+      "payment": "paypal",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Berlin",
+        "region": "",
+        "country": "DE"
+      },
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        }
+      ]
+    },
+    {
+      "id": 10475,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "placed": "2026-09-05T11:58:00",
+      "status": "paid",
+      "items": 4,
+      "subtotal": 316,
+      "shipping": 0,
+      "total": 316,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Paris",
+        "region": "",
+        "country": "FR"
+      },
+      "lines": [
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 2,
+          "price": 120
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": 10474,
+      "customerId": "c-malik",
+      "customer": "Malik Johnson",
+      "placed": "2026-09-05T11:54:00",
+      "status": "paid",
+      "items": 1,
+      "subtotal": 44,
+      "shipping": 0,
+      "total": 44,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Atlanta",
+        "region": "GA",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 1,
+          "price": 44
+        }
+      ]
+    },
+    {
+      "id": 10473,
+      "customerId": "c-zoe",
+      "customer": "Zoe Whitfield",
+      "placed": "2026-09-05T11:40:00",
+      "status": "paid",
+      "items": 4,
+      "subtotal": 172,
+      "shipping": 0,
+      "total": 172,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "London",
+        "region": "",
+        "country": "GB"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 2,
+          "price": 42
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 2,
+          "price": 44
+        }
+      ]
+    },
+    {
+      "id": 10472,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "placed": "2026-09-05T11:23:00",
+      "status": "paid",
+      "items": 4,
+      "subtotal": 140,
+      "shipping": 0,
+      "total": 140,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Paris",
+        "region": "",
+        "country": "FR"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 2,
+          "price": 28
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 2,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10471,
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "placed": "2026-09-05T11:07:00",
+      "status": "paid",
+      "items": 7,
+      "subtotal": 246,
+      "shipping": 0,
+      "total": 246,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Detroit",
+        "region": "MI",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1009",
+          "name": "Oak serving board",
+          "qty": 2,
+          "price": 56
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 2,
+          "price": 16
+        },
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 3,
+          "price": 34
+        }
+      ]
+    },
+    {
+      "id": 10470,
+      "customerId": "c-ines",
+      "customer": "Ines Carvalho",
+      "placed": "2026-09-05T10:52:00",
+      "status": "paid",
+      "items": 7,
+      "subtotal": 214,
+      "shipping": 0,
+      "total": 214,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Lisbon",
+        "region": "",
+        "country": "PT"
+      },
+      "lines": [
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 2,
+          "price": 16
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 1,
+          "price": 44
+        },
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 1,
+          "price": 24
+        },
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 2,
+          "price": 36
+        }
+      ]
+    },
+    {
+      "id": 10469,
+      "customerId": "c-samir",
+      "customer": "Samir Qureshi",
+      "placed": "2026-09-05T10:38:00",
+      "status": "pending",
+      "items": 3,
+      "subtotal": 144,
+      "shipping": 0,
+      "total": 144,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Houston",
+        "region": "TX",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 3,
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": 10468,
+      "customerId": "c-elena",
+      "customer": "Elena Petrova",
+      "placed": "2026-09-05T10:16:00",
+      "status": "paid",
+      "items": 1,
+      "subtotal": 16,
+      "shipping": 0,
+      "total": 16,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Denver",
+        "region": "CO",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        }
+      ]
+    },
+    {
+      "id": 10467,
+      "customerId": "c-isla",
+      "customer": "Isla Murray",
+      "placed": "2026-09-05T10:05:00",
+      "status": "pending",
+      "items": 3,
+      "subtotal": 78.5,
+      "shipping": 0,
+      "total": 78.5,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Vancouver",
+        "region": "BC",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        },
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 1,
+          "price": 36
+        },
+        {
+          "productId": "SS-1022",
+          "name": "Linen tea towel, stripe",
+          "qty": 1,
+          "price": 14.5
+        }
+      ]
+    },
+    {
+      "id": 10466,
+      "customerId": "c-zoe",
+      "customer": "Zoe Whitfield",
+      "placed": "2026-09-05T09:41:00",
+      "status": "paid",
+      "items": 3,
+      "subtotal": 96,
+      "shipping": 0,
+      "total": 96,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "London",
+        "region": "",
+        "country": "GB"
+      },
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 2,
+          "price": 34
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10465,
+      "customerId": "c-ravi",
+      "customer": "Ravi Menon",
+      "placed": "2026-09-05T09:27:00",
+      "status": "paid",
+      "items": 5,
+      "subtotal": 198,
+      "shipping": 0,
+      "total": 198,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Philadelphia",
+        "region": "PA",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        },
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 3,
+          "price": 36
+        }
+      ]
+    },
+    {
+      "id": 10464,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "placed": "2026-09-05T09:03:00",
+      "status": "paid",
+      "items": 2,
+      "subtotal": 84,
+      "shipping": 0,
+      "total": 84,
+      "payment": "card",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Paris",
+        "region": "",
+        "country": "FR"
+      },
+      "lines": [
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 2,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10463,
+      "customerId": "c-ravi",
+      "customer": "Ravi Menon",
+      "placed": "2026-09-05T08:45:00",
+      "status": "paid",
+      "items": 2,
+      "subtotal": 56,
+      "shipping": 0,
+      "total": 56,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Philadelphia",
+        "region": "PA",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 2,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10462,
+      "customerId": "c-owen",
+      "customer": "Owen Gallagher",
+      "placed": "2026-09-05T08:19:00",
+      "status": "shipped",
+      "items": 2,
+      "subtotal": 32,
+      "shipping": 0,
+      "total": 32,
+      "payment": "applepay",
+      "channel": "pos",
+      "carrier": "City courier",
+      "destination": {
+        "city": "Portland",
+        "region": "OR",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 2,
+          "price": 16
+        }
+      ]
+    },
+    {
+      "id": 10461,
+      "customerId": "c-elena",
+      "customer": "Elena Petrova",
+      "placed": "2026-09-05T08:02:00",
+      "status": "shipped",
+      "items": 6,
+      "subtotal": 184,
+      "shipping": 0,
+      "total": 184,
+      "payment": "paypal",
+      "channel": "instagram",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Denver",
+        "region": "CO",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        },
+        {
+          "productId": "SS-1007",
+          "name": "Linen napkins, set of 6",
+          "qty": 1,
+          "price": 38
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 2,
+          "price": 24
+        },
+        {
+          "productId": "SS-1016",
+          "name": "Enamel plant mister",
+          "qty": 2,
+          "price": 32
+        }
+      ]
+    },
+    {
+      "id": 10460,
+      "customerId": "c-theo",
+      "customer": "Theo Janssen",
+      "placed": "2026-09-05T07:34:00",
+      "status": "paid",
+      "items": 2,
+      "subtotal": 29.0,
+      "shipping": 0,
+      "total": 29.0,
+      "payment": "card",
+      "channel": "instagram",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Amsterdam",
+        "region": "",
+        "country": "NL"
+      },
+      "lines": [
+        {
+          "productId": "SS-1022",
+          "name": "Linen tea towel, stripe",
+          "qty": 2,
+          "price": 14.5
+        }
+      ]
+    },
+    {
+      "id": 10459,
+      "customerId": "c-kenji",
+      "customer": "Kenji Mori",
+      "placed": "2026-09-05T07:10:00",
+      "status": "pending",
+      "items": 2,
+      "subtotal": 88,
+      "shipping": 0,
+      "total": 88,
+      "payment": "paypal",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Tokyo",
+        "region": "",
+        "country": "JP"
+      },
+      "lines": [
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 2,
+          "price": 44
+        }
+      ]
+    },
+    {
+      "id": 10458,
+      "customerId": "c-emil",
+      "customer": "Emil Novak",
+      "placed": "2026-09-04T09:48:00",
+      "status": "delivered",
+      "items": 6,
+      "subtotal": 286,
+      "shipping": 0,
+      "total": 286,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Prague",
+        "region": "",
+        "country": "CZ"
+      },
+      "lines": [
+        {
+          "productId": "SS-1018",
+          "name": "Linen tote, indigo",
+          "qty": 3,
+          "price": 42
+        },
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 1,
+          "price": 120
+        },
+        {
+          "productId": "SS-1015",
+          "name": "Paper desk calendar 2027",
+          "qty": 2,
+          "price": 20
+        }
+      ]
+    },
+    {
+      "id": 10457,
+      "customerId": "c-greta",
+      "customer": "Greta Lindgren",
+      "placed": "2026-09-04T19:15:00",
+      "status": "shipped",
+      "items": 4,
+      "subtotal": 122,
+      "shipping": 0,
+      "total": 122,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Stockholm",
+        "region": "",
+        "country": "SE"
+      },
+      "lines": [
+        {
+          "productId": "SS-1011",
+          "name": "Soy candle, cedar",
+          "qty": 2,
+          "price": 26
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10456,
+      "customerId": "c-amara",
+      "customer": "Amara Okoye",
+      "placed": "2026-09-03T08:12:00",
+      "status": "refunded",
+      "items": 3,
+      "subtotal": 94,
+      "shipping": 0,
+      "total": 94,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Minneapolis",
+        "region": "MN",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 2,
+          "price": 36
+        },
+        {
+          "productId": "SS-1008",
+          "name": "Brass letter opener",
+          "qty": 1,
+          "price": 22
+        }
+      ]
+    },
+    {
+      "id": 10455,
+      "customerId": "c-emil",
+      "customer": "Emil Novak",
+      "placed": "2026-09-03T13:05:00",
+      "status": "delivered",
+      "items": 1,
+      "subtotal": 32,
+      "shipping": 0,
+      "total": 32,
+      "payment": "applepay",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Prague",
+        "region": "",
+        "country": "CZ"
+      },
+      "lines": [
+        {
+          "productId": "SS-1016",
+          "name": "Enamel plant mister",
+          "qty": 1,
+          "price": 32
+        }
+      ]
+    },
+    {
+      "id": 10454,
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "placed": "2026-09-02T15:22:00",
+      "status": "shipped",
+      "items": 3,
+      "subtotal": 102,
+      "shipping": 0,
+      "total": 102,
+      "payment": "applepay",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Toronto",
+        "region": "ON",
+        "country": "CA"
+      },
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 3,
+          "price": 34
+        }
+      ]
+    },
+    {
+      "id": 10453,
+      "customerId": "c-emil",
+      "customer": "Emil Novak",
+      "placed": "2026-09-02T11:30:00",
+      "status": "delivered",
+      "items": 3,
+      "subtotal": 84,
+      "shipping": 0,
+      "total": 84,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Prague",
+        "region": "",
+        "country": "CZ"
+      },
+      "lines": [
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 3,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10452,
+      "customerId": "c-theo",
+      "customer": "Theo Janssen",
+      "placed": "2026-09-01T11:30:00",
+      "status": "delivered",
+      "items": 1,
+      "subtotal": 16,
+      "shipping": 0,
+      "total": 16,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Amsterdam",
+        "region": "",
+        "country": "NL"
+      },
+      "lines": [
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        }
+      ]
+    },
+    {
+      "id": 10451,
+      "customerId": "c-samir",
+      "customer": "Samir Qureshi",
+      "placed": "2026-09-01T08:12:00",
+      "status": "delivered",
+      "items": 6,
+      "subtotal": 188,
+      "shipping": 0,
+      "total": 188,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Houston",
+        "region": "TX",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1015",
+          "name": "Paper desk calendar 2027",
+          "qty": 1,
+          "price": 20
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 2,
+          "price": 48
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 2,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10450,
+      "customerId": "c-jonas",
+      "customer": "Jonas Lindqvist",
+      "placed": "2026-08-31T13:05:00",
+      "status": "delivered",
+      "items": 3,
+      "subtotal": 132,
+      "shipping": 0,
+      "total": 132,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Brooklyn",
+        "region": "NY",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 48
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 2,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10449,
+      "customerId": "c-greta",
+      "customer": "Greta Lindgren",
+      "placed": "2026-08-31T19:15:00",
+      "status": "delivered",
+      "items": 3,
+      "subtotal": 92,
+      "shipping": 0,
+      "total": 92,
+      "payment": "paypal",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Stockholm",
+        "region": "",
+        "country": "SE"
+      },
+      "lines": [
+        {
+          "productId": "SS-1016",
+          "name": "Enamel plant mister",
+          "qty": 2,
+          "price": 32
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        }
+      ]
+    },
+    {
+      "id": 10448,
+      "customerId": "c-amara",
+      "customer": "Amara Okoye",
+      "placed": "2026-08-30T08:12:00",
+      "status": "delivered",
+      "items": 1,
+      "subtotal": 34,
+      "shipping": 0,
+      "total": 34,
+      "payment": "applepay",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Minneapolis",
+        "region": "MN",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        }
+      ]
+    },
+    {
+      "id": 10447,
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "placed": "2026-08-30T19:15:00",
+      "status": "delivered",
+      "items": 8,
+      "subtotal": 323.5,
+      "shipping": 0,
+      "total": 323.5,
+      "payment": "applepay",
+      "channel": "pos",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Toronto",
+        "region": "ON",
+        "country": "CA"
+      },
+      "lines": [
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 3,
+          "price": 48
+        },
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 1,
+          "price": 120
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 1,
+          "price": 16
+        },
+        {
+          "productId": "SS-1022",
+          "name": "Linen tea towel, stripe",
+          "qty": 3,
+          "price": 14.5
+        }
+      ]
+    },
+    {
+      "id": 10446,
+      "customerId": "c-ines",
+      "customer": "Ines Carvalho",
+      "placed": "2026-08-29T19:15:00",
+      "status": "delivered",
+      "items": 2,
+      "subtotal": 162,
+      "shipping": 0,
+      "total": 162,
+      "payment": "paypal",
+      "channel": "instagram",
+      "carrier": "DHL Express",
+      "destination": {
+        "city": "Lisbon",
+        "region": "",
+        "country": "PT"
+      },
+      "lines": [
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 1,
+          "price": 120
+        },
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 1,
+          "price": 42
+        }
+      ]
+    },
+    {
+      "id": 10445,
+      "customerId": "c-elena",
+      "customer": "Elena Petrova",
+      "placed": "2026-08-29T11:30:00",
+      "status": "delivered",
+      "items": 7,
+      "subtotal": 268,
+      "shipping": 0,
+      "total": 268,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Denver",
+        "region": "CO",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 3,
+          "price": 42
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 1,
+          "price": 28
+        },
+        {
+          "productId": "SS-1009",
+          "name": "Oak serving board",
+          "qty": 1,
+          "price": 56
+        },
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 1,
+          "price": 34
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 1,
+          "price": 24
+        }
+      ]
+    },
+    {
+      "id": 10444,
+      "customerId": "c-malik",
+      "customer": "Malik Johnson",
+      "placed": "2026-08-28T08:12:00",
+      "status": "delivered",
+      "items": 4,
+      "subtotal": 180,
+      "shipping": 0,
+      "total": 180,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Atlanta",
+        "region": "GA",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1001",
+          "name": "Linen tote, natural",
+          "qty": 2,
+          "price": 42
+        },
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 2,
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": 10443,
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "placed": "2026-08-28T15:22:00",
+      "status": "delivered",
+      "items": 3,
+      "subtotal": 124,
+      "shipping": 0,
+      "total": 124,
+      "payment": "card",
+      "channel": "online",
+      "carrier": "UPS Standard",
+      "destination": {
+        "city": "Detroit",
+        "region": "MI",
+        "country": "US"
+      },
+      "lines": [
+        {
+          "productId": "SS-1017",
+          "name": "Rattan bread basket",
+          "qty": 1,
+          "price": 36
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 2,
+          "price": 44
+        }
+      ]
+    }
+  ]
+}

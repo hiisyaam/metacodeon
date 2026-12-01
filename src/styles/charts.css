@@ -1,0 +1,138 @@
+/*
+ * Everything around the charts: the frames the library draws inside, the axis
+ * rows the components render as markup, and the library's own tooltip skinned
+ * to the product.
+ */
+@layer components {
+  /* ── charts: the frames the library draws inside ── */
+  .tg-gauge {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+  }
+
+  .tg-gauge__chart {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tg-gauge__value {
+    position: relative;
+    font-family: var(--tg-font-display);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--tg-ink);
+    letter-spacing: -0.03em;
+    pointer-events: none;
+  }
+
+  .tg-spark {
+    flex: none;
+    line-height: 0;
+  }
+
+  /* The bars' period marker: a dashed line on the boundary between two slots,
+     with the period on each side of it. The component sets `left` as a
+     percentage of the plot, so the line stays in the middle of the gap between
+     two bars at every tile width. Pinned to ltr with the axis row below it,
+     because the plot is drawn left to right in both directions. */
+  .tg-bars {
+    position: relative;
+  }
+
+  .tg-bars__split {
+    position: absolute;
+    bottom: 0;
+    direction: ltr;
+    pointer-events: none;
+  }
+
+  .tg-bars__split::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    content: '';
+    background: repeating-linear-gradient(to bottom, var(--tg-ink) 0 4px, transparent 4px 8px);
+    opacity: 0.5;
+    transform: translateX(-50%);
+  }
+
+  .tg-bars__period {
+    position: absolute;
+    bottom: 100%;
+    margin-bottom: 4px;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-ink-2);
+    white-space: nowrap;
+  }
+
+  .tg-bars__period--left {
+    right: 6px;
+  }
+
+  .tg-bars__period--right {
+    left: 6px;
+  }
+
+  /* Axis labels the charts draw as markup rather than as library axes: the
+     line's three (ends and middle) and the bars' one per period. Pinned to ltr
+     because the plot beside them is drawn left to right in both directions. */
+  .tg-axis {
+    display: flex;
+    justify-content: space-between;
+    direction: ltr;
+    font-size: var(--tg-text-2xs);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-axis--slots {
+    align-items: center;
+    color: var(--tg-ink-2);
+  }
+
+  /* A label stays on one line and centered on its slot, spilling evenly over
+     the neighbors Bars leaves empty when the slots are narrower than it. */
+  .tg-axis--slots > span {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * The tooltip skin is deliberately outside every @layer: ApexCharts injects its
+ * stylesheet at runtime with no layer, and an unlayered rule wins over a layered
+ * one whatever the specificity. The `.apexcharts-canvas` ancestor is there to
+ * outrank the library's own rules.
+ */
+.apexcharts-canvas .apexcharts-tooltip {
+  --apx-tt-bg: var(--tg-chart-tip);
+  --apx-tt-border: var(--tg-chart-tip);
+  --apx-tt-shadow: none;
+  --apx-tt-color: var(--tg-chart-tip-ink);
+  --apx-tt-color-muted: var(--tg-chart-tip-muted);
+  font-family: var(--tg-font-body);
+  font-size: var(--tg-text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--tg-radius-sm);
+}
+
+.apexcharts-canvas .apexcharts-tooltip-series-group,
+.apexcharts-canvas .apexcharts-tooltip-text-y-value {
+  color: var(--tg-chart-tip-ink);
+}
+
+.apexcharts-canvas .apexcharts-tooltip-title {
+  font-weight: 600;
+  color: var(--tg-chart-tip-muted);
+}

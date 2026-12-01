@@ -1,0 +1,105 @@
+/*
+ * Tangram chart palette, read by the chart components through readTheme().
+ * Every series and every piece of furniture comes from the scheme scale, so a
+ * chart re-colors with the rest of the page: series 1 is the canvas tone, 2 and
+ * 3 are the scheme's urgent and hero signals, 4 and 5 are its ink and mute.
+ * Series 6 comes in as `--tg-good-mark`, which is the deep good on a light tile
+ * and the tint wherever the tint reads.
+ */
+:root,
+[data-tg-scheme] {
+  --tg-chart-1: var(--tg-scheme-deep);
+  /* Series 2 and 3 are the urgent and hero signals as *marks*, not as tiles:
+     the tile tones are 2.68:1 and 1.26:1 on bone, so a coral line and a butter
+     line on a bone tile were under the 3:1 a data mark owes (WCAG 1.4.11).
+     --tg-bad-mark and --tg-accent-mark are those signals at a depth that reads,
+     and both revert to the tints on an ink or a colored tile. */
+  --tg-chart-2: var(--tg-bad-mark);
+  --tg-chart-3: var(--tg-accent-mark);
+  --tg-chart-4: var(--tg-scheme-shade-1);
+  --tg-chart-5: var(--tg-scheme-mute-2);
+  --tg-chart-6: var(--tg-good-mark);
+  --tg-chart-grid: color-mix(in srgb, var(--tg-scheme-shade-1) 8%, transparent);
+  --tg-chart-track: color-mix(in srgb, var(--tg-scheme-shade-1) 12%, transparent);
+  --tg-chart-axis: var(--tg-scheme-mute-1);
+  --tg-chart-stroke: 3px;
+
+  /* The hover chip: the same flat ink card the toasts use, no elevation. */
+  --tg-chart-tip: var(--tg-scheme-shade-1);
+  --tg-chart-tip-ink: var(--tg-scheme-tint-1);
+  --tg-chart-tip-muted: color-mix(in srgb, var(--tg-scheme-tint-1) 60%, transparent);
+}
+
+[data-tg-theme='dark'],
+[data-tg-theme='dark'] [data-tg-scheme] {
+  /* The deep canvas color would disappear into an ink tile, so series 1 is the
+     scheme's light tone. */
+  --tg-chart-1: var(--tg-scheme-lift);
+  --tg-chart-4: var(--tg-scheme-tint-1);
+  --tg-chart-5: var(--tg-scheme-mute-3);
+  --tg-chart-grid: color-mix(in srgb, var(--tg-scheme-tint-1) 10%, transparent);
+  --tg-chart-track: color-mix(in srgb, var(--tg-scheme-tint-1) 12%, transparent);
+  --tg-chart-axis: var(--tg-scheme-mute-4);
+
+  /* Tiles are ink in the dark theme, so the chip turns over to stay legible. */
+  --tg-chart-tip: var(--tg-scheme-tint-1);
+  --tg-chart-tip-ink: var(--tg-scheme-shade-1);
+  --tg-chart-tip-muted: color-mix(in srgb, var(--tg-scheme-shade-1) 60%, transparent);
+}
+
+/* ── charts on a tile that is not bone ──
+ *
+ * Every series is restated in each block below, including the ones whose root
+ * value already names a mark. `--tg-chart-N` is declared on `:root`, and a
+ * custom property resolves its own `var()`s on the element that *declares* it,
+ * not on the element that uses it — so `--tg-chart-2: var(--tg-bad-mark)`
+ * freezes to the root's mark and a tile's own `--tg-bad-mark` never reaches it.
+ * This is the same trap the row separator is written around in _recipes.css.
+ *
+ * Colored tiles: a butter, mint or coral tile is a saturated mid-light surface,
+ * and of the whole palette only the ink and the scheme's deep clear the 3:1 a
+ * data series owes on all three of them (the second mute clears it on butter
+ * and mint but is 2.23:1 on coral). The tile tones certainly do not: mint-300
+ * is 1.00:1 on a mint tile and coral-600 1.31:1 on a coral one. So the palette
+ * collapses to the tones that read rather than pretending to six colors. The
+ * charts that sit on these tiles are one- and two-series shapes. */
+.tg-tile--butter,
+.tg-tile--mint {
+  --tg-chart-1: var(--tg-scheme-shade-1);
+  --tg-chart-2: var(--tg-scheme-deep);
+  --tg-chart-3: var(--tg-scheme-mute-2);
+  --tg-chart-4: var(--tg-scheme-shade-1);
+  --tg-chart-5: var(--tg-scheme-mute-2);
+  --tg-chart-6: var(--tg-scheme-deep);
+  --tg-chart-grid: color-mix(in srgb, var(--tg-scheme-shade-1) 10%, transparent);
+  --tg-chart-track: color-mix(in srgb, var(--tg-scheme-shade-1) 14%, transparent);
+  --tg-chart-axis: var(--tg-scheme-mute-1);
+}
+
+/* Coral is the darkest of the three and leaves exactly two tones standing. */
+.tg-tile--coral {
+  --tg-chart-1: var(--tg-scheme-shade-1);
+  --tg-chart-2: var(--tg-scheme-deep);
+  --tg-chart-3: var(--tg-scheme-shade-1);
+  --tg-chart-4: var(--tg-scheme-deep);
+  --tg-chart-5: var(--tg-scheme-shade-1);
+  --tg-chart-6: var(--tg-scheme-deep);
+  --tg-chart-grid: color-mix(in srgb, var(--tg-scheme-shade-1) 10%, transparent);
+  --tg-chart-track: color-mix(in srgb, var(--tg-scheme-shade-1) 14%, transparent);
+  --tg-chart-axis: var(--tg-scheme-shade-1);
+}
+
+/* The green tile is a piece of deep canvas, so it takes the tints the way a
+   dark tile does: 8.94:1 for the accent, 9.64:1 for good and 4.19:1 for the
+   urgent one, against 3.20:1 for the deep marks the root would have frozen in. */
+.tg-tile--green {
+  --tg-chart-1: var(--tg-on-bg);
+  --tg-chart-2: var(--tg-scheme-bad);
+  --tg-chart-3: var(--tg-scheme-accent);
+  --tg-chart-4: var(--tg-on-bg);
+  --tg-chart-5: var(--tg-scheme-mute-3);
+  --tg-chart-6: var(--tg-scheme-good);
+  --tg-chart-grid: color-mix(in srgb, var(--tg-on-bg) 12%, transparent);
+  --tg-chart-track: color-mix(in srgb, var(--tg-on-bg) 16%, transparent);
+  --tg-chart-axis: var(--tg-on-bg-2);
+}

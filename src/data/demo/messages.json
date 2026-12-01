@@ -1,0 +1,266 @@
+{
+  "summary": {
+    "open": 5,
+    "waiting": 3,
+    "closedThisWeek": 118,
+    "firstReplyMins": 22,
+    "satisfactionPct": 96
+  },
+  "threads": [
+    {
+      "id": "th-901",
+      "customerId": "c-mara",
+      "customer": "Mara Oduya",
+      "subject": "Wholesale for a shop in Ballard",
+      "channel": "email",
+      "status": "open",
+      "unread": true,
+      "assigneeId": "u-omar",
+      "lastAt": "2026-09-05T14:12:00",
+      "tone": "butter",
+      "messages": [
+        {
+          "id": "th-901-1",
+          "from": "customer",
+          "at": "2026-09-05T13:58:00",
+          "text": "Hello! I run a small shop in Ballard and would love to stock the wool throws. Is there a trade price list?"
+        },
+        {
+          "id": "th-901-2",
+          "from": "team",
+          "authorId": "u-omar",
+          "at": "2026-09-05T14:04:00",
+          "text": "Hi Mara, there is. Minimum is six pieces per colorway and the trade discount is forty percent."
+        },
+        {
+          "id": "th-901-3",
+          "from": "customer",
+          "at": "2026-09-05T14:12:00",
+          "text": "Perfect. Can you send the sheet as a PDF so I can share it with my buyer?"
+        }
+      ]
+    },
+    {
+      "id": "th-900",
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "subject": "Parcel says delivered, nothing here",
+      "channel": "chat",
+      "status": "open",
+      "unread": true,
+      "assigneeId": "u-omar",
+      "lastAt": "2026-09-05T13:40:00",
+      "tone": "coral",
+      "messages": [
+        {
+          "id": "th-900-1",
+          "from": "customer",
+          "at": "2026-09-05T13:31:00",
+          "text": "Tracking says my order was delivered this morning but there is no parcel at the door."
+        },
+        {
+          "id": "th-900-2",
+          "from": "team",
+          "authorId": "u-omar",
+          "at": "2026-09-05T13:40:00",
+          "text": "Sorry about that. I have opened a trace with the carrier and will send a replacement today if nothing turns up by five."
+        }
+      ]
+    },
+    {
+      "id": "th-899",
+      "customerId": "c-dev",
+      "customer": "Dev Bhatt",
+      "subject": "Is the oat throw back soon?",
+      "channel": "instagram",
+      "status": "open",
+      "unread": true,
+      "assigneeId": "u-lena",
+      "lastAt": "2026-09-05T12:05:00",
+      "tone": "mint",
+      "messages": [
+        {
+          "id": "th-899-1",
+          "from": "customer",
+          "at": "2026-09-05T12:05:00",
+          "text": "Any idea when the oat throw comes back? I missed it twice now."
+        }
+      ]
+    },
+    {
+      "id": "th-898",
+      "customerId": "c-samir",
+      "customer": "Samir Qureshi",
+      "subject": "Change the address on my order",
+      "channel": "email",
+      "status": "open",
+      "unread": true,
+      "assigneeId": "u-lena",
+      "lastAt": "2026-09-05T10:22:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-898-1",
+          "from": "customer",
+          "at": "2026-09-05T10:14:00",
+          "text": "I typed the wrong apartment number. Can it still be changed?"
+        },
+        {
+          "id": "th-898-2",
+          "from": "team",
+          "authorId": "u-lena",
+          "at": "2026-09-05T10:22:00",
+          "text": "It has not been picked yet, so yes. What is the correct one?"
+        }
+      ]
+    },
+    {
+      "id": "th-897",
+      "customerId": "c-greta",
+      "customer": "Greta Lindgren",
+      "subject": "Gift note did not arrive",
+      "channel": "email",
+      "status": "open",
+      "unread": true,
+      "assigneeId": "u-omar",
+      "lastAt": "2026-09-04T18:47:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-897-1",
+          "from": "customer",
+          "at": "2026-09-04T18:47:00",
+          "text": "The parcel arrived without the note I wrote at checkout. My sister had no idea who it was from."
+        }
+      ]
+    },
+    {
+      "id": "th-896",
+      "customerId": "c-emil",
+      "customer": "Emil Novak",
+      "subject": "Care advice for the wool throw",
+      "channel": "chat",
+      "status": "waiting",
+      "unread": false,
+      "assigneeId": "u-lena",
+      "lastAt": "2026-09-04T15:12:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-896-1",
+          "from": "customer",
+          "at": "2026-09-04T14:58:00",
+          "text": "Can the throw go in a machine on wool wash, or is it dry clean only?"
+        },
+        {
+          "id": "th-896-2",
+          "from": "team",
+          "authorId": "u-lena",
+          "at": "2026-09-04T15:12:00",
+          "text": "Cold wool wash is fine, then dry flat. Never tumble it."
+        }
+      ]
+    },
+    {
+      "id": "th-895",
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "subject": "Customs charge on a Paris delivery",
+      "channel": "email",
+      "status": "waiting",
+      "unread": false,
+      "assigneeId": "u-omar",
+      "lastAt": "2026-09-04T11:30:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-895-1",
+          "from": "customer",
+          "at": "2026-09-04T11:02:00",
+          "text": "The courier asked for a customs fee on delivery. Is that expected?"
+        },
+        {
+          "id": "th-895-2",
+          "from": "team",
+          "authorId": "u-omar",
+          "at": "2026-09-04T11:30:00",
+          "text": "It is for orders over the threshold. Send me the receipt and we will refund half of it."
+        }
+      ]
+    },
+    {
+      "id": "th-894",
+      "customerId": "c-owen",
+      "customer": "Owen Gallagher",
+      "subject": "Studio pickup on Saturday",
+      "channel": "chat",
+      "status": "waiting",
+      "unread": false,
+      "assigneeId": "u-lena",
+      "lastAt": "2026-09-03T16:05:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-894-1",
+          "from": "customer",
+          "at": "2026-09-03T16:05:00",
+          "text": "Are you open on Saturday morning for a pickup?"
+        }
+      ]
+    },
+    {
+      "id": "th-893",
+      "customerId": "c-ines",
+      "customer": "Ines Carvalho",
+      "subject": "Thank you for the quick swap",
+      "channel": "email",
+      "status": "closed",
+      "unread": false,
+      "assigneeId": "u-omar",
+      "lastAt": "2026-09-02T09:18:00",
+      "tone": "mint",
+      "messages": [
+        {
+          "id": "th-893-1",
+          "from": "customer",
+          "at": "2026-09-02T09:01:00",
+          "text": "The replacement bowl arrived and it is perfect. Thank you for sorting it so fast."
+        },
+        {
+          "id": "th-893-2",
+          "from": "team",
+          "authorId": "u-omar",
+          "at": "2026-09-02T09:18:00",
+          "text": "Delighted to hear it. Enjoy the bowl."
+        }
+      ]
+    },
+    {
+      "id": "th-892",
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "subject": "Invoice for a company order",
+      "channel": "email",
+      "status": "closed",
+      "unread": false,
+      "assigneeId": "u-lena",
+      "lastAt": "2026-08-31T14:22:00",
+      "tone": "bone",
+      "messages": [
+        {
+          "id": "th-892-1",
+          "from": "customer",
+          "at": "2026-08-31T14:02:00",
+          "text": "Could I get an invoice with our company name on it for expenses?"
+        },
+        {
+          "id": "th-892-2",
+          "from": "team",
+          "authorId": "u-lena",
+          "at": "2026-08-31T14:22:00",
+          "text": "Sent it over just now. Let me know if the billing address needs changing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+/*
+ * Tangram shell: the app grid, the page head on the canvas, the bento grid, the
+ * app frame, the bare shell, the loader, the toast region, the command palette,
+ * the customizer drawer. The island's own recipe is in tokens/_recipes.css and
+ * its navigation in nav.css. Nothing sticky or fixed here animates in.
+ */
+@layer components {
+  .tg-app {
+    display: grid;
+    grid-template-columns: var(--tg-island-w) minmax(0, 1fr);
+    gap: var(--tg-gutter);
+    min-height: 100vh;
+    padding: var(--tg-gutter);
+    transition: grid-template-columns var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tg-gutter);
+    min-width: 0;
+  }
+
+  /* The <main> landmark. It is the page's own column, so it keeps the gutter
+     rhythm the shell used to hold; the footer is its sibling rather than its
+     child so the page still has a contentinfo landmark. */
+  .tg-page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--tg-gutter);
+    min-width: 0;
+  }
+
+  /* The landmark takes focus from the skip link, and that focus is a place in
+     the document rather than a control: the heading below it is what the reader
+     is being sent to, so the ring would point at the wrong thing. */
+  .tg-page:focus,
+  .tg-bare__body:focus {
+    outline: none;
+  }
+
+  /* ── skip link ──
+     First in the tab order on every shell, off-screen until it is focused. It
+     lands on the canvas, so it is the bone pill a primary control on the canvas
+     is, with the ink edge that keeps it off calm's bone canvas too, and it
+     takes the accent ring the canvas gives every other control. */
+  .tg-skip {
+    position: fixed;
+    top: var(--tg-gutter);
+    left: 50%;
+    z-index: var(--tg-z-toast);
+    padding: 12px 22px;
+    font-size: var(--tg-text-md);
+    font-weight: 700;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border: var(--tg-line-w) solid var(--tg-line);
+    border-radius: var(--tg-radius-pill);
+    transform: translate(-50%, calc(-100% - var(--tg-gutter) * 2));
+    transition: transform var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-skip:focus-visible {
+    transform: translate(-50%, 0);
+  }
+
+  [dir='rtl'] .tg-skip {
+    right: 50%;
+    left: auto;
+    transform: translate(50%, calc(-100% - var(--tg-gutter) * 2));
+  }
+
+  [dir='rtl'] .tg-skip:focus-visible {
+    transform: translate(50%, 0);
+  }
+
+  .tg-main--fill {
+    min-height: calc(100vh - var(--tg-gutter) * 2);
+  }
+
+  /* page head on the canvas */
+  .tg-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    padding: 10px 8px 2px;
+    color: var(--tg-on-bg);
+  }
+
+  .tg-head__lead {
+    min-width: 0;
+  }
+
+  /* ── muted text drawn straight onto the canvas ──
+     The page head and the app bar set `color`, but that only reaches text with
+     no color of its own. The four muted helpers name --tg-ink-2 or --tg-ink-3
+     themselves, and those are tile tones: on the green canvas ink-3 is 1.51:1,
+     which is what the month stepper on the calendar and the week stepper on the
+     social planner were reading at. The canvas has one muted step, so all four
+     take it.
+
+     Written as a color on the helper classes rather than as a re-pointing of
+     the ink roles on the bar: the roles inherit, and a segmented track or a
+     soft button inside the bar is a piece of bone sitting on the canvas, not a
+     piece of canvas, so it would have inherited bone text onto a bone fill. */
+  .tg-head :is(.tg-tiny, .tg-caps, .tg-lbl, .tg-muted),
+  .tg-frame__bar :is(.tg-tiny, .tg-caps, .tg-lbl, .tg-muted) {
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-head__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: var(--tg-text-xs);
+    font-weight: 600;
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-head__crumbs a:hover {
+    color: var(--tg-on-bg);
+  }
+
+  .tg-head__crumbs svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .tg-head__title {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    font-size: var(--tg-text-3xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .tg-head__sub {
+    margin: 6px 0 0;
+    font-size: var(--tg-text-md);
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-head__grow {
+    flex: 1;
+  }
+
+  .tg-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .tg-head--compact {
+    align-items: center;
+    padding-top: 2px;
+  }
+
+  .tg-head--compact .tg-head__title {
+    font-size: var(--tg-text-xl);
+  }
+
+  /* bento grid */
+  .tg-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--tg-gutter);
+  }
+
+  .tg-s1 {
+    grid-column: span 1;
+  }
+
+  .tg-s2 {
+    grid-column: span 2;
+  }
+
+  .tg-s3 {
+    grid-column: span 3;
+  }
+
+  .tg-s4 {
+    grid-column: span 4;
+  }
+
+  .tg-s5 {
+    grid-column: span 5;
+  }
+
+  .tg-s6 {
+    grid-column: span 6;
+  }
+
+  .tg-s7 {
+    grid-column: span 7;
+  }
+
+  .tg-s8 {
+    grid-column: span 8;
+  }
+
+  .tg-s9 {
+    grid-column: span 9;
+  }
+
+  .tg-s12 {
+    grid-column: span 12;
+  }
+
+  .tg-r2 {
+    grid-row: span 2;
+  }
+
+  /* tile head row */
+  .tg-th {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* A head whose trailing pieces caption the title rather than act on it: they
+     keep its company instead of being thrown to the far side of a wide tile. */
+  .tg-th--pack {
+    justify-content: flex-start;
+  }
+
+  .tg-th h3,
+  .tg-th h2 {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    font-size: var(--tg-text-lg);
+    font-weight: 700;
+    line-height: var(--tg-leading-tight);
+    letter-spacing: var(--tg-track-title);
+  }
+
+  .tg-th__more {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-th__more:hover {
+    color: var(--tg-ink);
+  }
+
+  .tg-th__more svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* footer line on the canvas */
+  .tg-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    align-items: center;
+    padding: 4px 8px 2px;
+    margin-top: auto;
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-footer a:hover {
+    color: var(--tg-on-bg);
+  }
+
+  .tg-footer__grow {
+    flex: 1;
+  }
+
+  /* app frame: an app fills the shell and owns its toolbar */
+  .tg-frame {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--tg-gutter);
+    height: calc(100vh - var(--tg-gutter) * 2);
+    min-height: 560px;
+  }
+
+  .tg-frame__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    min-height: var(--tg-control-h);
+    padding: 4px 8px 0;
+    color: var(--tg-on-bg);
+  }
+
+  .tg-frame__title {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-size: var(--tg-text-xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-frame__grow {
+    flex: 1;
+  }
+
+  .tg-frame__body {
+    display: grid;
+    gap: var(--tg-gutter);
+    min-height: 0;
+  }
+
+  .tg-frame__body--2 {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  }
+
+  .tg-frame__body--3 {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(240px, 300px);
+  }
+
+  .tg-frame__body--3b {
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr) minmax(220px, 280px);
+  }
+
+  .tg-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--tg-tile-pad);
+    overflow: hidden;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+  }
+
+  /* The scrolling body of a pane. It keeps a bleed's worth of padding on both
+     sides and pulls it back with the same margin, so the column keeps its
+     width while the clip box is wide enough for a picked row's corners and a
+     focus ring to be drawn in full. The right-hand padding is also the
+     scrollbar's gutter. */
+  .tg-pane__scroll {
+    container: tg-pane / inline-size;
+    flex: 1;
+    min-height: 0;
+    padding-inline: var(--tg-row-bleed);
+    margin-inline: calc(var(--tg-row-bleed) * -1);
+    overflow: auto;
+  }
+
+  .tg-pane--inset {
+    background: var(--tg-surface-2);
+  }
+
+  /* bare shell for auth and errors */
+  .tg-bare {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    padding: var(--tg-gutter);
+    color: var(--tg-on-bg);
+  }
+
+  .tg-bare__top {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+  }
+
+  .tg-bare__body {
+    display: grid;
+    place-items: center;
+    padding: var(--tg-space-6) 0;
+  }
+
+  .tg-bare__card {
+    width: min(100%, 460px);
+  }
+
+  .tg-bare__card--wide {
+    width: min(100%, 760px);
+  }
+
+  .tg-bare__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 6px 8px;
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    color: var(--tg-on-bg-2);
+  }
+
+  /* loader: the Suspense fallback inside the main column */
+  .tg-loader {
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-loader__ring {
+    width: 28px;
+    height: 28px;
+    border: var(--tg-focus-w) solid var(--tg-on-bg-line);
+    border-top-color: var(--tg-on-bg);
+    border-radius: 50%;
+    animation: tg-spin var(--tg-dur-4) linear infinite;
+  }
+
+  [data-tg-motion='reduced'] .tg-loader__ring {
+    animation: none;
+  }
+
+  /* layer for portals */
+  #tg-layer {
+    position: relative;
+    z-index: var(--tg-z-layer);
+  }
+
+  /* scrim */
+  .tg-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--tg-z-layer);
+    background: var(--tg-scrim);
+    animation: tg-fade-in var(--tg-dur-2) var(--tg-ease-out) both;
+  }
+
+  /* An overlay whose presence is held by usePresence carries `data-status`, and
+     the entrance animation is replaced rather than transitioned away: an
+     animation that has filled outranks a transition on the same property, so the
+     only way back out is another animation. The page underneath takes the
+     pointer again the moment the close begins. */
+  .tg-scrim[data-status='close'] {
+    pointer-events: none;
+    animation: tg-fade-out var(--tg-dur-2) var(--tg-ease-in) forwards;
+  }
+
+  /* toast region (fixed chrome: the region never animates, each toast pops in) */
+  .tg-toasts {
+    position: fixed;
+    inset-block-end: 20px;
+    inset-inline-end: 20px;
+    z-index: var(--tg-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(calc(100vw - 40px), 420px);
+    pointer-events: none;
+  }
+
+  .tg-toasts > * {
+    pointer-events: auto;
+  }
+
+  /* command palette */
+  .tg-cmd {
+    position: fixed;
+    inset: 0;
+    z-index: var(--tg-z-layer);
+    display: grid;
+    grid-template-rows: 12vh auto;
+    justify-items: center;
+    padding: 0 var(--tg-gutter);
+  }
+
+  .tg-cmd__scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--tg-scrim);
+    animation: tg-fade-in var(--tg-dur-2) var(--tg-ease-out) both;
+  }
+
+  .tg-cmd__panel {
+    position: relative;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100%, 600px);
+    max-height: 70vh;
+    padding: 12px;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+    animation: tg-pop var(--tg-dur-2) var(--tg-ease-out) both;
+  }
+
+  .tg-cmd__input {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    height: var(--tg-input-h);
+    padding: 0 18px;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  /* The inner input clears its own outline, so the pill wears the ring. The
+     palette autofocuses the field, but focus can also come back to it from the
+     list, and that move needs to be visible. */
+  .tg-cmd__input:focus-within {
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
+  }
+
+  .tg-cmd__input input {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--tg-text-md);
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+    outline: 0;
+  }
+
+  .tg-cmd__input svg {
+    flex: none;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-cmd__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: auto;
+  }
+
+  .tg-cmd__sec {
+    padding: 10px 14px 4px;
+  }
+
+  .tg-cmd__item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    height: var(--tg-nav-h);
+    padding: 0 14px;
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    text-align: start;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-cmd__item svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .tg-cmd__item .tg-cmd__group {
+    margin-inline-start: auto;
+    font-size: var(--tg-text-xs);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-cmd__item:hover,
+  .tg-cmd__item.is-active {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-cmd__item.is-active .tg-cmd__group {
+    color: var(--tg-ink-2);
+  }
+
+  .tg-cmd__empty {
+    padding: 24px;
+    font-weight: 500;
+    color: var(--tg-ink-3);
+    text-align: center;
+  }
+
+  .tg-cmd__foot {
+    display: flex;
+    gap: 14px;
+    padding: 4px 14px 2px;
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  /* drawer (customizer, mobile island, page drawers) */
+  .tg-drawer {
+    position: fixed;
+    inset-block: var(--tg-gutter);
+    inset-inline-end: var(--tg-gutter);
+    z-index: var(--tg-z-layer);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(calc(100vw - var(--tg-gutter) * 2), 380px);
+    padding: var(--tg-tile-pad);
+    overflow: auto;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+    animation: tg-slide-in-end var(--tg-dur-3) var(--tg-ease-out) both;
+  }
+
+  [dir='rtl'] .tg-drawer {
+    --tg-slide-x: -100%;
+  }
+
+  .tg-drawer--start {
+    inset-inline: var(--tg-gutter) auto;
+    --tg-slide-x: -100%;
+  }
+
+  [dir='rtl'] .tg-drawer--start {
+    --tg-slide-x: 100%;
+  }
+
+  /* After the direction rules, so a drawer leaves towards whichever edge it
+     arrived from. */
+  .tg-drawer[data-status='close'] {
+    pointer-events: none;
+    animation: tg-slide-out-end var(--tg-dur-2) var(--tg-ease-in) forwards;
+  }
+
+  .tg-drawer--wide {
+    width: min(calc(100vw - var(--tg-gutter) * 2), 560px);
+  }
+
+  .tg-drawer__head {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tg-drawer__head h2 {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-size: var(--tg-text-xl);
+    font-weight: 800;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-drawer__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tg-drawer__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  /* customizer rows */
+  .tg-cz__row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tg-cz__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tg-cz__swatch {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    height: var(--tg-control-h-sm);
+    padding: 0 12px 0 6px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    background: var(--tg-surface-2);
+    border: var(--tg-line-w) solid transparent;
+    border-radius: var(--tg-radius-pill);
+  }
+
+  /* Half the canvas, half the scheme's own accent, split hard: a scheme moves
+     both, and the dot is the smallest honest preview of that. */
+  .tg-cz__swatch i {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 22px;
+    overflow: hidden;
+    background: var(--tg-bg);
+    border-radius: 50%;
+  }
+
+  .tg-cz__swatch i::after {
+    position: absolute;
+    inset: 0 0 0 50%;
+    content: '';
+    background: var(--tg-accent);
+  }
+
+  .tg-cz__swatch.is-active {
+    color: var(--tg-ink);
+    border-color: var(--tg-edge);
+  }
+
+  .tg-cz__code {
+    padding: 12px 14px;
+    overflow: auto;
+    font-family: var(--tg-font-mono);
+    font-size: var(--tg-text-xs);
+    line-height: 1.5;
+    white-space: pre;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-md);
+  }
+
+  /* placeholder page */
+  .tg-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 300px;
+  }
+
+  @media (max-width: 1180px) {
+    .tg-s3,
+    .tg-s4,
+    .tg-s5,
+    .tg-s6,
+    .tg-s7,
+    .tg-s8,
+    .tg-s9 {
+      grid-column: span 6;
+    }
+
+    .tg-s2 {
+      grid-column: span 3;
+    }
+
+    .tg-frame__body--3,
+    .tg-frame__body--3b {
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+    }
+
+    .tg-frame__body--3 > :nth-child(3),
+    .tg-frame__body--3b > :nth-child(3) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .tg-app {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 10px;
+    }
+
+    .tg-s1,
+    .tg-s2,
+    .tg-s3,
+    .tg-s4,
+    .tg-s5,
+    .tg-s6,
+    .tg-s7,
+    .tg-s8,
+    .tg-s9 {
+      grid-column: span 12;
+    }
+
+    .tg-r2 {
+      grid-row: auto;
+    }
+
+    .tg-num--hero {
+      font-size: 56px;
+    }
+
+    .tg-head__title {
+      font-size: var(--tg-text-2xl);
+    }
+
+    /* The menu button keeps a line of its own. Beside a short title it moved up
+       next to the text, so it sat somewhere different from page to page. */
+    .tg-head__lead {
+      flex-basis: 100%;
+    }
+
+    /* A head row with chips or an assignee beside the title has no room for all
+       of it on one line: let it wrap so the title keeps the full width instead
+       of being crushed to a letter or two. */
+    .tg-th {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    .tg-frame {
+      height: auto;
+      min-height: calc(100vh - 20px);
+    }
+
+    .tg-frame__body--2,
+    .tg-frame__body--3,
+    .tg-frame__body--3b {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tg-frame__body--2 > :first-child,
+    .tg-frame__body--3 > :first-child,
+    .tg-frame__body--3b > :first-child {
+      max-height: 320px;
+    }
+
+    .tg-cmd {
+      grid-template-rows: 6vh auto;
+    }
+  }
+}

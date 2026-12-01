@@ -1,0 +1,210 @@
+/*
+ * Tangram roles: the default (light) theme. Components consume these and only
+ * these. specs/DESIGN-SYSTEM.md §3 is the table this file implements.
+ *
+ * Every color role is built from the scheme scale below, so a color scheme
+ * (_themes.css) redefines thirteen values and the whole palette follows: the
+ * canvas, the tiles, the ink, the primary and the charts. The role block also
+ * matches [data-tg-scheme], which is how a preview swatch paints itself in
+ * another scheme without a literal color anywhere in a component.
+ */
+:root {
+  color-scheme: light;
+
+  /* ── the scheme scale: green, the brand (see _themes.css §presets) ── */
+  --tg-scheme-deep: var(--tg-green-700); /* the canvas and the primary */
+  --tg-scheme-deep-2: var(--tg-green-800); /* deeper canvas, primary pressed */
+  --tg-scheme-lift: var(--tg-green-400); /* the tone that reads on a dark tile */
+  --tg-scheme-tint-1: var(--tg-bone-100); /* light tiles, text on the canvas */
+  --tg-scheme-tint-2: var(--tg-bone-200);
+  --tg-scheme-tint-3: var(--tg-bone-300);
+  --tg-scheme-shade-1: var(--tg-ink-900); /* the ink, and tiles in dark mode */
+  --tg-scheme-shade-2: var(--tg-ink-800);
+  --tg-scheme-shade-3: var(--tg-ink-700);
+  --tg-scheme-mute-1: var(--tg-sage-700); /* secondary text on a light tile */
+  --tg-scheme-mute-2: var(--tg-sage-600); /* tertiary text on a light tile */
+  --tg-scheme-mute-3: var(--tg-sage-350); /* tertiary text on a dark tile */
+  --tg-scheme-mute-4: var(--tg-sage-300); /* secondary text on a dark tile */
+
+  /* The signals belong to the scheme too: a hero tile, a good tile and an
+     urgent tile have to sit on their own canvas, not on green's. Each family
+     turns them to its own hue at the same lightness and chroma, so "hero",
+     "good" and "urgent" read at the same strength whichever scheme is on. */
+  --tg-scheme-accent: var(--tg-butter-400); /* the hero tile, and pending */
+  --tg-scheme-accent-deep: var(--tg-butter-600); /* accent as a mark on a light tile */
+  --tg-scheme-good: var(--tg-mint-300); /* the good tile: a tint, carries ink */
+  --tg-scheme-good-deep: var(--tg-mint-600); /* good as a mark on a light tile */
+  --tg-scheme-bad: var(--tg-coral-500); /* the urgent tile */
+  --tg-scheme-bad-deep: var(--tg-rust-700); /* bad as text on a light tile */
+  --tg-scheme-bad-mark: var(--tg-coral-600); /* bad as a mark on a light tile */
+  /* the three softs precomputed, for browsers without color-mix() */
+  --tg-scheme-accent-soft: var(--tg-butter-200);
+  --tg-scheme-good-soft: var(--tg-mint-200);
+  --tg-scheme-bad-soft: var(--tg-coral-200);
+
+  /* ── layout tokens that density redefines. They stay on the root: an element
+     carrying data-tg-scheme is a color preview, not a second layout. ── */
+  --tg-tile-pad: 22px;
+  --tg-gutter: 16px;
+  /* How far a picked row bleeds past its column, and the inline padding a
+     scrolling pane keeps so that bleed is never clipped. The two are one
+     number on purpose: see .tg-pane__scroll and .tg-list__pick. */
+  --tg-row-bleed: 8px;
+  --tg-row-h: 52px;
+  --tg-control-h: 44px;
+  --tg-control-h-sm: 36px;
+  --tg-input-h: 46px;
+  --tg-island-w: 240px;
+  --tg-island-rail-w: 76px;
+  --tg-nav-h: 42px;
+
+  /* z-index scale */
+  --tg-z-island: 20;
+  --tg-z-sticky: 30;
+  --tg-z-layer: 100;
+  --tg-z-toast: 110;
+}
+
+:root,
+[data-tg-scheme] {
+  /* canvas */
+  --tg-bg: var(--tg-scheme-deep);
+  --tg-bg-2: var(--tg-scheme-deep-2);
+  --tg-on-bg: var(--tg-scheme-tint-1);
+  /* The subtitle on the canvas, and the second text step on a green tile. At
+     the concept's 70% it was 5.32:1 on the canvas but 4.35:1 on the green
+     tile's own inset (the canvas with 8% bone in it), which is where the
+     tabs on a detail page sit. At 78% it is 5.05:1 there, 6.17:1 on the
+     canvas and 7.68:1 on the tile, and green is the darkest of the five. */
+  --tg-on-bg-2: color-mix(in srgb, var(--tg-on-bg) 78%, var(--tg-bg));
+  /* The boundary a ghost button and the loader ring wear on the canvas. It is
+     a control boundary, so it owes 3:1 (WCAG 1.4.11): at the concept's 35% it
+     was 2.45:1 on green, the darkest canvas of the five. At 50% it is 3.52:1
+     on green and 3.97:1 or better on cocoa, navy and plum. Calm restates it as
+     full ink, since its canvas is a tint. */
+  --tg-on-bg-line: color-mix(in srgb, var(--tg-on-bg) 50%, var(--tg-bg));
+  --tg-on-bg-soft: color-mix(in srgb, var(--tg-on-bg) 8%, var(--tg-bg));
+
+  /* surfaces */
+  --tg-surface: var(--tg-scheme-tint-1);
+  --tg-surface-2: var(--tg-scheme-tint-2);
+  --tg-inset: var(--tg-scheme-tint-3);
+
+  /* text */
+  --tg-ink: var(--tg-scheme-shade-1);
+  --tg-ink-2: var(--tg-scheme-mute-1);
+  --tg-ink-3: var(--tg-scheme-mute-2);
+  --tg-bad-text: var(--tg-scheme-bad-deep);
+
+  /* brand and accent */
+  --tg-primary: var(--tg-scheme-deep);
+  --tg-primary-2: var(--tg-scheme-deep-2);
+  --tg-primary-ink: var(--tg-scheme-tint-1);
+  --tg-accent: var(--tg-scheme-accent);
+  --tg-accent-ink: var(--tg-scheme-shade-1);
+  --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 45%, var(--tg-surface));
+
+  /* status: the signal colors are fixed, their soft tints sit on the scheme */
+  --tg-good: var(--tg-scheme-good);
+  --tg-good-soft: color-mix(in srgb, var(--tg-good) 50%, var(--tg-surface));
+  /* ── the three marks ──
+     A signal has up to three jobs, and they do not want the same tone. As a
+     tile it is a fill that carries ink on top of it. As text on a light tile it
+     owes 4.5:1. As a *mark* — a bar, a ring, a chart series, a sparkline — it
+     is a graphic that has to be told apart from the tile behind it, which is
+     3:1 (WCAG 1.4.11), and the tile tones do not get close: butter is 1.26:1 on
+     bone, coral 2.68:1 and the good tint 1.1:1 against its own track.
+
+     So each signal names a mark tone, deep enough to clear 3:1 on a tile and on
+     an inset tile, and close enough in lightness to the other two that a chart
+     drawn from all three reads as one palette (they sit within 0.03 of each
+     other in oklab L). The dark theme puts the tints back below, where an ink
+     tile makes them the brighter, better mark. */
+  --tg-accent-mark: var(--tg-scheme-accent-deep);
+  --tg-good-mark: var(--tg-scheme-good-deep);
+  --tg-bad-mark: var(--tg-scheme-bad-mark);
+  --tg-warn: var(--tg-scheme-accent);
+  --tg-bad: var(--tg-scheme-bad);
+  --tg-bad-soft: color-mix(in srgb, var(--tg-bad) 35%, var(--tg-surface));
+  --tg-info: var(--tg-scheme-deep);
+  --tg-info-ink: var(--tg-scheme-tint-1);
+  --tg-focus: var(--tg-scheme-accent);
+
+  /* scrollbars: a bar belongs to whatever it scrolls over, so the pair travels
+     with the surface rather than being one global color. This is the canvas
+     pair; base.css sets the pair for each surface and paints both. */
+  --tg-scroll-track: var(--tg-bg);
+  --tg-scroll-thumb: color-mix(in srgb, var(--tg-on-bg) 26%, var(--tg-bg));
+
+  /* lines and tracks */
+  --tg-line: var(--tg-scheme-shade-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-ink) 12%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-ink) 8%, transparent);
+  /* The edge anything visibly bordered wears: a menu, a flyout, an outlined
+     button or chip, a checkbox, an open select, a field holding the caret. A
+     full --tg-line there reads as a black outline around a pill, which is
+     louder than the element deserves, so the edge is the same line at just
+     over half strength: 3.61:1 on bone, which clears the 3:1 a control
+     boundary owes, and no longer the loudest thing on the tile.
+
+     It does NOT follow --tg-line down the tree on its own. A custom property
+     resolves its own var()s on the element that *declares* it, so this one
+     freezes to whatever --tg-line won here, on the root — which is why an
+     outline chip on the canvas wore an ink edge (1.31:1 on green) and an
+     outline button on a butter tile in the dark theme wore a bone one
+     (1.13:1). Every block that restates --tg-line restates this with it; the
+     row separator in _recipes.css is written around the same trap.
+
+     --tg-line itself stays full strength, and is only ever a fill or a
+     deliberate mark: the tick inside a checked box, the dot in a radio, the
+     ring a selected card takes. Those say something; an edge does not. */
+  --tg-edge: color-mix(in srgb, var(--tg-line) 55%, transparent);
+  --tg-line-focus: var(--tg-edge);
+  --tg-shadow-1: none;
+
+  /* sorot kode inline: latar dan garis tepi mengikuti warna tema aktif */
+  --tg-kode-bg: color-mix(in srgb, var(--tg-primary) 9%, var(--tg-surface));
+  --tg-kode-border: color-mix(in srgb, var(--tg-primary) 34%, transparent);
+
+  /* overlays */
+  --tg-scrim: color-mix(in srgb, var(--tg-scheme-shade-1) 55%, transparent);
+}
+
+/* Inside a tile or the island the butter ring would sit on bone (1.26:1), so the
+   ring is ink there. The dark theme puts butter back (11.4:1 on ink).
+
+   Every surface that paints itself in --tg-surface belongs on this list. The
+   pane and the flyout were missing, so a control inside either kept the canvas
+   ring: butter on bone (1.11:1), and in dark calm an ink ring on an ink pane
+   (1:1). They own their background exactly as a tile does, so they own the
+   ring that sits on it. */
+.tg-tile,
+.tg-pane,
+.tg-island,
+.tg-menu,
+.tg-flyout,
+.tg-dialog,
+.tg-drawer,
+.tg-cmd__panel,
+.tg-actionbar {
+  --tg-focus: var(--tg-ink);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  :root,
+  [data-tg-scheme] {
+    --tg-on-bg-2: var(--tg-blend-bone-78-green);
+    --tg-on-bg-line: var(--tg-blend-bone-50-green);
+    --tg-on-bg-soft: var(--tg-blend-bone-8-green);
+    --tg-scroll-thumb: var(--tg-blend-bone-35-green);
+    --tg-line-2: var(--tg-blend-ink-12-bone);
+    --tg-line-3: var(--tg-blend-ink-8-bone);
+    --tg-edge: var(--tg-blend-ink-55-bone);
+    --tg-line-focus: var(--tg-blend-ink-55-bone);
+    --tg-accent-soft: var(--tg-scheme-accent-soft);
+    --tg-good-soft: var(--tg-scheme-good-soft);
+    --tg-bad-soft: var(--tg-scheme-bad-soft);
+    --tg-kode-bg: var(--tg-surface-2);
+    --tg-kode-border: var(--tg-edge);
+  }
+}

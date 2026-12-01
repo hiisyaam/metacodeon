@@ -1,0 +1,3057 @@
+/*
+ * Tangram components: every .tg-* class the ui/ kit renders. Layout inside
+ * components is Tailwind utilities in the TSX; the look lives here, on roles.
+ */
+@layer components {
+  /* ── buttons: every control is a pill ── */
+  .tg-btn {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    height: var(--tg-control-h);
+    padding: 0 18px;
+    font-size: var(--tg-text-md);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--tg-scheme-shade-1);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    background: var(--tg-scheme-tint-1);
+    border: var(--tg-line-w) solid transparent;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      transform var(--tg-dur-2) var(--tg-ease-out),
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2),
+      border-color var(--tg-dur-2),
+      opacity var(--tg-dur-2);
+  }
+
+  .tg-btn svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .tg-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .tg-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .tg-btn:disabled,
+  .tg-btn[aria-disabled='true'] {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  .tg-btn--primary {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-btn--primary:hover {
+    background: var(--tg-primary-2);
+  }
+
+  .tg-btn--accent {
+    color: var(--tg-accent-ink);
+    background: var(--tg-accent);
+  }
+
+  .tg-btn--danger {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+  }
+
+  .tg-btn--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-btn--soft {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-btn--soft:hover {
+    background: var(--tg-inset);
+  }
+
+  .tg-btn--line {
+    color: var(--tg-ink);
+    background: transparent;
+    border-color: var(--tg-edge);
+  }
+
+  .tg-btn--ghost {
+    color: var(--tg-on-bg);
+    background: transparent;
+    border-color: var(--tg-on-bg-line);
+  }
+
+  .tg-btn--ghost:hover {
+    border-color: var(--tg-on-bg);
+  }
+
+  .tg-btn--surface {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-scheme-tint-1);
+  }
+
+  .tg-btn--quiet {
+    color: var(--tg-ink-2);
+    background: transparent;
+  }
+
+  .tg-btn--quiet:hover {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-btn--sm {
+    gap: 7px;
+    height: var(--tg-control-h-sm);
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+  }
+
+  .tg-btn--sm svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tg-btn--lg {
+    height: 52px;
+    padding: 0 24px;
+    font-size: var(--tg-text-lg);
+  }
+
+  .tg-btn--icon {
+    width: var(--tg-control-h);
+    padding: 0;
+  }
+
+  .tg-btn--icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tg-btn--icon.tg-btn--sm {
+    width: var(--tg-control-h-sm);
+  }
+
+  .tg-btn--icon.tg-btn--sm svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tg-btn--block {
+    width: 100%;
+  }
+
+  .tg-btn--round {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .tg-btn--round svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tg-btn__dot {
+    position: absolute;
+    top: 9px;
+    inset-inline-end: 10px;
+    width: 9px;
+    height: 9px;
+    background: var(--tg-bad);
+    border: var(--tg-line-w) solid var(--tg-scheme-tint-1);
+    border-radius: 50%;
+  }
+
+  .tg-btn.is-loading {
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .tg-btn.is-loading::after {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    content: '';
+    border: var(--tg-line-w) solid currentcolor;
+    border-color: var(--tg-ink-3) var(--tg-ink-3) var(--tg-ink-3) transparent;
+    border-radius: 50%;
+    animation: tg-spin var(--tg-dur-4) linear infinite;
+  }
+
+  .tg-btn--primary.is-loading::after,
+  .tg-btn--ink.is-loading::after {
+    border-color: var(--tg-scheme-tint-1) var(--tg-scheme-tint-1) var(--tg-scheme-tint-1)
+      transparent;
+  }
+
+  .tg-btn.is-selected {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  /* button groups */
+  .tg-btns {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* ── fields and inputs ── */
+  .tg-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .tg-field--fixed {
+    flex: none;
+  }
+
+  .tg-field__label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    line-height: var(--tg-leading-tight);
+    color: var(--tg-ink-2);
+  }
+
+  .tg-field__req {
+    color: var(--tg-bad);
+  }
+
+  .tg-field__hint {
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-field__error {
+    font-size: var(--tg-text-xs);
+    font-weight: 600;
+    color: var(--tg-bad-text);
+  }
+
+  .tg-input {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    height: var(--tg-input-h);
+    padding: 0 16px;
+    font-size: var(--tg-text-md);
+    font-weight: 500;
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+    border: var(--tg-line-w) solid transparent;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      border-color var(--tg-dur-2);
+  }
+
+  .tg-input > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--tg-ink-3);
+  }
+
+  /* A time field has to hold "02:00 PM" and the browser's own picker button, so
+     it keeps a floor of its own whatever width the field is given. */
+  .tg-input:has(input[type='time']) {
+    min-width: 9.5rem;
+  }
+
+  .tg-input input,
+  .tg-input textarea {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    font-weight: 500;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    outline: 0;
+  }
+
+  .tg-input input::placeholder,
+  .tg-input textarea::placeholder {
+    color: var(--tg-ink-3);
+    opacity: 1;
+  }
+
+  /* The focus state used to be the background stepping from surface-2 to
+     surface (1.14:1) plus the resting outline-button edge, which is neither a
+     3:1 indicator nor distinguishable from a button sitting at rest. The field
+     now takes the same ring as every other control; the fill and the edge stay
+     as the supporting half of the state. */
+  .tg-input:focus-within {
+    background: var(--tg-surface);
+    border-color: var(--tg-line-focus);
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
+  }
+
+  /* On an inset surface the field's own fill is the surface, so it had no edge
+     at all: there it takes the tile's bone, one step the other way. */
+  .tg-pane--inset .tg-input,
+  .tg-tile--inset .tg-input {
+    background: var(--tg-surface);
+  }
+
+  .tg-input.is-invalid {
+    border-color: var(--tg-bad);
+  }
+
+  .tg-input.is-disabled {
+    color: var(--tg-ink-3);
+    background: var(--tg-inset);
+    opacity: 0.7;
+  }
+
+  .tg-input--sm {
+    height: var(--tg-control-h-sm);
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+  }
+
+  .tg-input--area {
+    align-items: flex-start;
+    height: auto;
+    min-height: 100px;
+    padding: 12px 16px;
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-input--area textarea {
+    height: auto;
+    min-height: 72px;
+    line-height: var(--tg-leading-body);
+    resize: vertical;
+  }
+
+  .tg-input__affix {
+    flex: none;
+    font-weight: 600;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-input__chev {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: auto;
+    color: var(--tg-ink-3);
+    pointer-events: none;
+  }
+
+  /* ── select ── */
+  /* The product has no native <select>: the OS menu one opens is the single
+     surface no token reaches. The trigger is a button wearing the field's pill,
+     so a select still lines up with the inputs beside it, and the list it opens
+     is the menu surface. */
+  .tg-select {
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .tg-select.is-disabled {
+    cursor: not-allowed;
+  }
+
+  .tg-select.is-open {
+    background: var(--tg-surface);
+    border-color: var(--tg-edge);
+  }
+
+  .tg-select__label {
+    flex: none;
+    font-weight: 600;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-select__value {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+  }
+
+  .tg-select__value.is-empty {
+    color: var(--tg-ink-3);
+  }
+
+  .tg-select__chev {
+    transition: transform var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-select.is-open .tg-select__chev {
+    transform: rotate(180deg);
+  }
+
+  /* A filter pill fits its text rather than its column, and fills with ink once
+     it holds a value: an active filter has to read from across the tile. */
+  .tg-select--filter {
+    flex: none;
+    width: auto;
+    max-width: 100%;
+    height: var(--tg-control-h-sm);
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+  }
+
+  .tg-select--filter .tg-select__label::after {
+    content: ':';
+  }
+
+  .tg-select--filter .tg-select__value {
+    flex: 0 1 auto;
+    font-weight: 600;
+  }
+
+  .tg-select--filter.is-on {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  /* The pill inverts when it is on — the surface becomes the text and the ink
+     becomes the fill — and the muted placeholder has to invert with it. Left on
+     --tg-ink-3 it was a bone-tile tone on a bone fill in the dark theme, at
+     2.20:1. The pill is small and already named by its label. */
+  .tg-select--filter.is-on .tg-select__value.is-empty {
+    color: inherit;
+  }
+
+  .tg-select--filter.is-on > svg,
+  .tg-select--filter.is-on .tg-select__label,
+  .tg-select--filter.is-on .tg-select__chev {
+    color: var(--tg-surface);
+    opacity: 0.7;
+  }
+
+  /* The listbox is the menu with a checked row, and never reads narrower than
+     the pill that opened it. */
+  .tg-listbox {
+    min-width: min(var(--tg-select-w, 200px), 100vw);
+  }
+
+  .tg-option {
+    cursor: pointer;
+  }
+
+  /* What is chosen is said by the check and the ink weight; the fill is left to
+     hover and the keyboard, so the two states never read as one. */
+  .tg-option.is-selected {
+    font-weight: 700;
+    color: var(--tg-ink);
+  }
+
+  .tg-option.is-disabled {
+    color: var(--tg-ink-3);
+    pointer-events: none;
+  }
+
+  .tg-input input[type='date'],
+  .tg-input input[type='time'] {
+    color-scheme: inherit;
+  }
+
+  .tg-input input[type='number'] {
+    appearance: textfield;
+  }
+
+  .tg-input input[type='number']::-webkit-outer-spin-button,
+  .tg-input input[type='number']::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  .tg-fields {
+    display: grid;
+    gap: 14px;
+  }
+
+  .tg-fields--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tg-fields--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* A pane column can be 220px wide, where two fields side by side leave each
+     one under 7rem — narrower than the floor a time field alone keeps, so the
+     pair pushed out of the pane and was cut off at its edge. Measured against
+     the pane, not the window: the window can be wide while the column is not. */
+  @container tg-pane (max-width: 24rem) {
+    .tg-fields--2,
+    .tg-fields--3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ── selection ── */
+  .tg-check {
+    position: relative;
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* The real control is offscreen but still focusable, and its label is the
+     containing block: without `position: relative` above it falls back to the
+     page, escapes the pane it lives in and stretches the document past the
+     viewport, so a full-height page picks up a scrollbar over empty canvas. */
+  .tg-check input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .tg-check__box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    border: var(--tg-line-w) solid var(--tg-edge);
+    border-radius: var(--tg-radius-check);
+    transition:
+      background-color var(--tg-dur-2),
+      transform var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-check__box::after {
+    width: 9px;
+    height: 5px;
+    content: '';
+    border: var(--tg-check-w) solid var(--tg-surface);
+    border-top: 0;
+    border-right: 0;
+    opacity: 0;
+    transform: translateY(-1px) rotate(-45deg) scale(0.6);
+    transition:
+      opacity var(--tg-dur-1),
+      transform var(--tg-dur-2) var(--tg-ease-spring);
+  }
+
+  .tg-check input:checked + .tg-check__box {
+    background: var(--tg-line);
+  }
+
+  .tg-check input:checked + .tg-check__box::after {
+    opacity: 1;
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+  }
+
+  .tg-check input:indeterminate + .tg-check__box {
+    background: var(--tg-line);
+  }
+
+  .tg-check input:indeterminate + .tg-check__box::after {
+    width: 10px;
+    height: 0;
+    border-width: 0 0 2.5px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .tg-check input:focus-visible + .tg-check__box {
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
+  }
+
+  .tg-check input:disabled ~ * {
+    opacity: 0.5;
+  }
+
+  .tg-check--radio .tg-check__box {
+    border-radius: 50%;
+  }
+
+  .tg-check--radio .tg-check__box::after {
+    width: 10px;
+    height: 10px;
+    background: var(--tg-line);
+    border: 0;
+    border-radius: 50%;
+    transform: scale(0.4);
+  }
+
+  .tg-check--radio input:checked + .tg-check__box {
+    background: var(--tg-surface);
+  }
+
+  .tg-check--radio input:checked + .tg-check__box::after {
+    transform: scale(1);
+  }
+
+  .tg-check--sm .tg-check__box {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--tg-radius-check-sm);
+  }
+
+  .tg-check--sm .tg-check__box::after {
+    width: 8px;
+    height: 4px;
+  }
+
+  .tg-check__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tg-check__text small {
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-switch {
+    position: relative;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .tg-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .tg-switch__track {
+    position: relative;
+    flex: none;
+    width: 50px;
+    height: 30px;
+    background: var(--tg-inset);
+    border-radius: var(--tg-radius-pill);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-switch__track::after {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    content: '';
+    background: var(--tg-surface);
+    border-radius: 50%;
+    transition:
+      transform var(--tg-hover-dur) var(--tg-ease-spring),
+      background-color var(--tg-dur-2);
+  }
+
+  .tg-switch input:checked + .tg-switch__track {
+    background: var(--tg-primary);
+  }
+
+  .tg-switch input:checked + .tg-switch__track::after {
+    background: var(--tg-good);
+    transform: translateX(20px);
+  }
+
+  [dir='rtl'] .tg-switch__track::after {
+    right: 4px;
+    left: auto;
+  }
+
+  [dir='rtl'] .tg-switch input:checked + .tg-switch__track::after {
+    transform: translateX(-20px);
+  }
+
+  .tg-switch input:focus-visible + .tg-switch__track {
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
+  }
+
+  .tg-switch input:disabled ~ * {
+    opacity: 0.5;
+  }
+
+  .tg-switch--sm .tg-switch__track {
+    width: 40px;
+    height: 24px;
+  }
+
+  .tg-switch--sm .tg-switch__track::after {
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .tg-switch--sm input:checked + .tg-switch__track::after {
+    transform: translateX(16px);
+  }
+
+  .tg-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-seg__item {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-seg__item svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tg-seg__item:hover {
+    color: var(--tg-ink);
+  }
+
+  .tg-seg__item.is-active,
+  .tg-seg__item[aria-pressed='true'],
+  .tg-seg__item[aria-selected='true'] {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-seg--sm .tg-seg__item {
+    height: 28px;
+    padding: 0 10px;
+    font-size: var(--tg-text-xs);
+  }
+
+  .tg-seg--block {
+    display: flex;
+  }
+
+  .tg-seg--block .tg-seg__item {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .tg-stepper {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-stepper button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-stepper button:hover {
+    background: var(--tg-inset);
+  }
+
+  .tg-stepper button:disabled {
+    opacity: 0.4;
+  }
+
+  .tg-stepper output {
+    min-width: 36px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tg-range {
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    cursor: pointer;
+    background: var(--tg-line-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-range::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    appearance: none;
+    background: var(--tg-ink);
+    border: var(--tg-line-w) solid var(--tg-surface);
+    border-radius: 50%;
+  }
+
+  .tg-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--tg-ink);
+    border: var(--tg-line-w) solid var(--tg-surface);
+    border-radius: 50%;
+  }
+
+  /* ── chips, status, badges ── */
+  .tg-chip {
+    display: inline-flex;
+    flex: none;
+    gap: 6px;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-scheme-shade-1);
+    white-space: nowrap;
+    background: var(--tg-scheme-tint-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-chip svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
+  }
+
+  .tg-chip--good {
+    background: var(--tg-good);
+  }
+
+  .tg-chip--warn {
+    background: var(--tg-warn);
+  }
+
+  .tg-chip--bad {
+    background: var(--tg-bad);
+  }
+
+  .tg-chip--info {
+    color: var(--tg-info-ink);
+    background: var(--tg-info);
+  }
+
+  .tg-chip--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-chip--neutral {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-chip--line {
+    color: var(--tg-ink);
+    background: transparent;
+    border: var(--tg-line-w) solid var(--tg-edge);
+  }
+
+  .tg-chip--sm {
+    height: 24px;
+    padding: 0 9px;
+    font-size: var(--tg-text-2xs);
+  }
+
+  .tg-chip--lg {
+    height: 36px;
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+  }
+
+  .tg-chip__dot {
+    width: 7px;
+    height: 7px;
+    background: currentcolor;
+    border-radius: 50%;
+  }
+
+  .tg-chip button {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: -6px;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .tg-chip button:hover {
+    opacity: 1;
+  }
+
+  .tg-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-count--accent {
+    background: var(--tg-accent);
+  }
+
+  .tg-count--neutral {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-count--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-delta {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    height: 28px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-surface);
+    white-space: nowrap;
+    background: var(--tg-ink);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-delta svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tg-delta--light {
+    color: var(--tg-ink);
+    background: var(--tg-line-2);
+  }
+
+  .tg-delta--good {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-good);
+  }
+
+  .tg-delta--bad {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+  }
+
+  .tg-kbd {
+    padding: 2px 7px;
+    font-family: var(--tg-font-body);
+    font-size: var(--tg-text-2xs);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--tg-ink-3);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-search .tg-kbd {
+    margin-inline-start: auto;
+  }
+
+  .tg-inset .tg-kbd,
+  .tg-input .tg-kbd {
+    background: var(--tg-surface);
+  }
+
+  /* ── avatars ── */
+  .tg-avatar {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: var(--tg-text-xs);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-accent);
+    border-radius: 50%;
+  }
+
+  .tg-avatar--butter {
+    background: var(--tg-accent);
+  }
+
+  /* A butter disc on a butter tile is not a disc at all, so it takes the ink
+     fill there. Only the butter tone needs it; the rest already contrast. */
+  .tg-tile--butter .tg-avatar--butter {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  /* The same on the canvas: a green disc is the canvas color, and an ink disc
+     turns bone there, with bone initials on it. Both take a bone disc. */
+  .tg-on-bg .tg-avatar--green,
+  .tg-on-bg .tg-avatar--ink,
+  .tg-tile--green .tg-avatar--green,
+  .tg-tile--green .tg-avatar--ink {
+    color: var(--tg-bg);
+    background: var(--tg-on-bg);
+  }
+
+  .tg-avatar--coral {
+    background: var(--tg-bad);
+  }
+
+  .tg-avatar--mint {
+    background: var(--tg-good);
+  }
+
+  .tg-avatar--green {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-avatar--bone {
+    background: var(--tg-scheme-tint-3);
+  }
+
+  .tg-avatar--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-avatar--sm {
+    width: 30px;
+    height: 30px;
+    font-size: var(--tg-text-2xs);
+  }
+
+  .tg-avatar--xs {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .tg-avatar--lg {
+    width: 48px;
+    height: 48px;
+    font-size: var(--tg-text-md);
+  }
+
+  .tg-avatar--xl {
+    width: 72px;
+    height: 72px;
+    font-size: var(--tg-text-xl);
+  }
+
+  .tg-avatar svg {
+    width: 45%;
+    height: 45%;
+  }
+
+  .tg-avatars {
+    display: inline-flex;
+  }
+
+  .tg-avatars .tg-avatar {
+    margin-inline-start: -8px;
+    border: var(--tg-focus-w) solid var(--tg-surface);
+  }
+
+  .tg-avatars .tg-avatar:first-child {
+    margin-inline-start: 0;
+  }
+
+  /* The ring is the paint the disc sits on, so the dot reads as its own object
+     on a butter, coral, green or bone disc alike. It is named rather than
+     written as --tg-surface at the call site because a colored tile re-points
+     --tg-surface to the tint, for the elements that invert off it. */
+  .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-surface);
+
+    position: relative;
+  }
+
+  /* A circle's bottom-right point is 14.6% of its width in from the corner of
+     its box, so a fixed 10px dot pinned to that corner only lands on the edge
+     at the one size it was drawn for (34px); at 48px and 72px it floats off
+     the disc. Sized at 29.3% of the avatar the dot's own center is that point,
+     which puts the inset at zero for every size.
+
+     The fill is the scheme's deep good, not --tg-good-mark: the mark role is
+     for a mark on a tile, and a colored tile turns it to ink, which is the one
+     thing a dot on an ink disc cannot be. The tint itself is a surface color
+     and reads as a pale bead rather than a green light (4.13:1 on an ink disc,
+     3.48:1 on bone). */
+  .tg-avatar__status::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    width: 29.3%;
+    height: 29.3%;
+    content: '';
+    background: var(--tg-scheme-good-deep);
+    border: var(--tg-line-w) solid var(--tg-avatar-ring);
+    border-radius: 50%;
+  }
+
+  .tg-avatar__status--away::after {
+    background: var(--tg-warn);
+  }
+
+  .tg-avatar__status--off::after {
+    background: var(--tg-inset);
+  }
+
+  .tg-tile--butter .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-accent);
+  }
+
+  .tg-tile--mint .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-good);
+  }
+
+  .tg-tile--coral .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-bad);
+  }
+
+  .tg-tile--green .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-bg-2);
+  }
+
+  .tg-on-bg .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-bg);
+  }
+
+  .tg-tile--inset .tg-avatar__status,
+  .tg-inset .tg-avatar__status {
+    --tg-avatar-ring: var(--tg-surface-2);
+  }
+
+  /* ── tables ── */
+  /* A wide table scrolls inside its tile rather than widening the page. The thin
+     scrollbar is the affordance: with no shadows and no hairlines in the system
+     there is nothing else to mark the edge with. */
+  .tg-tablewrap {
+    margin: 0 -6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tg-table {
+    width: 100%;
+    font-size: var(--tg-text-md);
+    border-collapse: collapse;
+  }
+
+  .tg-table th {
+    padding: 4px 10px 10px;
+    font-size: var(--tg-text-xs);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .tg-table th button {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-table th button:hover {
+    color: var(--tg-ink);
+  }
+
+  .tg-table th button svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0.5;
+  }
+
+  .tg-table th.is-sorted button {
+    color: var(--tg-ink);
+  }
+
+  .tg-table th.is-sorted button svg {
+    opacity: 1;
+  }
+
+  .tg-table td {
+    height: var(--tg-row-h);
+    padding: 0 10px;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-top: var(--tg-row-line-w) solid var(--tg-row-line-c, var(--tg-surface-2));
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-table tbody tr:hover td {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-table tbody tr.is-selected td {
+    --tg-ink-3: var(--tg-ink-2);
+
+    background: var(--tg-accent-soft);
+  }
+
+  .tg-table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .tg-table .tg-table__id {
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-table .tg-table__num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tg-table .tg-table__strong {
+    font-weight: 700;
+  }
+
+  .tg-table .tg-table__who {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .tg-table .tg-table__check {
+    width: 34px;
+  }
+
+  .tg-table .tg-table__actions {
+    width: 44px;
+    text-align: end;
+  }
+
+  .tg-table--sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--tg-surface);
+  }
+
+  .tg-table td .tg-tiny {
+    display: block;
+  }
+
+  .tg-table tr.is-clickable {
+    cursor: pointer;
+  }
+
+  /* ── pagination, tabs, breadcrumb ── */
+  .tg-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .tg-pager__page {
+    display: grid;
+    place-items: center;
+    min-width: var(--tg-control-h-sm);
+    height: var(--tg-control-h-sm);
+    padding: 0 10px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-pager__page:hover {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-pager__page.is-active {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-pager__page:disabled {
+    opacity: 0.4;
+  }
+
+  .tg-pager__page svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tg-pager__info {
+    margin-inline-end: auto;
+    font-size: var(--tg-text-sm);
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-tabs--bare {
+    padding: 0;
+    background: transparent;
+  }
+
+  .tg-tab {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    height: var(--tg-control-h-sm);
+    padding: 0 16px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-tab svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tg-tab:hover {
+    color: var(--tg-ink);
+  }
+
+  .tg-tab[aria-selected='true'] {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-tabs--bare .tg-tab[aria-selected='true'] {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  /* The canvas tint, as surface-2 is the tile's: without it the bar kept the
+     bone fill, and the canvas text on it could not be read. */
+  .tg-tabs--canvas {
+    background: var(--tg-on-bg-soft);
+  }
+
+  .tg-tabs--canvas .tg-tab {
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-tabs--canvas .tg-tab:hover {
+    color: var(--tg-on-bg);
+  }
+
+  .tg-tabs--canvas .tg-tab[aria-selected='true'] {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-scheme-tint-1);
+  }
+
+  .tg-tab .tg-count {
+    margin-inline-end: -6px;
+  }
+
+  /* ── list toolbar ── */
+  /* Search and the filter pills on one side, the status tabs on the other. The
+     controls hold their line rather than flexing to nothing, which is what left
+     one pill a row while the tabs kept the width; when the two no longer fit,
+     the tabs take a row of their own and scroll instead of stacking. Narrower
+     than that and the controls wrap too. Measured against the toolbar, not the
+     window, because the sidebar takes its own share of both. */
+  .tg-toolbar {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tg-toolbar__controls {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+    min-width: max-content;
+  }
+
+  .tg-toolbar__search {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 18rem;
+  }
+
+  .tg-toolbar__tabs {
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tg-toolbar__tabs .tg-tab {
+    flex: none;
+  }
+
+  @container (max-width: 54rem) {
+    .tg-toolbar__controls {
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+  }
+
+  .tg-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-crumbs a:hover {
+    color: var(--tg-ink);
+  }
+
+  .tg-crumbs svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .tg-crumbs [aria-current] {
+    color: var(--tg-ink);
+  }
+
+  .tg-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tg-steps__item {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    height: var(--tg-control-h-sm);
+    padding: 0 14px 0 6px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    background: var(--tg-surface-2);
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-steps__num {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: 50%;
+  }
+
+  .tg-steps__item.is-done .tg-steps__num {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-good);
+  }
+
+  .tg-steps__item.is-active {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-steps__item.is-active .tg-steps__num {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-accent);
+  }
+
+  /* The month grid. It is its own container, because what a day cell can hold
+     depends on the grid's width and not the window's: the three-pane calendar
+     gives this grid about 445px at a 900px window but 685px at a 760px one,
+     where the panes stack. Keyed to the window, the cramped sizes and the roomy
+     ones landed on the wrong side of the line. */
+  .tg-month {
+    container: tg-month / inline-size;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  /* A day in the month grid. The layout lives here rather than on utilities so
+     the narrow-container rule below can reshape it. */
+  .tg-month__day {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    min-height: 6rem;
+    padding: 8px;
+    text-align: start;
+  }
+
+  /* Today is a filled block, the pairing the mini calendar already uses. Set as
+     bare text the primary is the canvas color, which is a background: on a dark
+     tile the numeral all but vanished into it. */
+  .tg-month__today {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 18px;
+    padding: 0 6px;
+    font-weight: 700;
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  /* A day outside the month being shown. It used to be the whole cell at 50%
+     opacity, which halved the contrast of its numeral, its event pills and its
+     marks together — the numeral read at 2.01:1 — and the cell is clickable, so
+     none of that is exempt as an inactive control. It steps back by giving up
+     its fill instead, and the two numerals take the two muted text steps: ink-2
+     inside the month at 9.30:1, ink-3 outside it at 5.99:1. */
+  .tg-month__day > .tg-tiny {
+    color: var(--tg-ink-2);
+  }
+
+  .tg-month__day.is-out {
+    background: transparent;
+  }
+
+  .tg-month__day.is-out > .tg-tiny {
+    color: var(--tg-ink-3);
+  }
+
+  /* Event pills run the width of the cell, so the column reads as a stack of
+     blocks rather than a ragged edge, and every title gets the same room. */
+  .tg-month__day > .tg-chip {
+    align-self: stretch;
+    height: 22px;
+    padding: 0 8px;
+  }
+
+  /* The tone bars that stand in for the pills once a title no longer fits. They
+     are in the markup at every size and shown only by the container rule. */
+  .tg-month__marks {
+    display: none;
+  }
+
+  .tg-month__mark {
+    height: 6px;
+    background: var(--tg-scheme-tint-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-month__mark--good {
+    background: var(--tg-good);
+  }
+
+  .tg-month__mark--warn {
+    background: var(--tg-warn);
+  }
+
+  .tg-month__mark--bad {
+    background: var(--tg-bad);
+  }
+
+  .tg-month__mark--info {
+    background: var(--tg-info);
+  }
+
+  /* Under about 86px a day, a pill holds one letter and an ellipsis. The titles
+     give way to full-width tone bars: the day still shows how much is on it and
+     how urgent, and the titles are in the day panel the cell opens. */
+  @container tg-month (max-width: 38rem) {
+    .tg-month__day {
+      gap: 5px;
+      min-height: 56px;
+      padding: 6px;
+    }
+
+    .tg-month__day > .tg-chip,
+    .tg-month__day > .tg-month__more {
+      display: none;
+    }
+
+    .tg-month__marks {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-self: stretch;
+    }
+  }
+
+  /* Each pill carries the connector that leads into it, so a wrap moves the
+     two together instead of stranding a connector at the end of a line. */
+  .tg-steps__li {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tg-steps__sep {
+    flex: none;
+    width: 16px;
+    height: var(--tg-line-w);
+    background: var(--tg-line-2);
+  }
+
+  /* ── menus (dropdown) ── */
+  /* The 2px edge is what holds a menu off the surface under it: opened over a
+     bone tile, a bone menu with no shadow and no line had no shape at all. It
+     is --tg-edge rather than a full ink line, which drew a black rectangle over
+     the page and pulled the eye off the list inside it. The edge is ink on bone
+     and bone on ink, so it reads in either theme. */
+  .tg-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 200px;
+    max-height: min(60vh, 420px);
+    padding: 8px;
+    overflow: auto;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border: var(--tg-line-w) solid var(--tg-edge);
+    border-radius: var(--tg-radius-lg);
+  }
+
+  /* A menu grows out of the edge nearest its trigger and folds back into it, in
+     both directions: `data-status` comes from the floating hook, which holds the
+     element for the length of the close. The transform is the menu's own —
+     floating-ui positions these with left and top for exactly that reason, since
+     an animated transform would otherwise replace the one that places them. */
+  .tg-menu,
+  .tg-flyout {
+    --tg-pop-x: center;
+    --tg-pop-y: top;
+    --tg-pop-dx: 0;
+    --tg-pop-dy: -6px;
+
+    transform: scale(1) translate(0, 0);
+    transform-origin: var(--tg-pop-x) var(--tg-pop-y);
+    transition:
+      opacity var(--tg-dur-1) var(--tg-ease-out),
+      transform var(--tg-dur-1) var(--tg-ease-out);
+  }
+
+  .tg-menu[data-placement^='top'],
+  .tg-flyout[data-placement^='top'] {
+    --tg-pop-y: bottom;
+    --tg-pop-dy: 6px;
+  }
+
+  .tg-menu[data-placement$='-start'],
+  .tg-flyout[data-placement$='-start'] {
+    --tg-pop-x: left;
+  }
+
+  .tg-menu[data-placement$='-end'],
+  .tg-flyout[data-placement$='-end'] {
+    --tg-pop-x: right;
+  }
+
+  /* A flyout off the side of the rail grows sideways out of it, so it takes the
+     edge that faces the rail and travels on x. After the -start and -end rules,
+     which would otherwise hand a left-placed flyout its far edge. */
+  .tg-menu[data-placement^='right'],
+  .tg-flyout[data-placement^='right'] {
+    --tg-pop-x: left;
+    --tg-pop-dx: -6px;
+    --tg-pop-dy: 0;
+  }
+
+  .tg-menu[data-placement^='left'],
+  .tg-flyout[data-placement^='left'] {
+    --tg-pop-x: right;
+    --tg-pop-dx: 6px;
+    --tg-pop-dy: 0;
+  }
+
+  /* `unmounted` is the state the element is first rendered in, one commit before
+     the hook sees the floating node and says `initial`: without it here the menu
+     paints at full opacity for that frame and the opening transition never runs
+     at all, because it has nothing to travel from. */
+  .tg-menu[data-status='unmounted'],
+  .tg-menu[data-status='initial'],
+  .tg-menu[data-status='close'],
+  .tg-flyout[data-status='unmounted'],
+  .tg-flyout[data-status='initial'],
+  .tg-flyout[data-status='close'] {
+    opacity: 0;
+    transform: scale(0.96) translate(var(--tg-pop-dx), var(--tg-pop-dy));
+  }
+
+  .tg-menu[data-status='close'],
+  .tg-flyout[data-status='close'] {
+    pointer-events: none;
+    transition-timing-function: var(--tg-ease-in);
+  }
+
+  [data-tg-theme='dark'] .tg-menu {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-menu__item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    text-align: start;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-menu__item svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .tg-menu__item:hover,
+  .tg-menu__item.is-active,
+  .tg-menu__item:focus-visible {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  /* The row fills the menu's 8px padding box, so the ring is drawn inside the
+     item rather than offset out of it, where the menu would clip it. Without
+     this the only focus signal was the hover fill, 1.14:1 on the surface. */
+  .tg-menu__item:focus-visible {
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: calc(var(--tg-focus-w) * -1);
+  }
+
+  [data-tg-theme='dark'] .tg-menu__item:hover,
+  [data-tg-theme='dark'] .tg-menu__item.is-active,
+  [data-tg-theme='dark'] .tg-menu__item:focus-visible {
+    background: var(--tg-inset);
+  }
+
+  .tg-menu__item.is-danger {
+    color: var(--tg-bad-text);
+  }
+
+  .tg-menu__item[aria-checked='true'] {
+    color: var(--tg-ink);
+  }
+
+  .tg-menu__item .tg-kbd {
+    margin-inline-start: auto;
+    background: var(--tg-surface-2);
+  }
+
+  .tg-menu__sep {
+    height: var(--tg-line-w);
+    margin: 4px 8px;
+    background: var(--tg-line-2);
+  }
+
+  .tg-menu__label {
+    padding: 8px 12px 4px;
+  }
+
+  /* ── dialog ── */
+  .tg-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: var(--tg-z-layer);
+    display: grid;
+    place-items: center;
+    padding: var(--tg-gutter);
+  }
+
+  .tg-dialog__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(100%, 480px);
+    max-height: calc(100vh - var(--tg-gutter) * 2);
+    padding: var(--tg-tile-pad);
+    overflow: auto;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+    animation: tg-pop var(--tg-dur-2) var(--tg-ease-out) both;
+  }
+
+  .tg-dialog__panel--wide {
+    width: min(100%, 720px);
+  }
+
+  .tg-dialog__head {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .tg-dialog__head h2 {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-size: var(--tg-text-xl);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-dialog__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  /* ── toast ── */
+  .tg-toast {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    font-weight: 500;
+    color: var(--tg-scheme-tint-1);
+    background: var(--tg-scheme-shade-1);
+    border-radius: var(--tg-radius-md);
+    animation: tg-toast-in var(--tg-toast-in) var(--tg-ease-spring) both;
+  }
+
+  /* dismissed: the region holds the toast until this animation ends */
+  .tg-toast--out {
+    animation: tg-toast-out var(--tg-toast-out) var(--tg-ease-in) both;
+  }
+
+  .tg-toast > svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--tg-scheme-accent);
+  }
+
+  .tg-toast--bad > svg {
+    color: var(--tg-scheme-bad);
+  }
+
+  .tg-toast--good > svg {
+    color: var(--tg-scheme-good);
+  }
+
+  .tg-toast__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tg-toast__text b {
+    display: block;
+    font-weight: 700;
+  }
+
+  .tg-toast__action {
+    flex: none;
+    padding: 0;
+    font-weight: 700;
+    color: var(--tg-scheme-accent);
+    background: transparent;
+    border: 0;
+  }
+
+  .tg-toast__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: var(--tg-scheme-tint-1);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .tg-toast__close:hover {
+    opacity: 1;
+  }
+
+  .tg-toast__close svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ── tooltip ── */
+  .tg-tip {
+    max-width: 260px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--tg-scheme-tint-1);
+    background: var(--tg-scheme-shade-1);
+    border-radius: var(--tg-radius-pill);
+    animation: tg-fade-in var(--tg-dur-1) var(--tg-ease-out) both;
+  }
+
+  .tg-tip--multi {
+    border-radius: var(--tg-radius-sm);
+  }
+
+  /* ── alert ── */
+  .tg-alert {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    font-weight: 500;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-alert > svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+  }
+
+  .tg-alert b {
+    display: block;
+    font-family: var(--tg-font-display);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: var(--tg-track-title);
+  }
+
+  .tg-alert--warn {
+    background: var(--tg-warn);
+  }
+
+  .tg-alert--good {
+    background: var(--tg-good);
+  }
+
+  .tg-alert--info {
+    color: var(--tg-info-ink);
+    background: var(--tg-info);
+  }
+
+  .tg-alert--neutral {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-alert__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tg-alert__actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    align-self: center;
+  }
+
+  /* ── empty state, skeleton ── */
+  .tg-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    padding: 36px 20px;
+    text-align: center;
+  }
+
+  .tg-empty__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    color: var(--tg-ink-2);
+    background: var(--tg-surface-2);
+    border-radius: 50%;
+  }
+
+  .tg-empty__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tg-empty h3 {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-size: var(--tg-text-xl);
+    font-weight: 800;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-empty p {
+    max-width: 36ch;
+    margin: 0;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-skel {
+    display: block;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-skel--block {
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-skel--circle {
+    border-radius: 50%;
+  }
+
+  /* ── lists inside tiles ── */
+  .tg-list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .tg-list > li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  .tg-list--lined > li + li {
+    border-top: var(--tg-row-line-w) solid var(--tg-row-line-c, var(--tg-surface-2));
+  }
+
+  /* A list whose rows open something in the next pane. Every row carries the
+     picked block's shape — bled out by --tg-row-bleed on both sides, so it
+     reads wider than the text it holds, and rounded — while only the fill
+     changes hands. The padding and the negative margin cancel, so the shape
+     costs the row no width and there is nothing to move when the pick moves:
+     picking is one fill fading in, on the same timing as a table row's.
+     A scrolling pane keeps exactly that much padding of its own
+     (.tg-pane__scroll), so the four corners are drawn in full rather than cut
+     off by the clip box. */
+  .tg-list--pickable > li {
+    padding-inline: var(--tg-row-bleed);
+    margin-inline: calc(var(--tg-row-bleed) * -1);
+    border-radius: var(--tg-radius-md);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-list--pickable > li.tg-list__pick {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  /* The carrier and the status of a queued order, kept together so a narrow
+     row can move them under the name as one line. */
+  .tg-queue__tags {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+  }
+
+  /* One segment rule: the joining word, field, condition, value and remove.
+     The widths live here rather than on utilities so a narrow screen can
+     regrid the row. They follow .tg-input, which sets the full width. */
+  .tg-rule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .tg-rule__join {
+    width: 2.5rem;
+  }
+
+  .tg-rule__field {
+    width: auto;
+    min-width: 12rem;
+  }
+
+  .tg-rule__op {
+    width: auto;
+    min-width: 10rem;
+  }
+
+  .tg-rule__value {
+    width: 12rem;
+  }
+
+  /* A day on the planner's week board. The cards share the row evenly and
+     never fall below a readable width, so a wide pane fits three or four to a
+     line instead of two cards and a stretch of empty tile. The columns line up
+     from day to day, which is what makes it read as a board. */
+  .tg-postgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 10px;
+  }
+
+  /* A post on the planner's week board. Every card carries the border the
+     picked one fills in: on the picked card alone it added two pixels to the
+     height and shunted the rest of the day's cards as you clicked along. */
+  .tg-post {
+    border: var(--tg-line-w) solid transparent;
+  }
+
+  .tg-post__caption {
+    display: -webkit-box;
+    width: 100%;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .tg-list__sq {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--tg-radius-xs);
+  }
+
+  .tg-list__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A follower count and its delta on a line under the account's handle. Beside
+     the handle in a 220px pane they took half the row and cut every handle to
+     about ten characters. */
+  .tg-account__stat {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+
+  /* The wrapping sibling of __name: for a row whose text is a sentence rather
+     than a record's name, where an ellipsis would eat the point. */
+  .tg-list__note {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    line-height: var(--tg-leading-body);
+  }
+
+  .tg-list__bar {
+    flex: none;
+    width: 80px;
+  }
+
+  .tg-list__num {
+    min-width: 36px;
+    font-size: var(--tg-text-sm);
+    font-weight: 700;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tg-feed > li {
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+
+  .tg-feed p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .tg-feed p b {
+    font-weight: 700;
+  }
+
+  .tg-feed__t {
+    flex: none;
+    margin-inline-start: auto;
+    font-size: var(--tg-text-xs);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+    white-space: nowrap;
+  }
+
+  .tg-rows > li {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .tg-rows__row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  .tg-events > li {
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .tg-events__t {
+    min-width: 44px;
+    font-size: var(--tg-text-xs);
+    font-weight: 700;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-events__k {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--tg-bad);
+    border-radius: var(--tg-radius-xs);
+  }
+
+  .tg-events__k--warn {
+    background: var(--tg-warn);
+  }
+
+  .tg-events__k--primary {
+    background: var(--tg-primary);
+  }
+
+  .tg-events__k--good {
+    background: var(--tg-good);
+  }
+
+  .tg-dl {
+    display: grid;
+    grid-template-columns: minmax(96px, 128px) 1fr;
+    gap: 8px 12px;
+    margin: 0;
+    font-size: var(--tg-text-sm);
+  }
+
+  .tg-dl dt {
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--tg-ink-3);
+    text-transform: uppercase;
+  }
+
+  .tg-dl dd {
+    margin: 0;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-dl dd b {
+    color: var(--tg-ink);
+  }
+
+  /* ── KPI tiles, rings, quick actions ── */
+  .tg-kpi {
+    gap: 10px;
+  }
+
+  .tg-kpi .tg-lbl {
+    margin-top: auto;
+  }
+
+  .tg-kpi__foot {
+    margin-top: auto;
+  }
+
+  .tg-ring {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .tg-ring svg {
+    flex: none;
+  }
+
+  .tg-qa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tg-qa__btn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--tg-ink);
+    text-align: start;
+    background: var(--tg-surface-2);
+    border: 0;
+    border-radius: var(--tg-radius-md);
+    transition:
+      transform var(--tg-dur-2) var(--tg-ease-out),
+      background-color var(--tg-dur-2);
+  }
+
+  .tg-qa__btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tg-qa__btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .tg-qa__btn:active {
+    transform: scale(0.97);
+  }
+
+  .tg-cta__go {
+    position: absolute;
+    inset-block-end: 20px;
+    inset-inline-end: 20px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: var(--tg-scheme-tint-1);
+    background: var(--tg-scheme-shade-1);
+    border-radius: 50%;
+    transition: transform var(--tg-dur-2) var(--tg-ease-spring);
+  }
+
+  .tg-cta__go svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tg-tile:hover .tg-cta__go {
+    transform: translateX(6px);
+  }
+
+  [dir='rtl'] .tg-tile:hover .tg-cta__go {
+    transform: translateX(-6px);
+  }
+
+  /* ── calendar strip ── */
+  .tg-cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .tg-cal__d {
+    padding: 4px 0;
+    font-size: var(--tg-text-2xs);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-cal__day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 34px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-sm);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-cal__day:hover {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-cal__day.is-muted {
+    font-weight: 500;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-cal__day.is-today {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-cal__day.has-event::after {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    content: '';
+    background: var(--tg-bad);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .tg-cal__day.has-event--warn::after {
+    background: var(--tg-ink);
+  }
+
+  .tg-cal__day.is-today.has-event::after {
+    background: var(--tg-accent);
+  }
+
+  /* ── swatches (design kit) ── */
+  .tg-sw {
+    width: 112px;
+    overflow: hidden;
+    font-size: var(--tg-text-xs);
+    line-height: 1.35;
+    color: var(--tg-ink-3);
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-sm);
+  }
+
+  .tg-sw i {
+    display: block;
+    height: 40px;
+  }
+
+  .tg-sw span {
+    display: block;
+    padding: 7px 9px;
+  }
+
+  .tg-sw span b {
+    display: block;
+    font-weight: 700;
+    color: var(--tg-ink);
+  }
+
+  /* ── sticky action bar (forms) ── */
+  .tg-actionbar {
+    position: sticky;
+    bottom: var(--tg-gutter);
+    z-index: var(--tg-z-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px 12px 22px;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+  }
+
+  .tg-actionbar__text {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--tg-ink-2);
+  }
+
+  /* ── misc ── */
+  .tg-divider {
+    height: var(--tg-line-w);
+    background: var(--tg-line-2);
+  }
+
+  /* One-time code: six cells that hold a 3rem pill and shrink together on a
+     narrow card, rather than wrapping the last digit onto a line of its own. */
+  .tg-otp {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 3rem));
+    gap: 8px;
+  }
+
+  .tg-otp__cell {
+    padding: 0;
+  }
+
+  .tg-code {
+    padding: 12px 14px;
+    overflow: auto;
+    font-family: var(--tg-font-mono);
+    font-size: var(--tg-text-xs);
+    line-height: 1.5;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-thumb {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-good);
+    border-radius: var(--tg-radius-sm);
+  }
+
+  .tg-thumb svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tg-thumb--lg {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-thumb--lg svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* The xl thumb is a media block that fills its column, so it drops the fixed
+     height the smaller sizes carry and takes its height from the ratio. */
+  .tg-thumb--xl {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-thumb--xl svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tg-thumb--accent {
+    background: var(--tg-accent);
+  }
+
+  .tg-thumb--bad {
+    background: var(--tg-bad);
+  }
+
+  .tg-thumb--primary {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-thumb--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-thumb--neutral {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-rise {
+    animation: tg-rise var(--tg-rise-dur) var(--tg-ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * var(--tg-stagger));
+  }
+
+  .tg-fill {
+    animation: tg-fill-x var(--tg-fill-dur) var(--tg-ease-out) var(--tg-fill-delay) both;
+    transform-origin: left;
+  }
+
+  [dir='rtl'] .tg-fill {
+    transform-origin: right;
+  }
+
+  .tg-grow-y {
+    animation: tg-grow-y var(--tg-grow-dur) var(--tg-ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--tg-grow-stagger) + var(--tg-grow-delay));
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  .tg-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: tg-draw var(--tg-draw-dur) var(--tg-ease-glide) var(--tg-draw-delay) forwards;
+  }
+
+  .tg-fade-late {
+    animation: tg-fade-in var(--tg-fade-dur) var(--tg-ease-out) var(--tg-fade-delay) both;
+  }
+
+  .tg-sweep {
+    transition: stroke-dasharray var(--tg-sweep-dur) var(--tg-ease-out) var(--tg-sweep-delay);
+  }
+
+  .is-still .tg-grow-y,
+  .is-still .tg-draw,
+  .is-still .tg-fade-late,
+  .is-still .tg-fill,
+  .is-still.tg-rise,
+  .is-still .tg-rise {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .is-still .tg-sweep {
+    transition: none;
+  }
+
+  /* ── map (leaflet, token-driven tint) ── */
+  .tg-map {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-map .leaflet-tile-pane {
+    filter: grayscale(1) contrast(0.9) brightness(1.05);
+  }
+
+  [data-tg-theme='dark'] .tg-map .leaflet-tile-pane {
+    filter: grayscale(1) invert(1) contrast(0.85) brightness(0.9);
+  }
+
+  .tg-map .leaflet-control-attribution {
+    font-size: 10px;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-scheme-tint-1);
+  }
+
+  .tg-map .leaflet-control-zoom a {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-scheme-tint-1);
+    border: 0;
+  }
+
+  .tg-map .leaflet-bar {
+    border: 0;
+    border-radius: var(--tg-radius-sm);
+  }
+
+  .tg-map__dot {
+    background: var(--tg-scheme-bad);
+    border: var(--tg-line-w) solid var(--tg-scheme-tint-1);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 760px) {
+    .tg-fields--2,
+    .tg-fields--3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tg-qa {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* Wrapped, a filter bar with counts turns its pill into a lumpy block of
+       three rows. It stays one line and scrolls instead; the tab cut off at the
+       edge is what says there is more, so the bar needs no scrollbar. */
+    .tg-tabs {
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tg-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tg-tab {
+      flex: none;
+    }
+
+    /* Beside the two chips an order's name and details wrapped to four lines.
+       The chips take a line of their own under the text instead. A grid, since
+       the text button's flex utility outranks any flex rule in this layer. */
+    .tg-queue > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: 6px;
+    }
+
+    .tg-queue__tags {
+      grid-column: 2;
+      margin-inline-start: 42px;
+    }
+
+    /* Wrapped by width, a rule broke into four ragged lines. The field takes
+       the line with the joining word, then condition, value and remove share
+       the next. */
+    .tg-rule {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 0.8fr) auto;
+      gap: 8px;
+    }
+
+    .tg-rule__field {
+      grid-column: 2 / -1;
+    }
+
+    .tg-rule__op {
+      grid-column: 1 / 3;
+    }
+
+    .tg-rule__field,
+    .tg-rule__op,
+    .tg-rule__value {
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* The wizard pills wrap on a narrow screen, and a connector left at the end
+       of a line reads as a stray mark, so the numbers carry the sequence. */
+    .tg-steps__sep {
+      display: none;
+    }
+
+    /* The label takes the line and the buttons take the next one, rather than
+       the label being squeezed to two cramped words. */
+    .tg-actionbar__text {
+      flex-basis: 100%;
+    }
+
+    /* The same for an alert: its buttons move under the message, lined up with
+       the text past the icon, instead of narrowing it to a column. */
+    .tg-alert {
+      flex-wrap: wrap;
+    }
+
+    .tg-alert__actions {
+      flex-basis: 100%;
+      padding-inline-start: 34px;
+    }
+  }
+}
+
+/* ── design kit scaffolding (specimen pages only) ── */
+@layer components {
+  .tg-kit__desc {
+    max-width: 64ch;
+    margin: -6px 0 14px;
+    font-size: var(--tg-text-sm);
+    line-height: 1.5;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-kit__row {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: center;
+    padding: 12px 0;
+  }
+
+  .tg-kit__row + .tg-kit__row {
+    border-top: var(--tg-row-line-w) solid var(--tg-row-line-c, var(--tg-surface-2));
+  }
+
+  .tg-kit__label {
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tg-track-caps);
+    color: var(--tg-ink-3);
+    text-transform: uppercase;
+  }
+
+  .tg-kit__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .tg-kit__items--stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tg-kit__note {
+    margin: 0;
+    font-size: var(--tg-text-sm);
+    line-height: 1.5;
+    color: var(--tg-ink-2);
+  }
+
+  .tg-kit__canvas {
+    display: flex;
+    flex-wrap: wrap;
+    /* Sized to its content in a stacked row, so a bar that scrolls rather
+       than wraps would otherwise widen it past the tile. */
+    max-width: 100%;
+    gap: 10px;
+    align-items: center;
+    padding: 18px;
+    color: var(--tg-on-bg);
+    background: var(--tg-bg);
+    border-radius: var(--tg-radius-md);
+  }
+
+  /* A specimen of the route loader drops the height it holds open on a page,
+     which pushed its ring out under the swatch. */
+  .tg-kit__canvas .tg-loader {
+    min-height: 0;
+  }
+
+  .tg-kit__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px;
+  }
+
+  .tg-kit__glyph {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    padding: 12px 6px;
+    font-size: var(--tg-text-2xs);
+    color: var(--tg-ink-2);
+    text-align: center;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-md);
+    transition: background var(--tg-dur-1) var(--tg-ease-out);
+  }
+
+  .tg-kit__glyph:hover {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-kit__glyph span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-kit__preset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    color: var(--tg-on-bg);
+    text-align: start;
+    cursor: pointer;
+    background: var(--tg-bg);
+    border: 0;
+    border-radius: var(--tg-radius-lg);
+    outline-offset: 3px;
+  }
+
+  .tg-kit__preset[aria-pressed='true'] {
+    outline: var(--tg-line-w) solid var(--tg-ink);
+  }
+
+  .tg-kit__preset b {
+    font-size: var(--tg-text-sm);
+    font-weight: 700;
+  }
+
+  .tg-kit__preset small {
+    font-size: var(--tg-text-2xs);
+    color: var(--tg-on-bg-2);
+  }
+
+  .tg-kit__mini {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5px;
+    height: 54px;
+  }
+
+  .tg-kit__mini i {
+    display: block;
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-sm);
+  }
+
+  .tg-kit__mini i:nth-child(2) {
+    background: var(--tg-accent);
+  }
+
+  .tg-kit__mini i:nth-child(3) {
+    background: var(--tg-bad);
+  }
+
+  .tg-kit__mini i:nth-child(4) {
+    background: var(--tg-good);
+  }
+
+  /* --tg-primary-ink and not --tg-surface: the primary stays green in both
+     themes while the surface turns ink in the dark one, which put ink text on a
+     green block at 1.58:1. The role exists so a primary surface never borrows
+     the surface's contrast. */
+  .tg-kit__radius {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-kit__type {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+
+  .tg-kit__type + .tg-kit__type {
+    border-top: var(--tg-row-line-w) solid var(--tg-row-line-c, var(--tg-surface-2));
+  }
+
+  .tg-kit__type > span:first-child,
+  .tg-kit__type > span:last-child {
+    font-size: var(--tg-text-2xs);
+    font-weight: 600;
+    color: var(--tg-ink-3);
+    white-space: nowrap;
+  }
+
+  /* The display numerals set at line-height 1, so the box has to be told to
+     leave room for the dollar sign's tail and the comma before it clips them. */
+  .tg-kit__specimen {
+    min-width: 0;
+    padding-bottom: 0.16em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-kit__demo {
+    padding: 18px;
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-sorot-kode {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-inline: 1px;
+    font-family: var(--tg-font-mono);
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--tg-ink);
+    vertical-align: baseline;
+    background: var(--tg-kode-bg);
+    border: var(--tg-row-line-w) solid var(--tg-kode-border);
+    border-radius: var(--tg-radius-xs);
+  }
+
+  @media (max-width: 760px) {
+    .tg-kit__row,
+    .tg-kit__type {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+}

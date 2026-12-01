@@ -1,0 +1,24 @@
+dist
+node_modules
+upload
+submission
+concept
+package-lock.json
+CHANGELOG.md
+
+# The demo site's generated trees: a built copy of this app, a mirror of docs/,
+# and screenshots. Its hand-written scripts and landing page are formatted.
+demo-site/demo
+demo-site/Documentation
+demo-site/media
+
+# Two standalone hand-authored HTML artifacts, each with generated regions.
+# Prettier reindents the CSS that tokens.mjs writes between the @generated
+# markers; the next `npm run sync` writes it back, and format:check then fails
+# forever, alternating. They are formatted by hand.
+demo-site/index.html
+docs/index.html
+
+# The listing artwork: preview sheets positioned to the pixel, with one-line
+# geometry rules and inlined icon sprites. They are formatted by hand.
+_uploads

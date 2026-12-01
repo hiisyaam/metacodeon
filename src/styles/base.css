@@ -1,0 +1,175 @@
+/* Tangram base: root sizing, body, focus ring, selection, scrollbars, text roles. */
+@layer base {
+  html {
+    text-size-adjust: 100%;
+    /* The gutter is reserved whether or not the page overflows, so a short page
+       is exactly as wide as a long one and nothing slides sideways when the bar
+       comes or goes. Overlay scrollbars (phones, tablets) reserve nothing. */
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--tg-scroll-thumb) var(--tg-scroll-track);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--tg-font-body);
+    font-size: var(--tg-text-md);
+    line-height: var(--tg-leading-body);
+    color: var(--tg-ink);
+    background: var(--tg-bg);
+    transition: background-color var(--tg-canvas-fade) var(--tg-ease-out);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
+  }
+
+  ::selection {
+    color: var(--tg-accent-ink);
+    background: var(--tg-accent);
+  }
+
+  /* ── scrollbars ──
+     A bar is painted in the color of the thing it scrolls, not in one global
+     color: the page bar reads as canvas, a bar inside a bone tile reads as
+     bone, a bar in a code block reads as the inset. _recipes.css gives each
+     surface its track and thumb; `scrollbar-color` inherits from there, so a
+     table or a textarea inside a surface needs nothing of its own.
+
+     `scrollbar-width` does not inherit, so the thin bar is set on everything:
+     that is what keeps a menu, a drawer and a code block the same weight as
+     the page. Deliberately no ::-webkit-scrollbar rules — Chromium ignores
+     them the moment scrollbar-width is set, and a custom scrollbar there also
+     turns off the stable gutter set on `html` above. */
+  * {
+    scrollbar-width: thin;
+  }
+
+  svg {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .tg-disp {
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-num {
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    line-height: var(--tg-leading-num);
+    letter-spacing: var(--tg-track-num);
+  }
+
+  .tg-num--hero {
+    font-size: var(--tg-text-5xl);
+  }
+
+  .tg-num--kpi {
+    font-size: var(--tg-text-4xl);
+  }
+
+  .tg-num--md {
+    font-size: var(--tg-text-2xl);
+  }
+
+  .tg-num--sm {
+    font-size: var(--tg-text-xl);
+  }
+
+  .tg-lbl {
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    line-height: var(--tg-leading-tight);
+    color: var(--tg-ink-2);
+  }
+
+  .tg-tiny {
+    font-size: var(--tg-text-xs);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--tg-ink-3);
+    /* Tracking inherits as a length: inside a display numeral a unit such as
+       "a month" took the numeral's -1.35px and ran into one word. */
+    letter-spacing: normal;
+  }
+
+  .tg-tiny--2 {
+    color: var(--tg-ink-2);
+  }
+
+  .tg-title {
+    font-family: var(--tg-font-display);
+    font-size: var(--tg-text-lg);
+    font-weight: 700;
+    line-height: var(--tg-leading-tight);
+    letter-spacing: var(--tg-track-title);
+  }
+
+  .tg-title--xl {
+    font-size: var(--tg-text-xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-title--2xl {
+    font-size: var(--tg-text-2xl);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .tg-caps {
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tg-track-caps);
+    text-transform: uppercase;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-muted {
+    color: var(--tg-ink-2);
+  }
+
+  .tg-mono {
+    font-family: var(--tg-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tg-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

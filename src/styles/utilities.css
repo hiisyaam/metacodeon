@@ -1,0 +1,54 @@
+/* Tangram utilities Tailwind lacks. */
+@layer utilities {
+  .tg-flip-rtl {
+    transform: none;
+  }
+
+  [dir='rtl'] .tg-flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  .tg-scroll-x {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tg-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* A row that keeps its children on one line: for clusters that only read as a
+     control when they stay together, such as prev / label / next. */
+  .tg-row--tight {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .tg-grow {
+    flex: 1;
+  }
+
+  .tg-nowrap {
+    white-space: nowrap;
+  }
+
+  .tg-num-right {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}

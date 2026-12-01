@@ -1,0 +1,105 @@
+{
+  "store": {
+    "name": "Sundry Studio",
+    "tagline": "Homewares made slowly",
+    "domain": "sundry.studio",
+    "email": "hello@sundry.studio",
+    "phone": "+1 (415) 555-0142",
+    "address": {
+      "line1": "418 Alder Street",
+      "city": "Portland",
+      "region": "OR",
+      "postal": "97214",
+      "country": "United States"
+    },
+    "currency": "USD",
+    "timezone": "America/Los_Angeles",
+    "founded": "2021-03-14"
+  },
+  "now": "2026-09-05T14:30:00",
+  "today": "2026-09-05",
+  "plan": {
+    "name": "Growth plan",
+    "price": 79,
+    "interval": "month",
+    "renews": "2026-10-01",
+    "storageUsedGb": 31,
+    "storageTotalGb": 50,
+    "seats": 6,
+    "seatsUsed": 6
+  },
+  "user": {
+    "id": "u-iris",
+    "name": "Iris Calloway",
+    "role": "Owner",
+    "email": "iris@sundry.studio",
+    "tone": "butter"
+  },
+  "team": [
+    {
+      "id": "u-iris",
+      "name": "Iris Calloway",
+      "role": "Owner",
+      "email": "iris@sundry.studio",
+      "tone": "butter",
+      "status": "online",
+      "joined": "2021-03-14"
+    },
+    {
+      "id": "u-lena",
+      "name": "Lena Marsh",
+      "role": "Store manager",
+      "email": "lena@sundry.studio",
+      "tone": "coral",
+      "status": "online",
+      "joined": "2022-01-10"
+    },
+    {
+      "id": "u-omar",
+      "name": "Omar Tesfaye",
+      "role": "Support lead",
+      "email": "omar@sundry.studio",
+      "tone": "mint",
+      "status": "online",
+      "joined": "2022-08-22"
+    },
+    {
+      "id": "u-rhea",
+      "name": "Rhea Santos",
+      "role": "Marketer",
+      "email": "rhea@sundry.studio",
+      "tone": "green",
+      "status": "away",
+      "joined": "2023-02-06"
+    },
+    {
+      "id": "u-kai",
+      "name": "Kai Whitlock",
+      "role": "Warehouse lead",
+      "email": "kai@sundry.studio",
+      "tone": "bone",
+      "status": "online",
+      "joined": "2023-09-18"
+    },
+    {
+      "id": "u-june",
+      "name": "June Okafor",
+      "role": "Content editor",
+      "email": "june@sundry.studio",
+      "tone": "ink",
+      "status": "offline",
+      "joined": "2024-05-02"
+    }
+  ],
+  "today_stats": {
+    "ordersToPack": 341,
+    "ordersToday": 24,
+    "campaignsEnding": 3,
+    "reviewsWaiting": 1,
+    "unreadMessages": 5,
+    "disputesOpen": 2,
+    "revenueToday": 4280,
+    "parcelsToday": 556
+  },
+  "greeting": "Good afternoon"
+}

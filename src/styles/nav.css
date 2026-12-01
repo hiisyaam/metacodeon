@@ -1,0 +1,617 @@
+/*
+ * Tangram navigation: the island's brand, search pill, nav pills, section labels,
+ * plan card and user row; the rail state; the flyout; the mobile drawer.
+ * The island is sticky chrome and never animates in.
+ */
+@layer components {
+  .tg-brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 8px 6px;
+    color: var(--tg-ink);
+  }
+
+  .tg-brand svg {
+    flex: none;
+    width: 34px;
+    height: 34px;
+  }
+
+  /* The mark. A length inside the SVG is a viewBox unit, so the rise and the
+     hop scale with the mark. The entrance sits on the piece's group and the
+     hover on its path, so leaving a hover never replays the entrance. The
+     island is sticky chrome and shows the mark at rest; the bare shell deals
+     it in. */
+  .tg-mark__canvas {
+    fill: var(--tg-primary);
+  }
+
+  /* On the page canvas the mark's own tile would be canvas on canvas, so it
+     takes the deeper canvas tone there. Calm's canvas is bone, where the
+     primary tile reads as it does in the island. */
+  .tg-on-bg .tg-mark__canvas {
+    fill: var(--tg-bg-2);
+  }
+
+  [data-tg-scheme='calm'] .tg-on-bg .tg-mark__canvas {
+    fill: var(--tg-primary);
+  }
+
+  .tg-mark--in .tg-mark__piece {
+    animation: tg-mark-rise var(--tg-rise-dur) var(--tg-ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * var(--tg-stagger));
+  }
+
+  .tg-brand:hover .tg-mark__piece path {
+    animation: tg-mark-hop var(--tg-dur-3) var(--tg-ease-out);
+    animation-delay: calc(var(--i, 0) * var(--tg-nav-stagger));
+  }
+
+  .tg-brand b {
+    font-family: var(--tg-font-display);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-search {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    height: var(--tg-nav-h);
+    padding: 0 14px;
+    font-size: var(--tg-text-sm);
+    font-weight: 500;
+    color: var(--tg-ink-3);
+    text-align: start;
+    background: var(--tg-surface-2);
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-search:hover {
+    color: var(--tg-ink-2);
+    background: var(--tg-inset);
+  }
+
+  .tg-search svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .tg-search span {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .tg-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+
+  .tg-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Only the island's nav fills its column and scrolls on its own; the same
+     markup inside a pane sizes to its items and lets the page scroll. */
+  .tg-island .tg-nav {
+    flex: 1;
+    min-height: 0;
+    padding-right: 2px;
+    margin-right: -2px;
+    overflow: auto;
+  }
+
+  .tg-nav__sec {
+    padding: 12px 14px 6px;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tg-track-caps);
+    color: var(--tg-ink-3);
+    text-transform: uppercase;
+  }
+
+  .tg-nav__item {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    height: var(--tg-nav-h);
+    padding: 0 14px;
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    text-align: start;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      transform var(--tg-dur-2) var(--tg-ease-out),
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-nav__item svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    transition: transform var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-nav__item:hover {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-nav__item:hover > svg:first-child {
+    transform: translateX(2px);
+  }
+
+  [dir='rtl'] .tg-nav__item:hover > svg:first-child {
+    transform: translateX(-2px);
+  }
+
+  .tg-nav__item.is-active {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-nav__item.is-active .tg-nav__count {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-accent);
+  }
+
+  .tg-nav__label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tg-nav__count {
+    padding: 2px 8px;
+    margin-inline-start: auto;
+    font-size: var(--tg-text-2xs);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+    border-radius: var(--tg-radius-pill);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-nav__chev {
+    width: 14px;
+    height: 14px;
+    margin-inline-start: auto;
+    color: var(--tg-ink-3);
+  }
+
+  .tg-nav__item.is-active .tg-nav__chev {
+    color: var(--tg-primary-ink);
+  }
+
+  .tg-nav__item.is-open .tg-nav__chev {
+    transform: rotate(180deg);
+  }
+
+  /* The open/close is an interpolation between a 0fr and a 1fr grid row, so the
+     list grows and shrinks to its own height with no measuring in JavaScript.
+     The inner list clips, which is what keeps the rows hidden while closed. */
+  .tg-nav__sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--tg-dur-2) var(--tg-ease-glide);
+  }
+
+  /* Opening decelerates into place; closing glides, because an ease-out
+     collapse spends its first 80ms doing almost all of the movement and the
+     rest crawling the last 15px, which is what reads as a stutter. */
+  .tg-nav__sub.is-open {
+    grid-template-rows: 1fr;
+    transition-timing-function: var(--tg-ease-out);
+  }
+
+  /* The rows hold their full height and the list clips them; without `flex:
+     none` on the rows a closing group squashes all seven of them down to their
+     line height first and only then clips, which crushes the labels. */
+  .tg-nav__sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* The breathing room around the list rides on the rows, not on the list's own
+     padding: padding would floor the collapsed grid row at its own height and
+     leave a 10px gap under every closed group. */
+  .tg-nav__sub-list > :first-child {
+    margin-top: 4px;
+  }
+
+  .tg-nav__sub-list > :last-child {
+    margin-bottom: 6px;
+  }
+
+  /* Rows come in one after another rather than arriving as a block, which also
+     keeps the row the closing edge is cutting through faded out. The delay
+     rides on opacity and transform alone: hover colors must never wait. */
+  .tg-nav__sub a {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px 0 44px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    border-radius: var(--tg-radius-pill);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity var(--tg-dur-2) var(--tg-ease-glide),
+      transform var(--tg-dur-1) var(--tg-ease-out),
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-nav__sub.is-open a {
+    --tg-nav-in: calc(var(--i, 0) * var(--tg-nav-stagger));
+
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--tg-dur-1) var(--tg-ease-out) var(--tg-nav-in),
+      transform var(--tg-dur-1) var(--tg-ease-out) var(--tg-nav-in),
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  [dir='rtl'] .tg-nav__sub a {
+    padding: 0 44px 0 14px;
+  }
+
+  .tg-nav__sub a:hover {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-nav__sub a.is-active {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  /* Every sub-item carries the marker dot, not just the active one, so the
+     state change can grow the dot in rather than pop it into the row. The
+     negative margin pulls it back out of the 44px text indent, so the label
+     sits in the same place whether or not the row is the current page. */
+  .tg-nav__sub a::before {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: -14px;
+    content: '';
+    background: var(--tg-primary);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform var(--tg-dur-1) var(--tg-ease-out);
+  }
+
+  /* The dot springs in on arrival and leaves on a plain ease, so the row being
+     left behind does not overshoot on its way out. */
+  .tg-nav__sub a.is-active::before {
+    transform: scale(1);
+    transition-duration: var(--tg-dur-2);
+    transition-timing-function: var(--tg-ease-spring);
+  }
+
+  .tg-nav__sub .tg-nav__count {
+    padding: 1px 7px;
+  }
+
+  .tg-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    margin-top: auto;
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-good);
+    border-radius: var(--tg-radius-lg);
+  }
+
+  .tg-plan b {
+    font-size: var(--tg-text-md);
+    font-weight: 700;
+  }
+
+  .tg-plan a {
+    font-size: var(--tg-text-sm);
+    font-weight: 700;
+  }
+
+  .tg-plan a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tg-user {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-md);
+    transition: background-color var(--tg-dur-2);
+  }
+
+  .tg-user:hover {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-user__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tg-user__text b {
+    display: block;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-user__text small {
+    display: block;
+    overflow: hidden;
+    font-size: var(--tg-text-xs);
+    color: var(--tg-ink-3);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tg-user > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--tg-ink-3);
+  }
+
+  /* The drawer button is a pill, so it has to outrank the button recipe:
+     components.css is imported after this file and a bare .tg-island__toggle
+     lost the tie, which left the button on screen beside the desktop island
+     where it opened nothing but the scrim. It also keeps the top of its row
+     rather than the flex-end baseline the page head and the frame bar set. */
+  .tg-btn.tg-island__toggle {
+    display: none;
+    align-self: flex-start;
+  }
+
+  /* The brand and the customizer trigger: a row in the expanded island. */
+  .tg-island__top {
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  /* ── rail ── */
+  [data-tg-island='rail'] .tg-island {
+    padding: 20px 10px 12px;
+  }
+
+  /* One column wide: the pair stacks and centers on the pills below. */
+  .tg-island__top.is-rail {
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-brand {
+    justify-content: center;
+    padding: 0 0 6px;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-brand b,
+  [data-tg-island='rail'] .tg-island .tg-search span,
+  [data-tg-island='rail'] .tg-island .tg-search kbd,
+  [data-tg-island='rail'] .tg-island .tg-nav__label,
+  [data-tg-island='rail'] .tg-island .tg-nav__chev,
+  [data-tg-island='rail'] .tg-island .tg-nav__sub,
+  [data-tg-island='rail'] .tg-island .tg-nav__sec,
+  [data-tg-island='rail'] .tg-island .tg-plan > :not(.tg-plan__mini),
+  [data-tg-island='rail'] .tg-island .tg-user__text,
+  [data-tg-island='rail'] .tg-island .tg-user > svg {
+    display: none;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-search,
+  [data-tg-island='rail'] .tg-island .tg-nav__item {
+    gap: 0;
+    justify-content: center;
+    width: 56px;
+    padding: 0;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-nav__item:hover > svg:first-child {
+    transform: none;
+  }
+
+  /* The count becomes a plain dot: there is no room for a numeral beside a
+     56px icon. It sits 7px in, not 4px, so it clears the pill's own curve --
+     at 4px the dot crosses the corner of the active item and reads as a badge
+     someone sliced in half. */
+  [data-tg-island='rail'] .tg-island .tg-nav__count {
+    position: absolute;
+    top: 7px;
+    inset-inline-end: 7px;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    color: transparent;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-nav__item {
+    position: relative;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-plan {
+    align-items: center;
+    padding: 10px;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-user {
+    justify-content: center;
+    padding: 6px 0;
+  }
+
+  .tg-plan__mini {
+    display: none;
+  }
+
+  [data-tg-island='rail'] .tg-island .tg-plan__mini {
+    display: block;
+  }
+
+  /* flyout (rail submenu) */
+  .tg-flyout {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 200px;
+    padding: 10px;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border: var(--tg-line-w) solid var(--tg-edge);
+    border-radius: var(--tg-radius-lg);
+  }
+
+  .tg-flyout__title {
+    padding: 6px 12px 8px;
+  }
+
+  .tg-flyout a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    font-size: var(--tg-text-sm);
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-flyout a:hover,
+  .tg-flyout a.is-active {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  /* ── mobile: the island becomes a drawer ── */
+  @media (max-width: 760px) {
+    .tg-island {
+      position: fixed;
+      inset-block: 10px;
+      inset-inline-start: 10px;
+      z-index: var(--tg-z-layer);
+      width: min(calc(100vw - 20px), 300px);
+      height: auto;
+      min-height: 0;
+      visibility: hidden;
+      transform: translateX(calc(-100% - 12px));
+      transition:
+        transform var(--tg-dur-3) var(--tg-ease-out),
+        visibility 0s linear var(--tg-dur-3);
+    }
+
+    [dir='rtl'] .tg-island {
+      transform: translateX(calc(100% + 12px));
+    }
+
+    .tg-island.is-open {
+      visibility: visible;
+      transform: none;
+      transition:
+        transform var(--tg-dur-3) var(--tg-ease-out),
+        visibility 0s;
+    }
+
+    .tg-btn.tg-island__toggle {
+      display: inline-flex;
+    }
+
+    [data-tg-island='rail'] .tg-island {
+      padding: 20px 14px 14px;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-brand b,
+    [data-tg-island='rail'] .tg-island .tg-search span,
+    [data-tg-island='rail'] .tg-island .tg-search kbd,
+    [data-tg-island='rail'] .tg-island .tg-nav__label,
+    [data-tg-island='rail'] .tg-island .tg-nav__chev,
+    [data-tg-island='rail'] .tg-island .tg-nav__sub,
+    [data-tg-island='rail'] .tg-island .tg-nav__sec,
+    [data-tg-island='rail'] .tg-island .tg-plan > :not(.tg-plan__mini),
+    [data-tg-island='rail'] .tg-island .tg-user__text,
+    [data-tg-island='rail'] .tg-island .tg-user > svg {
+      display: revert;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-nav__sub {
+      display: grid;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-plan__mini {
+      display: none;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-search,
+    [data-tg-island='rail'] .tg-island .tg-nav__item {
+      gap: 12px;
+      justify-content: flex-start;
+      width: 100%;
+      padding: 0 14px;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-nav__count {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 2px 8px;
+      color: var(--tg-scheme-shade-1);
+    }
+
+    /* The rail centers the foot of the island around its icons. In the drawer
+       the labels are back, so the plan card and the user row read left again. */
+    [data-tg-island='rail'] .tg-island .tg-plan {
+      align-items: stretch;
+      padding: 14px 16px;
+    }
+
+    [data-tg-island='rail'] .tg-island .tg-user {
+      justify-content: flex-start;
+      padding: 6px 8px;
+    }
+  }
+}

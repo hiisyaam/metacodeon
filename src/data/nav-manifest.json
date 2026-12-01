@@ -1,0 +1,700 @@
+{
+  "default": "materi/daftar-materi",
+  "sections": [
+    {
+      "id": "belajar",
+      "title": "Pembelajaran",
+      "groups": [
+        {
+          "id": "materi",
+          "title": "Daftar Materi",
+          "icon": "book",
+          "slug": "materi/daftar-materi",
+          "items": [
+            {
+              "slug": "materi/daftar-materi",
+              "title": "Daftar Materi",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["materi", "cpmk-051", "linked list", "queue", "stack", "tree", "graph"]
+            }
+          ]
+        },
+        {
+          "id": "topik",
+          "title": "Peta Operasi",
+          "icon": "git-branch",
+          "slug": "topik/peta-operasi",
+          "items": [
+            {
+              "slug": "topik/peta-operasi",
+              "title": "Peta Operasi",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["topik", "peta", "operasi", "level", "l0", "l5", "tingkat"]
+            }
+          ]
+        },
+        {
+          "id": "latihan",
+          "title": "Ruang Latihan",
+          "icon": "player-play",
+          "items": [
+            {
+              "slug": "latihan/visualisasi-studi-kasus",
+              "title": "Tahap 2-3 · Visualisasi & Kasus",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["latihan", "visualisasi", "studi kasus", "simulasi", "singly linked list"]
+            },
+            {
+              "slug": "latihan/identifikasi-pseudocode",
+              "title": "Tahap 4-5 · Identifikasi & Pseudocode",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["latihan", "identifikasi", "pseudocode", "susun kartu", "logika"]
+            },
+            {
+              "slug": "latihan/kode-java",
+              "title": "Tahap 6 · Kode Java & Hasil Uji",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["latihan", "java", "kode rumpang", "editor", "hasil uji", "debugging"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "hidden": true,
+      "groups": [
+        {
+          "id": "home",
+          "title": "Home",
+          "icon": "home",
+          "slug": "home/overview",
+          "items": [
+            {
+              "slug": "home/overview",
+              "title": "Home",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["dashboard", "overview", "today"]
+            }
+          ]
+        },
+        {
+          "id": "orders",
+          "title": "Orders",
+          "icon": "shopping-bag",
+          "badge": "ordersToday",
+          "items": [
+            {
+              "slug": "orders/list",
+              "title": "Orders",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["all orders", "sales"]
+            },
+            {
+              "slug": "orders/order-detail",
+              "title": "Order",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["order detail", "fulfillment", "timeline"]
+            },
+            { "slug": "orders/drafts", "title": "Draft orders", "kind": "list", "shell": "island" },
+            {
+              "slug": "orders/returns",
+              "title": "Returns",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["refunds", "rma"]
+            },
+            {
+              "slug": "orders/shipping",
+              "title": "Shipping today",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["pick", "pack", "labels", "carriers"]
+            },
+            {
+              "slug": "orders/abandoned",
+              "title": "Abandoned checkouts",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["recovery", "cart"]
+            }
+          ]
+        },
+        {
+          "id": "products",
+          "title": "Products",
+          "icon": "package",
+          "items": [
+            {
+              "slug": "products/list",
+              "title": "Products",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["catalog"]
+            },
+            {
+              "slug": "products/product-detail",
+              "title": "Product",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["variants", "pricing", "seo", "media"]
+            },
+            {
+              "slug": "products/add-product",
+              "title": "Add product",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["new product", "wizard"]
+            },
+            {
+              "slug": "products/collections",
+              "title": "Collections",
+              "kind": "list",
+              "shell": "island"
+            },
+            {
+              "slug": "products/inventory",
+              "title": "Inventory",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["stock", "locations", "restock"]
+            },
+            {
+              "slug": "products/gift-cards",
+              "title": "Gift cards",
+              "kind": "list",
+              "shell": "island"
+            },
+            {
+              "slug": "products/reviews",
+              "title": "Reviews",
+              "kind": "list",
+              "shell": "island",
+              "badge": "reviewsWaiting",
+              "keywords": ["moderation", "ratings"]
+            }
+          ]
+        },
+        {
+          "id": "customers",
+          "title": "Customers",
+          "icon": "users",
+          "items": [
+            { "slug": "customers/list", "title": "Customers", "kind": "list", "shell": "island" },
+            {
+              "slug": "customers/customer-detail",
+              "title": "Customer",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["profile", "orders", "notes"]
+            },
+            {
+              "slug": "customers/segments",
+              "title": "Segments",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["rule builder", "audience"]
+            },
+            {
+              "slug": "customers/loyalty",
+              "title": "Loyalty",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["points", "tiers", "redemptions"]
+            },
+            {
+              "slug": "customers/messages",
+              "title": "Messages",
+              "kind": "app",
+              "shell": "focus",
+              "badge": "unreadMessages",
+              "keywords": ["conversations", "support", "chat"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "title": "Grow",
+      "hidden": true,
+      "groups": [
+        {
+          "id": "grow",
+          "title": "Campaigns",
+          "icon": "speakerphone",
+          "badge": "campaignsEnding",
+          "items": [
+            {
+              "slug": "grow/campaigns",
+              "title": "Campaigns",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["marketing", "email"]
+            },
+            {
+              "slug": "grow/campaign-detail",
+              "title": "Campaign",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["results", "audience"]
+            },
+            {
+              "slug": "grow/campaign-builder",
+              "title": "Campaign builder",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["new campaign", "wizard", "schedule"]
+            },
+            {
+              "slug": "grow/email-templates",
+              "title": "Email templates",
+              "kind": "list",
+              "shell": "island"
+            },
+            {
+              "slug": "grow/discounts",
+              "title": "Discounts",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["codes", "promotions"]
+            },
+            {
+              "slug": "grow/social-planner",
+              "title": "Social planner",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["posts", "calendar", "instagram"]
+            },
+            {
+              "slug": "grow/affiliates",
+              "title": "Affiliates",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["partners", "referrals"]
+            }
+          ]
+        },
+        {
+          "id": "analytics",
+          "title": "Analytics",
+          "icon": "chart-bar",
+          "items": [
+            {
+              "slug": "analytics/sales",
+              "title": "Sales",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["revenue", "average order", "conversion", "channels"]
+            },
+            {
+              "slug": "analytics/traffic",
+              "title": "Traffic",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["sessions", "sources", "landing pages"]
+            },
+            {
+              "slug": "analytics/products",
+              "title": "Product performance",
+              "kind": "dashboard",
+              "shell": "island"
+            },
+            {
+              "slug": "analytics/customers",
+              "title": "Customer cohorts",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["retention", "lifetime value"]
+            },
+            {
+              "slug": "analytics/reports",
+              "title": "Reports",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["saved", "scheduled", "export"]
+            },
+            {
+              "slug": "analytics/live",
+              "title": "Live view",
+              "kind": "page",
+              "shell": "island",
+              "map": true,
+              "keywords": ["visitors", "right now", "map"]
+            }
+          ]
+        },
+        {
+          "id": "payments",
+          "title": "Payments",
+          "icon": "credit-card",
+          "items": [
+            {
+              "slug": "payments/overview",
+              "title": "Payments",
+              "kind": "dashboard",
+              "shell": "island",
+              "keywords": ["balance", "payout", "fees"]
+            },
+            {
+              "slug": "payments/transactions",
+              "title": "Transactions",
+              "kind": "list",
+              "shell": "island"
+            },
+            { "slug": "payments/payouts", "title": "Payouts", "kind": "list", "shell": "island" },
+            {
+              "slug": "payments/disputes",
+              "title": "Disputes",
+              "kind": "list",
+              "shell": "island",
+              "badge": "disputesOpen",
+              "keywords": ["chargebacks"]
+            },
+            { "slug": "payments/invoices", "title": "Invoices", "kind": "list", "shell": "island" },
+            {
+              "slug": "payments/invoice-detail",
+              "title": "Invoice",
+              "kind": "detail",
+              "shell": "island",
+              "keywords": ["printable"]
+            }
+          ]
+        },
+        {
+          "id": "content",
+          "title": "Content",
+          "icon": "photo",
+          "items": [
+            {
+              "slug": "content/pages",
+              "title": "Pages",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["storefront pages"]
+            },
+            {
+              "slug": "content/blog",
+              "title": "Blog",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["posts", "journal"]
+            },
+            {
+              "slug": "content/post-editor",
+              "title": "Post editor",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["rich text", "write"]
+            },
+            {
+              "slug": "content/media",
+              "title": "Media library",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["files", "images", "storage"]
+            }
+          ]
+        },
+        {
+          "id": "workspace",
+          "title": "Workspace",
+          "icon": "briefcase",
+          "items": [
+            {
+              "slug": "workspace/inbox",
+              "title": "Inbox",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["mail", "email"]
+            },
+            {
+              "slug": "workspace/chat",
+              "title": "Chat",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["team chat", "channels"]
+            },
+            {
+              "slug": "workspace/calendar",
+              "title": "Calendar",
+              "kind": "app",
+              "shell": "focus",
+              "keywords": ["events", "schedule"]
+            },
+            { "slug": "workspace/notes", "title": "Notes", "kind": "app", "shell": "focus" },
+            {
+              "slug": "workspace/team",
+              "title": "Team",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["people", "members"]
+            },
+            {
+              "slug": "workspace/activity",
+              "title": "Activity",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["feed", "audit log"]
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "title": "Settings",
+          "icon": "settings",
+          "items": [
+            { "slug": "settings/general", "title": "General", "kind": "form", "shell": "island" },
+            {
+              "slug": "settings/store",
+              "title": "Store details",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["address", "currency", "timezone"]
+            },
+            { "slug": "settings/checkout", "title": "Checkout", "kind": "form", "shell": "island" },
+            {
+              "slug": "settings/shipping-zones",
+              "title": "Shipping zones",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["rates", "carriers"]
+            },
+            {
+              "slug": "settings/taxes",
+              "title": "Taxes",
+              "kind": "form",
+              "shell": "island",
+              "keywords": ["vat", "sales tax"]
+            },
+            {
+              "slug": "settings/team-roles",
+              "title": "Team and roles",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["permissions", "staff"]
+            },
+            {
+              "slug": "settings/plan",
+              "title": "Plan and storage",
+              "kind": "page",
+              "shell": "island",
+              "keywords": ["growth plan", "upgrade", "billing"]
+            },
+            {
+              "slug": "settings/notifications",
+              "title": "Notifications",
+              "kind": "form",
+              "shell": "island"
+            },
+            {
+              "slug": "settings/apps",
+              "title": "Apps",
+              "kind": "list",
+              "shell": "island",
+              "keywords": ["integrations", "app store"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kit",
+      "hidden": true,
+      "groups": [
+        {
+          "id": "ui",
+          "title": "Design kit",
+          "icon": "palette",
+          "items": [
+            {
+              "slug": "ui/buttons",
+              "title": "Buttons and pills",
+              "kind": "kit",
+              "shell": "island"
+            },
+            {
+              "slug": "ui/inputs",
+              "title": "Inputs",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["forms", "fields"]
+            },
+            {
+              "slug": "ui/selection",
+              "title": "Selection",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["checkbox", "radio", "switch", "segmented"]
+            },
+            {
+              "slug": "ui/tiles",
+              "title": "Tiles",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["insets", "radius", "lines"]
+            },
+            {
+              "slug": "ui/status",
+              "title": "Status",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["chips", "badges", "pills"]
+            },
+            {
+              "slug": "ui/navigation",
+              "title": "Navigation",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["tabs", "breadcrumb", "pagination", "menu"]
+            },
+            {
+              "slug": "ui/feedback",
+              "title": "Feedback",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["toast", "alert", "dialog", "drawer", "tooltip", "empty", "skeleton"]
+            },
+            {
+              "slug": "ui/color-scheme",
+              "title": "Color scheme",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["canvas", "presets", "calm mode", "themes", "colors"]
+            },
+            {
+              "slug": "ui/typography",
+              "title": "Typography",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["type", "numerals", "bricolage", "figtree"]
+            },
+            {
+              "slug": "ui/charts",
+              "title": "Charts",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["apexcharts", "line", "bars", "ring", "spark"]
+            },
+            {
+              "slug": "ui/tables",
+              "title": "Tables",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["compact", "rows", "sorting"]
+            },
+            {
+              "slug": "ui/icons",
+              "title": "Icons",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["tabler"]
+            },
+            {
+              "slug": "ui/motion",
+              "title": "Motion",
+              "kind": "kit",
+              "shell": "island",
+              "keywords": ["rise", "stagger", "count", "draw", "sweep"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "hidden": true,
+      "groups": [
+        {
+          "id": "account",
+          "title": "Account",
+          "icon": "user",
+          "items": [
+            {
+              "slug": "account/profile",
+              "title": "Profile",
+              "kind": "page",
+              "shell": "island",
+              "keywords": ["me", "avatar", "password"]
+            }
+          ]
+        },
+        {
+          "id": "auth",
+          "title": "Authentication",
+          "icon": "lock",
+          "items": [
+            {
+              "slug": "auth/sign-in",
+              "title": "Sign in",
+              "kind": "auth",
+              "shell": "bare",
+              "keywords": ["login"]
+            },
+            {
+              "slug": "auth/sign-up",
+              "title": "Sign up",
+              "kind": "auth",
+              "shell": "bare",
+              "keywords": ["register"]
+            },
+            {
+              "slug": "auth/forgot-password",
+              "title": "Forgot password",
+              "kind": "auth",
+              "shell": "bare"
+            },
+            {
+              "slug": "auth/reset-password",
+              "title": "Reset password",
+              "kind": "auth",
+              "shell": "bare"
+            },
+            {
+              "slug": "auth/two-factor",
+              "title": "Two-factor code",
+              "kind": "auth",
+              "shell": "bare",
+              "keywords": ["2fa", "otp"]
+            },
+            { "slug": "auth/lock-screen", "title": "Lock screen", "kind": "auth", "shell": "bare" },
+            {
+              "slug": "auth/onboarding",
+              "title": "Store setup",
+              "kind": "auth",
+              "shell": "bare",
+              "keywords": ["onboarding", "wizard"]
+            }
+          ]
+        },
+        {
+          "id": "error",
+          "title": "Errors",
+          "icon": "alert-triangle",
+          "items": [
+            { "slug": "error/401", "title": "401 Unauthorized", "kind": "error", "shell": "bare" },
+            { "slug": "error/403", "title": "403 Forbidden", "kind": "error", "shell": "bare" },
+            { "slug": "error/404", "title": "404 Not found", "kind": "error", "shell": "bare" },
+            { "slug": "error/500", "title": "500 Server error", "kind": "error", "shell": "bare" },
+            { "slug": "error/503", "title": "503 Unavailable", "kind": "error", "shell": "bare" },
+            {
+              "slug": "error/maintenance",
+              "title": "Maintenance",
+              "kind": "error",
+              "shell": "bare",
+              "keywords": ["downtime", "countdown"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

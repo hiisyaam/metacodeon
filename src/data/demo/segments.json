@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "total": 9,
+    "dynamic": 6,
+    "static": 3,
+    "reach": 2894
+  },
+  "items": [
+    {
+      "id": "seg-vip",
+      "name": "VIP buyers",
+      "description": "Spent over $500 and ordered eight times or more.",
+      "type": "dynamic",
+      "members": 384,
+      "deltaPct": 6.2,
+      "revenueShare": 41,
+      "updated": "2026-09-05",
+      "tone": "butter",
+      "rules": [
+        {
+          "field": "spend",
+          "op": "gt",
+          "value": "500"
+        },
+        {
+          "field": "orders",
+          "op": "gte",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "id": "seg-lapsed",
+      "name": "Lapsed",
+      "description": "Bought before, nothing in the last six months.",
+      "type": "dynamic",
+      "members": 612,
+      "deltaPct": -3.4,
+      "revenueShare": 9,
+      "updated": "2026-09-04",
+      "tone": "coral",
+      "rules": [
+        {
+          "field": "orders",
+          "op": "gte",
+          "value": "1"
+        },
+        {
+          "field": "lastOrder",
+          "op": "gt",
+          "value": "180"
+        }
+      ]
+    },
+    {
+      "id": "seg-new",
+      "name": "New signups",
+      "description": "Everyone who joined in the last thirty days.",
+      "type": "dynamic",
+      "members": 142,
+      "deltaPct": 18.9,
+      "revenueShare": 4,
+      "updated": "2026-09-05",
+      "tone": "mint",
+      "rules": [
+        {
+          "field": "joined",
+          "op": "within",
+          "value": "30"
+        }
+      ]
+    },
+    {
+      "id": "seg-kitchen",
+      "name": "Kitchen regulars",
+      "description": "Two or more kitchen orders in a year.",
+      "type": "dynamic",
+      "members": 268,
+      "deltaPct": 4.1,
+      "revenueShare": 17,
+      "updated": "2026-09-02",
+      "tone": "bone",
+      "rules": [
+        {
+          "field": "orders",
+          "op": "gte",
+          "value": "2"
+        },
+        {
+          "field": "segment",
+          "op": "eq",
+          "value": "returning"
+        }
+      ]
+    },
+    {
+      "id": "seg-eu",
+      "name": "Europe",
+      "description": "Everyone shipping to a European address.",
+      "type": "dynamic",
+      "members": 431,
+      "deltaPct": 11.5,
+      "revenueShare": 14,
+      "updated": "2026-08-31",
+      "tone": "bone",
+      "rules": [
+        {
+          "field": "country",
+          "op": "ne",
+          "value": "US"
+        }
+      ]
+    },
+    {
+      "id": "seg-consent",
+      "name": "Newsletter",
+      "description": "Everyone who opted into marketing email.",
+      "type": "dynamic",
+      "members": 1857,
+      "deltaPct": 2.7,
+      "revenueShare": 63,
+      "updated": "2026-09-05",
+      "tone": "mint",
+      "rules": [
+        {
+          "field": "marketing",
+          "op": "eq",
+          "value": "granted"
+        }
+      ]
+    },
+    {
+      "id": "seg-press",
+      "name": "Press list",
+      "description": "Writers and stylists we send samples to.",
+      "type": "static",
+      "members": 46,
+      "deltaPct": 0,
+      "revenueShare": 1,
+      "updated": "2026-07-18",
+      "tone": "bone",
+      "rules": []
+    },
+    {
+      "id": "seg-wholesale",
+      "name": "Wholesale leads",
+      "description": "Shops that asked about a trade account.",
+      "type": "static",
+      "members": 23,
+      "deltaPct": 0,
+      "revenueShare": 6,
+      "updated": "2026-08-11",
+      "tone": "bone",
+      "rules": []
+    },
+    {
+      "id": "seg-beta",
+      "name": "Early access",
+      "description": "Opted into pre-launch drops.",
+      "type": "static",
+      "members": 131,
+      "deltaPct": 0,
+      "revenueShare": 8,
+      "updated": "2026-06-30",
+      "tone": "bone",
+      "rules": []
+    }
+  ]
+}

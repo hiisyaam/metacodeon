@@ -1,0 +1,85 @@
+/*
+ * Tangram: the single CSS entry. Tailwind first, then the token chain, then the
+ * product's layers, then the @theme bridge so utilities are late-bound to roles.
+ */
+@import 'tailwindcss';
+@import './tokens/_primitives.css';
+@import './tokens/_roles.css';
+@import './tokens/_themes.css';
+@import './tokens/_typography.css';
+@import './tokens/_motion.css';
+@import './tokens/_charts.css';
+@import './tokens/_recipes.css';
+@import './base.css';
+@import './shell.css';
+@import './nav.css';
+@import './components.css';
+@import './charts.css';
+@import './utilities.css';
+
+@custom-variant dark (&:where([data-tg-theme='dark'], [data-tg-theme='dark'] *));
+@custom-variant compact (&:where([data-tg-density='compact'], [data-tg-density='compact'] *));
+@custom-variant rtl (&:where([dir='rtl'], [dir='rtl'] *));
+
+@theme inline {
+  --color-bg: var(--tg-bg);
+  --color-bg-2: var(--tg-bg-2);
+  --color-on-bg: var(--tg-on-bg);
+  --color-on-bg-2: var(--tg-on-bg-2);
+  --color-surface: var(--tg-surface);
+  --color-surface-2: var(--tg-surface-2);
+  --color-inset: var(--tg-inset);
+  --color-ink: var(--tg-ink);
+  --color-ink-2: var(--tg-ink-2);
+  --color-ink-3: var(--tg-ink-3);
+  --color-bad-text: var(--tg-bad-text);
+  --color-primary: var(--tg-primary);
+  --color-primary-2: var(--tg-primary-2);
+  --color-primary-ink: var(--tg-primary-ink);
+  --color-accent: var(--tg-accent);
+  --color-accent-ink: var(--tg-accent-ink);
+  --color-accent-soft: var(--tg-accent-soft);
+  --color-good: var(--tg-good);
+  --color-good-soft: var(--tg-good-soft);
+  --color-warn: var(--tg-warn);
+  --color-bad: var(--tg-bad);
+  --color-bad-soft: var(--tg-bad-soft);
+  --color-info: var(--tg-info);
+  --color-info-ink: var(--tg-info-ink);
+  --color-focus: var(--tg-focus);
+  --color-line: var(--tg-line);
+  --color-line-2: var(--tg-line-2);
+  --color-line-3: var(--tg-line-3);
+  --color-chart-1: var(--tg-chart-1);
+  --color-chart-2: var(--tg-chart-2);
+  --color-chart-3: var(--tg-chart-3);
+  --color-chart-4: var(--tg-chart-4);
+  --color-chart-5: var(--tg-chart-5);
+  --color-chart-6: var(--tg-chart-6);
+  --radius-xs: var(--tg-radius-xs);
+  --radius-sm: var(--tg-radius-sm);
+  --radius-md: var(--tg-radius-md);
+  --radius-lg: var(--tg-radius-lg);
+  --radius-xl: var(--tg-radius-xl);
+  --radius-pill: var(--tg-radius-pill);
+  --font-display: var(--tg-font-display);
+  --font-body: var(--tg-font-body);
+  --font-mono: var(--tg-font-mono);
+  --text-2xs: var(--tg-text-2xs);
+  --text-xs: var(--tg-text-xs);
+  --text-sm: var(--tg-text-sm);
+  --text-base: var(--tg-text-md);
+  --text-lg: var(--tg-text-lg);
+  --text-xl: var(--tg-text-xl);
+  --text-2xl: var(--tg-text-2xl);
+  --text-3xl: var(--tg-text-3xl);
+  --text-4xl: var(--tg-text-4xl);
+  --text-5xl: var(--tg-text-5xl);
+  --spacing: 4px;
+  --spacing-gutter: var(--tg-gutter);
+  --spacing-tile: var(--tg-tile-pad);
+  --ease-out: var(--tg-ease-out);
+  --ease-in: var(--tg-ease-in);
+  --ease-spring: var(--tg-ease-spring);
+  --ease-glide: var(--tg-ease-glide);
+}

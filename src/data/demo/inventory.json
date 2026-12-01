@@ -1,0 +1,184 @@
+{
+  "locations": [
+    {
+      "id": "studio",
+      "name": "Studio, Portland",
+      "tone": "primary"
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse, Kent",
+      "tone": "ink"
+    }
+  ],
+  "items": [
+    {
+      "productId": "SS-1001",
+      "studio": 19,
+      "warehouse": 43,
+      "incoming": 240,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1002",
+      "studio": 35,
+      "warehouse": 83,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1003",
+      "studio": 72,
+      "warehouse": 168,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1004",
+      "studio": 2,
+      "warehouse": 6,
+      "incoming": 60,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1005",
+      "studio": 6,
+      "warehouse": 15,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1006",
+      "studio": 0,
+      "warehouse": 0,
+      "incoming": 120,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1007",
+      "studio": 22,
+      "warehouse": 52,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1008",
+      "studio": 2,
+      "warehouse": 3,
+      "incoming": 40,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1009",
+      "studio": 10,
+      "warehouse": 23,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1010",
+      "studio": 0,
+      "warehouse": 0,
+      "incoming": 80,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1011",
+      "studio": 42,
+      "warehouse": 98,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1012",
+      "studio": 3,
+      "warehouse": 6,
+      "incoming": 36,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1013",
+      "studio": 63,
+      "warehouse": 147,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1014",
+      "studio": 8,
+      "warehouse": 19,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1015",
+      "studio": 0,
+      "warehouse": 0,
+      "incoming": 150,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1016",
+      "studio": 12,
+      "warehouse": 29,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1017",
+      "studio": 5,
+      "warehouse": 11,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1018",
+      "studio": 2,
+      "warehouse": 4,
+      "incoming": 90,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1019",
+      "studio": 17,
+      "warehouse": 41,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1020",
+      "studio": 4,
+      "warehouse": 8,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1021",
+      "studio": 6,
+      "warehouse": 13,
+      "incoming": 0,
+      "reorderPoint": 20
+    },
+    {
+      "productId": "SS-1022",
+      "studio": 1,
+      "warehouse": 2,
+      "incoming": 100,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1023",
+      "studio": 26,
+      "warehouse": 62,
+      "incoming": 0,
+      "reorderPoint": 10
+    },
+    {
+      "productId": "SS-1024",
+      "studio": 0,
+      "warehouse": 0,
+      "incoming": 0,
+      "reorderPoint": 20
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "total": 8,
+    "active": 6,
+    "sentMonth": 24180,
+    "openRate": 54,
+    "clickRate": 16
+  },
+  "items": [
+    {
+      "id": "tpl-welcome",
+      "name": "A warm welcome",
+      "kind": "lifecycle",
+      "subject": "Welcome to the studio, {{first_name}}",
+      "sent": 1840,
+      "openRate": 62,
+      "clickRate": 21,
+      "updated": "2026-08-28",
+      "owner": "u-rhea",
+      "status": "active",
+      "tone": "mint"
+    },
+    {
+      "id": "tpl-order",
+      "name": "Order receipt",
+      "kind": "transactional",
+      "subject": "Your order {{order_number}} is confirmed",
+      "sent": 9420,
+      "openRate": 78,
+      "clickRate": 24,
+      "updated": "2026-07-14",
+      "owner": "u-lena",
+      "status": "active",
+      "tone": "bone"
+    },
+    {
+      "id": "tpl-parcel",
+      "name": "Parcel on its way",
+      "kind": "transactional",
+      "subject": "Your parcel has left the studio",
+      "sent": 8960,
+      "openRate": 71,
+      "clickRate": 19,
+      "updated": "2026-07-14",
+      "owner": "u-lena",
+      "status": "active",
+      "tone": "bone"
+    },
+    {
+      "id": "tpl-drop",
+      "name": "New drop",
+      "kind": "promo",
+      "subject": "Just made: {{product_name}}",
+      "sent": 1780,
+      "openRate": 49,
+      "clickRate": 14,
+      "updated": "2026-09-01",
+      "owner": "u-rhea",
+      "status": "active",
+      "tone": "butter"
+    },
+    {
+      "id": "tpl-restock",
+      "name": "Waiting list ready",
+      "kind": "promo",
+      "subject": "The one you wanted is back",
+      "sent": 640,
+      "openRate": 66,
+      "clickRate": 31,
+      "updated": "2026-08-19",
+      "owner": "u-rhea",
+      "status": "active",
+      "tone": "mint"
+    },
+    {
+      "id": "tpl-winback",
+      "name": "It has been a while",
+      "kind": "winback",
+      "subject": "Something new since your last visit",
+      "sent": 1240,
+      "openRate": 38,
+      "clickRate": 9,
+      "updated": "2026-06-30",
+      "owner": "u-rhea",
+      "status": "paused",
+      "tone": "coral"
+    },
+    {
+      "id": "tpl-review",
+      "name": "Ask for a review",
+      "kind": "lifecycle",
+      "subject": "How is the {{product_name}} treating you?",
+      "sent": 2310,
+      "openRate": 57,
+      "clickRate": 18,
+      "updated": "2026-08-05",
+      "owner": "u-omar",
+      "status": "active",
+      "tone": "bone"
+    },
+    {
+      "id": "tpl-circle",
+      "name": "Points summary",
+      "kind": "lifecycle",
+      "subject": "You have {{points}} points to spend",
+      "sent": 1842,
+      "openRate": 61,
+      "clickRate": 27,
+      "updated": "2026-09-02",
+      "owner": "u-rhea",
+      "status": "draft",
+      "tone": "butter"
+    }
+  ]
+}

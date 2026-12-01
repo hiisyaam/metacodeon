@@ -1,0 +1,104 @@
+{
+  "today": {
+    "parcels": 556,
+    "carriers": [
+      {
+        "name": "DHL Express",
+        "parcels": 312,
+        "onTimePct": 98,
+        "tone": "primary"
+      },
+      {
+        "name": "UPS Standard",
+        "parcels": 148,
+        "onTimePct": 91,
+        "tone": "bad"
+      },
+      {
+        "name": "City courier",
+        "parcels": 96,
+        "onTimePct": 100,
+        "tone": "ink"
+      }
+    ]
+  },
+  "batches": [
+    {
+      "id": "b-dhl",
+      "name": "DHL Express",
+      "pickup": "16:30",
+      "parcels": 312,
+      "tone": "primary"
+    },
+    {
+      "id": "b-ups",
+      "name": "UPS Standard",
+      "pickup": "17:15",
+      "parcels": 148,
+      "tone": "bad"
+    },
+    {
+      "id": "b-city",
+      "name": "City courier",
+      "pickup": "15:00",
+      "parcels": 96,
+      "tone": "ink"
+    }
+  ],
+  "stages": [
+    {
+      "id": "pick",
+      "label": "To pick",
+      "count": 128
+    },
+    {
+      "id": "pack",
+      "label": "To pack",
+      "count": 96
+    },
+    {
+      "id": "label",
+      "label": "Ready for label",
+      "count": 117
+    },
+    {
+      "id": "shipped",
+      "label": "Shipped today",
+      "count": 215
+    }
+  ],
+  "methods": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "carrier": "UPS Standard",
+      "days": "3 to 5 business days",
+      "price": 0,
+      "freeOver": 40
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "carrier": "DHL Express",
+      "days": "Next business day",
+      "price": 12,
+      "freeOver": null
+    },
+    {
+      "id": "pickup",
+      "name": "Studio pickup",
+      "carrier": "City courier",
+      "days": "Same day",
+      "price": 0,
+      "freeOver": null
+    },
+    {
+      "id": "intl",
+      "name": "International",
+      "carrier": "DHL Express",
+      "days": "5 to 10 business days",
+      "price": 24,
+      "freeOver": 150
+    }
+  ]
+}

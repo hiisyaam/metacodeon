@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ev-01",
+    "date": "2026-09-05",
+    "time": "23:59",
+    "title": "Autumn Drop ends",
+    "tone": "bad",
+    "kind": "campaign"
+  },
+  {
+    "id": "ev-02",
+    "date": "2026-09-07",
+    "time": "09:00",
+    "title": "Restock: linen totes (240)",
+    "tone": "warn",
+    "kind": "restock"
+  },
+  {
+    "id": "ev-03",
+    "date": "2026-09-10",
+    "time": "10:00",
+    "title": "Photoshoot, winter collection",
+    "tone": "primary",
+    "kind": "shoot"
+  },
+  {
+    "id": "ev-04",
+    "date": "2026-09-18",
+    "time": "17:00",
+    "title": "Q4 stock order deadline",
+    "tone": "bad",
+    "kind": "deadline"
+  },
+  {
+    "id": "ev-05",
+    "date": "2026-09-24",
+    "time": "14:00",
+    "title": "Holiday gift guide draft due",
+    "tone": "warn",
+    "kind": "content"
+  },
+  {
+    "id": "ev-06",
+    "date": "2026-09-05",
+    "time": "16:00",
+    "title": "Courier pickup, last of the day",
+    "tone": "primary",
+    "kind": "shipping"
+  },
+  {
+    "id": "ev-07",
+    "date": "2026-09-06",
+    "time": "11:00",
+    "title": "Studio open day",
+    "tone": "good",
+    "kind": "event"
+  },
+  {
+    "id": "ev-08",
+    "date": "2026-09-08",
+    "time": "09:00",
+    "title": "Winter preview email sends",
+    "tone": "primary",
+    "kind": "campaign"
+  },
+  {
+    "id": "ev-09",
+    "date": "2026-09-08",
+    "time": "14:00",
+    "title": "Payout lands in the bank",
+    "tone": "good",
+    "kind": "finance"
+  },
+  {
+    "id": "ev-10",
+    "date": "2026-09-09",
+    "time": "10:30",
+    "title": "Yarn delivery from the valley mill",
+    "tone": "warn",
+    "kind": "restock"
+  },
+  {
+    "id": "ev-11",
+    "date": "2026-09-11",
+    "time": "13:00",
+    "title": "Kiln service visit",
+    "tone": "warn",
+    "kind": "studio"
+  },
+  {
+    "id": "ev-12",
+    "date": "2026-09-12",
+    "time": "12:30",
+    "title": "Team lunch on the roof",
+    "tone": "good",
+    "kind": "event"
+  },
+  {
+    "id": "ev-13",
+    "date": "2026-09-14",
+    "time": "09:00",
+    "title": "Journal post goes live",
+    "tone": "primary",
+    "kind": "content"
+  },
+  {
+    "id": "ev-14",
+    "date": "2026-09-15",
+    "time": "15:00",
+    "title": "Stock count, studio shelves",
+    "tone": "warn",
+    "kind": "studio"
+  },
+  {
+    "id": "ev-15",
+    "date": "2026-09-16",
+    "time": "11:00",
+    "title": "Trade buyer visit, Ballard Goods",
+    "tone": "primary",
+    "kind": "event"
+  },
+  {
+    "id": "ev-16",
+    "date": "2026-09-21",
+    "time": "09:30",
+    "title": "Market stall, Pike Place",
+    "tone": "good",
+    "kind": "event"
+  },
+  {
+    "id": "ev-17",
+    "date": "2026-09-28",
+    "time": "10:00",
+    "title": "Winter drop goes on sale",
+    "tone": "bad",
+    "kind": "campaign"
+  },
+  {
+    "id": "ev-18",
+    "date": "2026-10-01",
+    "time": "09:00",
+    "title": "Plan renews",
+    "tone": "warn",
+    "kind": "finance"
+  }
+]

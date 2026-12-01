@@ -1,0 +1,248 @@
+/*
+ * Tangram surface recipes. Each is one class built only from role tokens.
+ * No shadows, no hairlines, no gradients: depth is color blocks and 2px ink lines.
+ */
+
+.tg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--tg-tile-pad);
+  color: var(--tg-ink);
+  background: var(--tg-surface);
+  border-radius: var(--tg-radius-xl);
+}
+
+.tg-tile--butter {
+  --tg-scroll-track: var(--tg-accent);
+
+  background: var(--tg-accent);
+}
+
+.tg-tile--mint {
+  --tg-scroll-track: var(--tg-good);
+
+  background: var(--tg-good);
+}
+
+.tg-tile--coral {
+  --tg-scroll-track: var(--tg-bad);
+
+  background: var(--tg-bad);
+}
+
+.tg-tile--green {
+  --tg-scroll-track: var(--tg-bg-2);
+
+  background: var(--tg-bg-2);
+}
+
+.tg-tile--inset {
+  --tg-scroll-track: var(--tg-surface-2);
+
+  background: var(--tg-surface-2);
+}
+
+.tg-inset {
+  --tg-scroll-track: var(--tg-surface-2);
+
+  color: var(--tg-ink);
+  background: var(--tg-surface-2);
+  border-radius: var(--tg-radius-md);
+}
+
+/* The slot the line above is drawn into. An element that switches .tg-line-2
+   on and off carries this as well, so the 2px is already in the box and the
+   selection arrives as a color rather than as a border that appears from
+   nothing and shoves the content over by its own width. Order matters: this
+   has to sit before .tg-line-2 so the shorthand there wins on the color. */
+.tg-line-slot {
+  border: var(--tg-line-w) solid transparent;
+  transition: border-color var(--tg-dur-2) var(--tg-ease-out);
+}
+
+.tg-line-2 {
+  border: var(--tg-line-w) solid var(--tg-line);
+}
+
+.tg-track {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  background: var(--tg-line-2);
+  border-radius: var(--tg-radius-pill);
+}
+
+.tg-track--fat {
+  height: 14px;
+}
+
+.tg-track--thin {
+  height: 8px;
+}
+
+.tg-track__fill {
+  display: block;
+  height: 100%;
+  background: var(--tg-primary);
+  border-radius: var(--tg-radius-pill);
+  transform-origin: left;
+}
+
+[dir='rtl'] .tg-track__fill {
+  transform-origin: right;
+}
+
+/* A bar fill is a mark on the tile behind it, so it takes the mark tone, the
+   way the good fill below already does. The tile tone was 2.68:1 on bone. */
+.tg-track__fill--bad {
+  background: var(--tg-bad-mark);
+}
+
+.tg-track__fill--ink {
+  background: var(--tg-line);
+}
+
+.tg-track__fill--accent {
+  background: var(--tg-accent-mark);
+}
+
+.tg-track__fill--good {
+  background: var(--tg-good-mark);
+}
+
+/* The island sits in the components layer, unlike the recipes above: the rail
+   and the phone drawer in nav.css restyle it from that layer, and an unlayered
+   recipe would outrank them. Left here, the drawer kept its sticky position and
+   its full height, so on a phone it held an empty screen above every page. */
+@layer components {
+  .tg-island {
+    position: sticky;
+    top: var(--tg-gutter);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: calc(100vh - var(--tg-gutter) * 2);
+    min-height: 560px;
+    padding: 20px 14px 14px;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+  }
+}
+
+/* ── the row separator ──
+ * The one sub-2px line in the product (DESIGN-SYSTEM §11), and like a scrollbar
+ * it belongs to the surface it is drawn on rather than to one global color.
+ *
+ * The color is named at each border in components.css and never folded into a
+ * `--tg-row-line: 1px solid var(--tg-surface-2)` shorthand: a custom property
+ * resolves its own var()s on the element that declares it, so that shorthand on
+ * :root froze the line to bone and inherited a bone line onto every colored
+ * tile, whatever --tg-surface-2 the tile had set for itself. Only the width is
+ * a token (--tg-row-line-w in _primitives.css), because Stylelint bans a
+ * literal 1px border outside this folder.
+ *
+ * The default is the surface's own second step, which the dark theme, the
+ * colored tiles and the green tile each already restate for themselves in
+ * _themes.css, so a row on any of them needs nothing here. A well is the
+ * exception: it is painted in surface-2 already, so a line in that color was
+ * invisible on it, and its rows take the ink tint instead — within a shade of
+ * the bone step, and it follows whatever surface the well is sitting on.
+ */
+.tg-tile,
+.tg-pane,
+.tg-island,
+.tg-menu,
+.tg-flyout,
+.tg-dialog__panel,
+.tg-drawer,
+.tg-cmd__panel {
+  --tg-row-line-c: var(--tg-surface-2);
+}
+
+/* After the surfaces above, so the two inset tiles keep the well's line. */
+.tg-inset,
+.tg-tile--inset,
+.tg-pane--inset,
+.tg-code {
+  --tg-row-line-c: var(--tg-line-3);
+}
+
+/* ── scrollbars ──
+ * A bar is painted in the color of the surface it scrolls, never in one global
+ * color: the page bar reads as canvas (_roles.css holds that pair), a bar in a
+ * bone tile reads as bone, a bar in a code block reads as the inset. Each
+ * surface names its track and the thumb is that track with a fifth of the
+ * surface's own ink mixed in. `scrollbar-color` inherits, so a table, a
+ * textarea or a code block inside a surface needs nothing of its own, and
+ * base.css does the painting.
+ */
+
+/* The default track is a plain surface. It is written at zero specificity, so a
+   recipe above that paints itself another color keeps its own track whatever
+   the source order. */
+:where(
+  .tg-tile,
+  .tg-pane,
+  .tg-island,
+  .tg-menu,
+  .tg-flyout,
+  .tg-dialog__panel,
+  .tg-drawer,
+  .tg-cmd__panel,
+  .tg-inset,
+  .tg-input,
+  .tg-code,
+  .tg-cz__code
+) {
+  --tg-scroll-track: var(--tg-surface);
+}
+
+/* The inset wells that are styled elsewhere: fields, code blocks, inset panes. */
+.tg-pane--inset,
+.tg-input,
+.tg-code,
+.tg-cz__code {
+  --tg-scroll-track: var(--tg-surface-2);
+}
+
+/* The thumb resolves against whichever track won above, so no surface repeats
+   the formula. */
+.tg-tile,
+.tg-pane,
+.tg-island,
+.tg-menu,
+.tg-flyout,
+.tg-dialog__panel,
+.tg-drawer,
+.tg-cmd__panel,
+.tg-inset,
+.tg-input,
+.tg-code,
+.tg-cz__code {
+  --tg-scroll-thumb: color-mix(in srgb, var(--tg-ink) 22%, var(--tg-scroll-track));
+
+  scrollbar-color: var(--tg-scroll-thumb) var(--tg-scroll-track);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  :is(
+    .tg-tile,
+    .tg-pane,
+    .tg-island,
+    .tg-menu,
+    .tg-flyout,
+    .tg-dialog__panel,
+    .tg-drawer,
+    .tg-cmd__panel,
+    .tg-inset,
+    .tg-input,
+    .tg-code,
+    .tg-cz__code
+  ) {
+    --tg-scroll-thumb: var(--tg-inset);
+  }
+}

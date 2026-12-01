@@ -1,0 +1,186 @@
+/*
+ * Tangram primitives: raw scales. Only _roles.css, _themes.css and _charts.css
+ * may reference these. Values are documented in specs/DESIGN-SYSTEM.md §2.
+ */
+:root {
+  /* ── color ramps ────────────────────────────────────────────────────────
+   * Four scheme families. A color scheme swaps one whole family for another.
+   * Each is thirteen tones — a deep pair (the canvas and the primary), a light
+   * tone that reads on a dark tile, three tints (light tiles), three shades
+   * (dark tiles and the ink) and four mutes (secondary and tertiary text) —
+   * plus five signals of its own: the hero accent, a good pair and an urgent
+   * pair, turned to the family's own hue so a colored tile belongs to the
+   * scheme it sits on. Every signal carries the same weight as green's, so the
+   * hierarchy and the contrast hold on every scheme. The -200 tints are the
+   * precomputed softs for browsers without color-mix().
+   * specs/DESIGN-SYSTEM.md §4.2 has the table. */
+
+  /* green — the brand scheme. Signals: butter, mint, coral. */
+  --tg-green-700: #0e4a3a;
+  --tg-green-800: #0a3a2d;
+  --tg-green-400: #5fae8e;
+  --tg-bone-100: #f5f1e8;
+  --tg-bone-200: #e9e3d5;
+  --tg-bone-300: #ddd5c3;
+  --tg-ink-900: #12241e;
+  --tg-ink-800: #1b3129;
+  --tg-ink-700: #243f37;
+  --tg-sage-700: #2d443c;
+  --tg-sage-600: #4b6057;
+  --tg-sage-350: #95a9a0;
+  --tg-sage-300: #bfc9c3;
+  --tg-butter-400: #f6d75e;
+  --tg-butter-200: #f5e5aa;
+  --tg-mint-300: #c6e9d0;
+  --tg-mint-200: #deeddc;
+  --tg-mint-600: #35906a; /* mint deep enough to be a mark on bone */
+  --tg-butter-600: #9b7d00; /* butter deep enough to be a mark on bone */
+  --tg-coral-600: #da5436; /* coral deep enough to be a mark on bone */
+  --tg-coral-500: #f26a4b;
+  --tg-coral-200: #f4c2b1;
+  --tg-rust-700: #8f2c17;
+
+  /* cocoa — warm brown. Signals: honey, pistachio, terracotta. */
+  --tg-cocoa-700: #4a2e22;
+  --tg-cocoa-800: #3a2319;
+  --tg-cocoa-400: #c9986e;
+  --tg-cream-100: #f7f0e6;
+  --tg-cream-200: #ede1d0;
+  --tg-cream-300: #e0d0b9;
+  --tg-bark-900: #241710;
+  --tg-bark-800: #33231a;
+  --tg-bark-700: #433024;
+  --tg-clay-700: #4f3929;
+  --tg-clay-600: #6c5444;
+  --tg-clay-350: #ae9a8a;
+  --tg-clay-300: #d6c7b8;
+  --tg-honey-400: #fec759;
+  --tg-honey-200: #fadea7;
+  --tg-pistachio-300: #d5e5be;
+  --tg-pistachio-200: #e6ebd2;
+  --tg-pistachio-600: #69883c;
+  --tg-honey-600: #a97600;
+  --tg-terracotta-600: #d3593b;
+  --tg-terracotta-500: #e76b4d;
+  --tg-terracotta-200: #f1c1b0;
+  --tg-terracotta-700: #88351c;
+
+  /* navy — cool blue. Signals: gold, aqua, rose. */
+  --tg-navy-700: #17305a;
+  --tg-navy-800: #10244a;
+  --tg-navy-400: #7ba7de;
+  --tg-paper-100: #eff1f7;
+  --tg-paper-200: #e1e5ef;
+  --tg-paper-300: #cfd6e4;
+  --tg-slate-900: #111a2b;
+  --tg-slate-800: #1a2537;
+  --tg-slate-700: #253248;
+  --tg-steel-700: #334057;
+  --tg-steel-600: #4f5c72;
+  --tg-steel-350: #8e9cb2;
+  --tg-steel-300: #c2cad9;
+  --tg-gold-400: #ffd054;
+  --tg-gold-200: #f6e2ae;
+  --tg-aqua-300: #bae9e8;
+  --tg-aqua-200: #d5edf0;
+  --tg-aqua-600: #148b8e;
+  --tg-gold-600: #a67a00;
+  --tg-rose-600: #dd5156;
+  --tg-rose-500: #f16366;
+  --tg-rose-200: #f0bfc4;
+  --tg-rose-700: #92242c;
+
+  /* plum — purple. Signals: amber, jade, raspberry. */
+  --tg-plum-700: #4a2350;
+  --tg-plum-800: #3a1a40;
+  --tg-plum-400: #c08ccb;
+  --tg-lilac-100: #f6f0f7;
+  --tg-lilac-200: #ebe0ed;
+  --tg-lilac-300: #dccce0;
+  --tg-fig-900: #1d1020;
+  --tg-fig-800: #2a1b2e;
+  --tg-fig-700: #39263d;
+  --tg-mauve-700: #48364f;
+  --tg-mauve-600: #635369;
+  --tg-mauve-350: #a292a8;
+  --tg-mauve-300: #cdc1d0;
+  --tg-amber-400: #ffca7b;
+  --tg-amber-200: #fadfbf;
+  --tg-jade-300: #c0e9d8;
+  --tg-jade-200: #dbede8;
+  --tg-jade-600: #2d8f73;
+  --tg-amber-600: #a87722;
+  --tg-raspberry-600: #db4c72;
+  --tg-raspberry-500: #ed5c81;
+  --tg-raspberry-200: #f3bcce;
+  --tg-raspberry-700: #8f1e44;
+
+  /* precomputed blends (fallbacks where color-mix is unsupported) */
+  --tg-blend-ink-8-bone: #e3e1d8;
+  --tg-blend-ink-12-bone: #dad8d0;
+  --tg-blend-ink-55-bone: #788079;
+  --tg-blend-bone-8-green: #205748;
+  --tg-blend-bone-35-green: #5f8477;
+  --tg-blend-bone-50-green: #829e91;
+  --tg-blend-ink-70-coral: #55392c;
+  --tg-blend-bone-78-green: #c2ccc2;
+  --tg-blend-bone-12-ink: #2d3d36;
+  --tg-blend-bone-8-ink: #24342e;
+
+  /* spacing, 4px base */
+  --tg-space-1: 4px;
+  --tg-space-2: 8px;
+  --tg-space-3: 12px;
+  --tg-space-4: 16px;
+  --tg-space-5: 20px;
+  --tg-space-6: 24px;
+  --tg-space-7: 28px;
+  --tg-space-8: 32px;
+  --tg-space-9: 40px;
+  --tg-space-10: 48px;
+  --tg-space-11: 56px;
+  --tg-space-12: 64px;
+
+  /* radius scale */
+  --tg-radius-xs: 4px;
+  --tg-radius-sm: 12px;
+  --tg-radius-md: 18px;
+  --tg-radius-lg: 20px;
+  --tg-radius-xl: 28px;
+  --tg-radius-pill: 999px;
+  --tg-radius-check: 7px;
+  --tg-radius-check-sm: 6px;
+
+  /* type scale */
+  --tg-text-2xs: 11px;
+  --tg-text-xs: 12px;
+  --tg-text-sm: 13px;
+  --tg-text-md: 14px;
+  --tg-text-lg: 16px;
+  --tg-text-xl: 22px;
+  --tg-text-2xl: 30px;
+  --tg-text-3xl: 36px;
+  --tg-text-4xl: 40px;
+  --tg-text-5xl: 76px;
+
+  /* durations and easings */
+  --tg-dur-1: 120ms;
+  --tg-dur-2: 260ms;
+  --tg-dur-3: 480ms;
+  --tg-dur-4: 900ms;
+  --tg-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tg-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --tg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tg-ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* line weights */
+  --tg-line-w: 2px;
+  /* The row separator, the one sub-2px line in the product (DESIGN-SYSTEM §11).
+     Only the width lives here: the color is named at each border, never folded
+     into a shorthand token, so it resolves against the surface the row sits on
+     rather than against the root. See _recipes.css. */
+  --tg-row-line-w: 1px;
+  --tg-focus-w: 3px;
+  --tg-focus-offset: 2px;
+  --tg-check-w: 2.5px;
+}

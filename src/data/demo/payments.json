@@ -1,0 +1,746 @@
+{
+  "balance": {
+    "available": 18420,
+    "pending": 6240,
+    "reserved": 1200,
+    "currency": "USD",
+    "nextPayout": "2026-09-08",
+    "nextAmount": 12480,
+    "bank": "8842"
+  },
+  "summary": {
+    "grossMonth": 128400,
+    "feesMonth": 4110,
+    "netMonth": 124290,
+    "refundsMonth": 2310,
+    "payoutsMonth": 118600,
+    "feePct": 3.2,
+    "disputeRatePct": 0.08,
+    "chargeCount": 2418
+  },
+  "methods": [
+    {
+      "id": "card",
+      "share": 68,
+      "volume": 87300,
+      "count": 1644,
+      "tone": "mint"
+    },
+    {
+      "id": "paypal",
+      "share": 18,
+      "volume": 23100,
+      "count": 436,
+      "tone": "bone"
+    },
+    {
+      "id": "applepay",
+      "share": 14,
+      "volume": 18000,
+      "count": 338,
+      "tone": "butter"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-08-23",
+      "gross": 4180,
+      "fees": 133.76,
+      "net": 4046.24
+    },
+    {
+      "date": "2026-08-24",
+      "gross": 3920,
+      "fees": 125.44,
+      "net": 3794.56
+    },
+    {
+      "date": "2026-08-25",
+      "gross": 4460,
+      "fees": 142.72,
+      "net": 4317.28
+    },
+    {
+      "date": "2026-08-26",
+      "gross": 5120,
+      "fees": 163.84,
+      "net": 4956.16
+    },
+    {
+      "date": "2026-08-27",
+      "gross": 4680,
+      "fees": 149.76,
+      "net": 4530.24
+    },
+    {
+      "date": "2026-08-28",
+      "gross": 3840,
+      "fees": 122.88,
+      "net": 3717.12
+    },
+    {
+      "date": "2026-08-29",
+      "gross": 4020,
+      "fees": 128.64,
+      "net": 3891.36
+    },
+    {
+      "date": "2026-08-30",
+      "gross": 4560,
+      "fees": 145.92,
+      "net": 4414.08
+    },
+    {
+      "date": "2026-08-31",
+      "gross": 5240,
+      "fees": 167.68,
+      "net": 5072.32
+    },
+    {
+      "date": "2026-09-01",
+      "gross": 4880,
+      "fees": 156.16,
+      "net": 4723.84
+    },
+    {
+      "date": "2026-09-02",
+      "gross": 4140,
+      "fees": 132.48,
+      "net": 4007.52
+    },
+    {
+      "date": "2026-09-03",
+      "gross": 3960,
+      "fees": 126.72,
+      "net": 3833.28
+    },
+    {
+      "date": "2026-09-04",
+      "gross": 4520,
+      "fees": 144.64,
+      "net": 4375.36
+    },
+    {
+      "date": "2026-09-05",
+      "gross": 4280,
+      "fees": 136.96,
+      "net": 4143.04
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-8241",
+      "kind": "charge",
+      "orderId": 10482,
+      "customerId": "c-mara",
+      "customer": "Mara Oduya",
+      "method": "card",
+      "last4": "4242",
+      "gross": 96,
+      "fee": 3.08,
+      "net": 92.92,
+      "at": "2026-09-05T14:21:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8240",
+      "kind": "charge",
+      "orderId": 10481,
+      "customerId": "c-jonas",
+      "customer": "Jonas Lindqvist",
+      "method": "paypal",
+      "last4": "",
+      "gross": 42,
+      "fee": 1.73,
+      "net": 40.27,
+      "at": "2026-09-05T13:58:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8239",
+      "kind": "charge",
+      "orderId": 10480,
+      "customerId": "c-aiko",
+      "customer": "Aiko Reyes",
+      "method": "card",
+      "last4": "4242",
+      "gross": 188.5,
+      "fee": 5.77,
+      "net": 182.73,
+      "at": "2026-09-05T13:40:00",
+      "status": "pending"
+    },
+    {
+      "id": "tx-8238",
+      "kind": "charge",
+      "orderId": 10479,
+      "customerId": "c-dev",
+      "customer": "Dev Bhatt",
+      "method": "applepay",
+      "last4": "1147",
+      "gross": 64,
+      "fee": 2.16,
+      "net": 61.84,
+      "at": "2026-09-05T13:12:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8237",
+      "kind": "refund",
+      "orderId": 10478,
+      "customerId": "c-sofie",
+      "customer": "Sofie Kruse",
+      "method": "card",
+      "last4": "4242",
+      "gross": -28,
+      "fee": 0,
+      "net": -28,
+      "at": "2026-09-05T12:47:00",
+      "status": "refunded"
+    },
+    {
+      "id": "tx-8236",
+      "kind": "charge",
+      "orderId": 10477,
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "method": "card",
+      "last4": "4242",
+      "gross": 132,
+      "fee": 4.13,
+      "net": 127.87,
+      "at": "2026-09-05T12:05:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8235",
+      "kind": "charge",
+      "orderId": 10476,
+      "customerId": "c-felix",
+      "customer": "Felix Brandt",
+      "method": "paypal",
+      "last4": "",
+      "gross": 34,
+      "fee": 1.46,
+      "net": 32.54,
+      "at": "2026-09-05T12:01:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8234",
+      "kind": "charge",
+      "orderId": 10475,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "method": "card",
+      "last4": "4242",
+      "gross": 316,
+      "fee": 9.46,
+      "net": 306.54,
+      "at": "2026-09-05T11:58:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8233",
+      "kind": "charge",
+      "orderId": 10474,
+      "customerId": "c-malik",
+      "customer": "Malik Johnson",
+      "method": "card",
+      "last4": "4242",
+      "gross": 44,
+      "fee": 1.58,
+      "net": 42.42,
+      "at": "2026-09-05T11:54:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8232",
+      "kind": "charge",
+      "orderId": 10473,
+      "customerId": "c-zoe",
+      "customer": "Zoe Whitfield",
+      "method": "applepay",
+      "last4": "1147",
+      "gross": 172,
+      "fee": 5.29,
+      "net": 166.71,
+      "at": "2026-09-05T11:40:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8231",
+      "kind": "charge",
+      "orderId": 10472,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "method": "card",
+      "last4": "4242",
+      "gross": 140,
+      "fee": 4.36,
+      "net": 135.64,
+      "at": "2026-09-05T11:23:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8230",
+      "kind": "charge",
+      "orderId": 10471,
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "method": "card",
+      "last4": "4242",
+      "gross": 246,
+      "fee": 7.43,
+      "net": 238.57,
+      "at": "2026-09-05T11:07:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8229",
+      "kind": "charge",
+      "orderId": 10470,
+      "customerId": "c-ines",
+      "customer": "Ines Carvalho",
+      "method": "card",
+      "last4": "4242",
+      "gross": 214,
+      "fee": 6.51,
+      "net": 207.49,
+      "at": "2026-09-05T10:52:00",
+      "status": "paid"
+    },
+    {
+      "id": "tx-8228",
+      "kind": "charge",
+      "orderId": 10469,
+      "customerId": "c-samir",
+      "customer": "Samir Qureshi",
+      "method": "card",
+      "last4": "4242",
+      "gross": 144,
+      "fee": 4.48,
+      "net": 139.52,
+      "at": "2026-09-05T10:38:00",
+      "status": "pending"
+    },
+    {
+      "id": "tx-8226",
+      "kind": "chargeback",
+      "orderId": 10471,
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "method": "card",
+      "last4": "4242",
+      "gross": -246,
+      "fee": 15,
+      "net": -261,
+      "at": "2026-09-05T09:14:00",
+      "status": "disputed"
+    },
+    {
+      "id": "tx-8225",
+      "kind": "chargeback",
+      "orderId": 10475,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "method": "card",
+      "last4": "4242",
+      "gross": -316,
+      "fee": 15,
+      "net": -331,
+      "at": "2026-09-04T16:02:00",
+      "status": "disputed"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "po-2612",
+      "initiated": "2026-09-08",
+      "arrival": "2026-09-10",
+      "amount": 12480,
+      "count": 186,
+      "fees": 412,
+      "status": "pending",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2611",
+      "initiated": "2026-09-05",
+      "arrival": "2026-09-08",
+      "amount": 14820,
+      "count": 214,
+      "fees": 486,
+      "status": "processing",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2610",
+      "initiated": "2026-09-01",
+      "arrival": "2026-09-03",
+      "amount": 11640,
+      "count": 178,
+      "fees": 368,
+      "status": "paid",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2609",
+      "initiated": "2026-08-29",
+      "arrival": "2026-09-01",
+      "amount": 9840,
+      "count": 152,
+      "fees": 312,
+      "status": "paid",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2608",
+      "initiated": "2026-08-25",
+      "arrival": "2026-08-27",
+      "amount": 13240,
+      "count": 196,
+      "fees": 428,
+      "status": "paid",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2607",
+      "initiated": "2026-08-22",
+      "arrival": "2026-08-25",
+      "amount": 10480,
+      "count": 164,
+      "fees": 338,
+      "status": "paid",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2606",
+      "initiated": "2026-08-18",
+      "arrival": "2026-08-20",
+      "amount": 12160,
+      "count": 188,
+      "fees": 392,
+      "status": "paid",
+      "bank": "8842"
+    },
+    {
+      "id": "po-2605",
+      "initiated": "2026-08-15",
+      "arrival": "2026-08-18",
+      "amount": 8920,
+      "count": 138,
+      "fees": 286,
+      "status": "paid",
+      "bank": "8842"
+    }
+  ],
+  "disputes": [
+    {
+      "orderId": 10471,
+      "customerId": "c-leila",
+      "customer": "Leila Farah",
+      "amount": 246,
+      "method": "card",
+      "id": "dsp-4412",
+      "reason": "undelivered",
+      "status": "open",
+      "opened": "2026-09-05",
+      "respondBy": "2026-09-12",
+      "evidence": "none"
+    },
+    {
+      "orderId": 10475,
+      "customerId": "c-chloe",
+      "customer": "Chloe Dubois",
+      "amount": 316,
+      "method": "card",
+      "id": "dsp-4411",
+      "reason": "unauthorized",
+      "status": "open",
+      "opened": "2026-09-04",
+      "respondBy": "2026-09-11",
+      "evidence": "partial"
+    },
+    {
+      "orderId": 10456,
+      "customerId": "c-amara",
+      "customer": "Amara Okoye",
+      "amount": 94,
+      "method": "card",
+      "id": "dsp-4410",
+      "reason": "duplicate",
+      "status": "won",
+      "opened": "2026-08-26",
+      "respondBy": "2026-09-02",
+      "evidence": "sent"
+    },
+    {
+      "orderId": 10444,
+      "customerId": "c-malik",
+      "customer": "Malik Johnson",
+      "amount": 180,
+      "method": "card",
+      "id": "dsp-4409",
+      "reason": "quality",
+      "status": "lost",
+      "opened": "2026-08-14",
+      "respondBy": "2026-08-21",
+      "evidence": "sent"
+    },
+    {
+      "orderId": 10447,
+      "customerId": "c-tariq",
+      "customer": "Tariq Anwar",
+      "amount": 323.5,
+      "method": "applepay",
+      "id": "dsp-4408",
+      "reason": "undelivered",
+      "status": "won",
+      "opened": "2026-08-08",
+      "respondBy": "2026-08-15",
+      "evidence": "sent"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv-0143",
+      "number": "INV-0143",
+      "account": "Ballard Goods",
+      "contact": "Mara Oduya",
+      "customerId": "c-mara",
+      "issued": "2026-09-05",
+      "due": "2026-09-19",
+      "subtotal": 612,
+      "taxPct": 9,
+      "status": "draft",
+      "po": "BG-4418",
+      "terms": 14,
+      "lines": [
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 15,
+          "price": 24
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 5,
+          "price": 28
+        },
+        {
+          "productId": "SS-1003",
+          "name": "Field notebook, dotted",
+          "qty": 7,
+          "price": 16
+        }
+      ],
+      "tax": 55.08,
+      "total": 667.08
+    },
+    {
+      "id": "inv-0142",
+      "number": "INV-0142",
+      "account": "Ballard Goods",
+      "contact": "Mara Oduya",
+      "customerId": "c-mara",
+      "issued": "2026-09-02",
+      "due": "2026-09-16",
+      "subtotal": 1840,
+      "taxPct": 9,
+      "status": "pending",
+      "po": "BG-4410",
+      "terms": 14,
+      "lines": [
+        {
+          "productId": "SS-1005",
+          "name": "Wool throw, oat",
+          "qty": 8,
+          "price": 120
+        },
+        {
+          "productId": "SS-1007",
+          "name": "Linen napkins, set of 6",
+          "qty": 10,
+          "price": 38
+        },
+        {
+          "productId": "SS-1010",
+          "name": "Cotton waffle towel",
+          "qty": 15,
+          "price": 24
+        },
+        {
+          "productId": "SS-1004",
+          "name": "Beeswax candles, pair",
+          "qty": 5,
+          "price": 28
+        }
+      ],
+      "tax": 165.6,
+      "total": 2005.6
+    },
+    {
+      "id": "inv-0141",
+      "number": "INV-0141",
+      "account": "Alder and Pine",
+      "contact": "Milo Frank",
+      "customerId": null,
+      "issued": "2026-08-28",
+      "due": "2026-09-11",
+      "subtotal": 2520,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "AP-2209",
+      "terms": 14,
+      "lines": [
+        {
+          "productId": "SS-1002",
+          "name": "Ceramic mug set of 4",
+          "qty": 20,
+          "price": 48
+        },
+        {
+          "productId": "SS-1009",
+          "name": "Oak serving board",
+          "qty": 10,
+          "price": 56
+        },
+        {
+          "productId": "SS-1012",
+          "name": "Recycled glass carafe",
+          "qty": 15,
+          "price": 44
+        },
+        {
+          "productId": "SS-1006",
+          "name": "Stoneware bowl, sage",
+          "qty": 10,
+          "price": 34
+        }
+      ],
+      "tax": 226.8,
+      "total": 2746.8
+    },
+    {
+      "id": "inv-0140",
+      "number": "INV-0140",
+      "account": "The Corner Shop",
+      "contact": "Ruth Calder",
+      "customerId": null,
+      "issued": "2026-08-21",
+      "due": "2026-09-04",
+      "subtotal": 960,
+      "taxPct": 9,
+      "status": "overdue",
+      "po": "CS-1180",
+      "terms": 14,
+      "lines": [],
+      "tax": 86.4,
+      "total": 1046.4
+    },
+    {
+      "id": "inv-0139",
+      "number": "INV-0139",
+      "account": "Mill Street Market",
+      "contact": "Tess Alvarez",
+      "customerId": null,
+      "issued": "2026-08-18",
+      "due": "2026-09-01",
+      "subtotal": 1620,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "MS-3320",
+      "terms": 14,
+      "lines": [],
+      "tax": 145.8,
+      "total": 1765.8
+    },
+    {
+      "id": "inv-0138",
+      "number": "INV-0138",
+      "account": "Terrace Studio",
+      "contact": "June Park",
+      "customerId": null,
+      "issued": "2026-08-12",
+      "due": "2026-08-26",
+      "subtotal": 740,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "TS-0084",
+      "terms": 14,
+      "lines": [],
+      "tax": 66.6,
+      "total": 806.6
+    },
+    {
+      "id": "inv-0137",
+      "number": "INV-0137",
+      "account": "Harbour Home",
+      "contact": "Nadia Haq",
+      "customerId": null,
+      "issued": "2026-08-05",
+      "due": "2026-08-19",
+      "subtotal": 3180,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "HH-7712",
+      "terms": 14,
+      "lines": [],
+      "tax": 286.2,
+      "total": 3466.2
+    },
+    {
+      "id": "inv-0136",
+      "number": "INV-0136",
+      "account": "Two Doves",
+      "contact": "Suki Tanaka",
+      "customerId": null,
+      "issued": "2026-07-29",
+      "due": "2026-08-12",
+      "subtotal": 1240,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "TD-4401",
+      "terms": 14,
+      "lines": [],
+      "tax": 111.6,
+      "total": 1351.6
+    },
+    {
+      "id": "inv-0135",
+      "number": "INV-0135",
+      "account": "Fern and Co",
+      "contact": "Bram de Vries",
+      "customerId": null,
+      "issued": "2026-07-22",
+      "due": "2026-08-05",
+      "subtotal": 880,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "FC-9080",
+      "terms": 14,
+      "lines": [],
+      "tax": 79.2,
+      "total": 959.2
+    },
+    {
+      "id": "inv-0134",
+      "number": "INV-0134",
+      "account": "Alder and Pine",
+      "contact": "Milo Frank",
+      "customerId": null,
+      "issued": "2026-07-15",
+      "due": "2026-07-29",
+      "subtotal": 2060,
+      "taxPct": 9,
+      "status": "paid",
+      "po": "AP-2140",
+      "terms": 14,
+      "lines": [],
+      "tax": 185.4,
+      "total": 2245.4
+    }
+  ]
+}

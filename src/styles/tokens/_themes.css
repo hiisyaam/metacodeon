@@ -1,0 +1,383 @@
+/*
+ * Tangram attribute variants: the dark theme, the color schemes, density, the
+ * island axis and motion. Each block redefines roles or the scheme scale, never
+ * primitives. The attributes live on <html>; the scheme blocks also work on any
+ * element, which is how a preview swatch paints itself without a literal color.
+ */
+
+/* ── dark: the canvas stays, tiles become ink with bone text ── */
+[data-tg-theme='dark'],
+[data-tg-theme='dark'] [data-tg-scheme] {
+  color-scheme: dark;
+
+  --tg-surface: var(--tg-scheme-shade-1);
+  --tg-surface-2: var(--tg-scheme-shade-2);
+  --tg-inset: var(--tg-scheme-shade-3);
+  --tg-ink: var(--tg-scheme-tint-1);
+  --tg-ink-2: var(--tg-scheme-mute-4);
+  --tg-ink-3: var(--tg-scheme-mute-3);
+  --tg-bad-text: var(--tg-scheme-bad);
+  /* Tiles are ink here, and all three tints read on ink, so a mark is the tint
+     again: 11.41:1 for the accent, 12.31:1 for good and 5.35:1 for bad on the
+     green scheme's ink tile, and at or above those figures on the other four. */
+  --tg-accent-mark: var(--tg-scheme-accent);
+  --tg-good-mark: var(--tg-scheme-good);
+  --tg-bad-mark: var(--tg-scheme-bad);
+  /* 18% and not 22%: the dark tints are the six softs that sit closest to their
+     own surface, and at 22% the second text step landed at 4.47:1 on the good
+     one. At 18% the worst of the fifteen (five schemes, three signals) is
+     4.99:1, and the fill still reads as tinted. */
+  --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 18%, var(--tg-surface-2));
+  --tg-good-soft: color-mix(in srgb, var(--tg-good) 18%, var(--tg-surface-2));
+  --tg-bad-soft: color-mix(in srgb, var(--tg-bad) 18%, var(--tg-surface-2));
+  --tg-info: var(--tg-scheme-lift);
+  --tg-info-ink: var(--tg-scheme-shade-1);
+  --tg-line: var(--tg-scheme-tint-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-scheme-tint-1) 12%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-scheme-tint-1) 8%, transparent);
+  --tg-kode-bg: color-mix(in srgb, var(--tg-scheme-lift) 16%, var(--tg-surface-2));
+  --tg-kode-border: color-mix(in srgb, var(--tg-scheme-lift) 45%, transparent);
+}
+
+[data-tg-theme='dark'] .tg-tile,
+[data-tg-theme='dark'] .tg-actionbar,
+[data-tg-theme='dark'] .tg-pane,
+[data-tg-theme='dark'] .tg-island,
+[data-tg-theme='dark'] .tg-menu,
+[data-tg-theme='dark'] .tg-flyout,
+[data-tg-theme='dark'] .tg-dialog,
+[data-tg-theme='dark'] .tg-drawer,
+[data-tg-theme='dark'] .tg-cmd__panel {
+  --tg-focus: var(--tg-scheme-accent);
+}
+
+/* A colored tile is a light surface in both themes, so its ring is ink in both.
+   The rule above is an attribute plus a class and outranks the plain
+   .tg-tile--butter below on specificity, not order, so in the dark theme it was
+   handing a butter tile a butter ring (1:1) and a coral tile one at 2.13:1.
+   Restated at matching weight, the colored tiles keep the ink ring they own. */
+[data-tg-theme='dark'] .tg-tile--butter,
+[data-tg-theme='dark'] .tg-tile--mint,
+[data-tg-theme='dark'] .tg-tile--coral,
+[data-tg-theme='dark'] .tg-on-color {
+  --tg-focus: var(--tg-scheme-shade-1);
+}
+
+/* Colored tiles keep ink text in both themes. */
+.tg-tile--butter,
+.tg-tile--mint,
+.tg-tile--coral,
+.tg-on-color {
+  /* A colored tile is a light surface in both themes, so anything that inverts
+     off it — the delta pill, a kbd — inverts to the tint and stays readable.
+     Without this the dark theme handed the pill ink text on an ink pill. */
+  --tg-surface: var(--tg-scheme-tint-1);
+  --tg-ink: var(--tg-scheme-shade-1);
+  --tg-ink-2: var(--tg-scheme-mute-1);
+  --tg-ink-3: var(--tg-scheme-mute-2);
+  --tg-line: var(--tg-scheme-shade-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-scheme-shade-1) 12%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-scheme-shade-1) 8%, transparent);
+  /* --tg-edge is built from --tg-line but froze to the root's: in the dark
+     theme that is the tint, so an outline button on a butter tile wore a bone
+     edge at 1.13:1. See the note on --tg-edge in _roles.css. */
+  --tg-edge: color-mix(in srgb, var(--tg-scheme-shade-1) 55%, transparent);
+  --tg-line-focus: color-mix(in srgb, var(--tg-scheme-shade-1) 55%, transparent);
+  --tg-surface-2: color-mix(in srgb, var(--tg-scheme-shade-1) 8%, transparent);
+  --tg-focus: var(--tg-scheme-shade-1);
+  /* A mint mark on butter, mint or coral is the same trick as a chart on one:
+     the tile is already the color, so every mark is ink. */
+  --tg-accent-mark: var(--tg-scheme-shade-1);
+  --tg-good-mark: var(--tg-scheme-shade-1);
+  --tg-bad-mark: var(--tg-scheme-shade-1);
+  --tg-kode-bg: color-mix(in srgb, var(--tg-scheme-shade-1) 10%, transparent);
+  --tg-kode-border: color-mix(in srgb, var(--tg-scheme-shade-1) 42%, transparent);
+}
+
+/* Mute 2 is a bone tone made for a bone tile. On the new ramp it does clear AA
+   on the accent and the good tile (4.53:1 at worst, on cocoa's honey), but only
+   just, and a buyer who retunes an accent would be the one to find out. A
+   colored tile therefore keeps two text steps rather than three, and ink-3 is
+   mute 1 here: 6.94:1 on butter and 7.91:1 on mint at worst across the four
+   schemes. This is the rule DESIGN-SYSTEM §10 states and the concept's own
+   butter KPI tile follows, moved from the call site into the token so every
+   caption, column header and timestamp on a colored tile gets it. */
+.tg-tile--butter,
+.tg-tile--mint,
+.tg-on-color {
+  --tg-ink-3: var(--tg-scheme-mute-1);
+}
+
+/* On coral every text role is ink: mute 1 on coral is 3.46:1 and mute 2 2.23:1.
+   The edge goes up with them. At the shared 55% the ink line lands at 2.61:1 on
+   coral — under the 3:1 a control boundary owes, and coral is the one tile dark
+   enough to take it there. At 70% it is 3.46:1, and 3.39:1 at worst across the
+   four schemes, while every other surface keeps the quieter 55%. */
+.tg-tile--coral,
+.tg-alert:not(.tg-alert--warn, .tg-alert--good, .tg-alert--info, .tg-alert--neutral) {
+  --tg-ink-2: var(--tg-scheme-shade-1);
+  --tg-ink-3: var(--tg-scheme-shade-1);
+  --tg-edge: color-mix(in srgb, var(--tg-line) 70%, transparent);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .tg-tile--coral,
+  .tg-alert:not(.tg-alert--warn, .tg-alert--good, .tg-alert--info, .tg-alert--neutral) {
+    --tg-edge: var(--tg-blend-ink-70-coral);
+  }
+}
+
+/* ── text on a soft fill ──
+   A soft fill is a signal tinted into the surface: a selected table row, the
+   buyer's own bubble in a thread. It is near enough to the surface to read as
+   the same plane, and far enough to cost the third text step its margin —
+   ink-3 is 4.24:1 on the light urgent tint and 3.15:1 on the dark accent one.
+   So a soft fill has two text steps rather than three, the same trade a colored
+   tile makes above, and for the same reason. */
+.tg-on-soft {
+  --tg-ink-3: var(--tg-ink-2);
+}
+
+/* The green tile: a piece of deeper canvas with bone text. */
+.tg-tile--green,
+.tg-on-bg {
+  --tg-ink: var(--tg-on-bg);
+  --tg-ink-2: var(--tg-on-bg-2);
+  --tg-ink-3: var(--tg-on-bg-2);
+  --tg-surface-2: var(--tg-on-bg-soft);
+  --tg-line: var(--tg-on-bg);
+  --tg-line-2: color-mix(in srgb, var(--tg-on-bg) 14%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-on-bg) 8%, transparent);
+  /* Same as the colored tiles: without this an outline chip on the canvas took
+     the root's ink edge, 1.31:1 on green. Bone at 55% is 3.83:1 there. */
+  --tg-edge: color-mix(in srgb, var(--tg-on-bg) 55%, transparent);
+  --tg-line-focus: color-mix(in srgb, var(--tg-on-bg) 55%, transparent);
+  --tg-focus: var(--tg-scheme-accent);
+  /* The tints were made for the canvas; the deep ones would sink into it. */
+  --tg-accent-mark: var(--tg-scheme-accent);
+  --tg-good-mark: var(--tg-scheme-good);
+  --tg-bad-mark: var(--tg-scheme-bad);
+  /* Info is the canvas color in every scheme, so an info chip or alert here
+     would vanish into it. It inverts, the way a primary control on the canvas
+     is a bone pill. */
+  --tg-info: var(--tg-on-bg);
+  --tg-info-ink: var(--tg-bg);
+  --tg-kode-bg: color-mix(in srgb, var(--tg-on-bg) 12%, var(--tg-bg));
+  --tg-kode-border: color-mix(in srgb, var(--tg-on-bg) 42%, transparent);
+}
+
+/* ── color schemes: thirteen tones and five signals, and every role follows ──
+ *
+ * A scheme is a whole palette, not a background: the canvas, the tiles, the
+ * ink, the muted text, the primary, the info chip, the charts and the three
+ * colored tiles all move with it. The signals keep their jobs — the accent is
+ * always the hero, the good pair always reads as good, the urgent pair as
+ * urgent — and each family states them in its own hue at green's lightness and
+ * chroma, so the hierarchy is identical on every scheme and only the color
+ * changes. To add a sixth, copy one block, swap the eighteen values, and add it
+ * to REGISTRY in src/lib/theme.ts. */
+[data-tg-scheme='green'] {
+  --tg-scheme-deep: var(--tg-green-700);
+  --tg-scheme-deep-2: var(--tg-green-800);
+  --tg-scheme-lift: var(--tg-green-400);
+  --tg-scheme-tint-1: var(--tg-bone-100);
+  --tg-scheme-tint-2: var(--tg-bone-200);
+  --tg-scheme-tint-3: var(--tg-bone-300);
+  --tg-scheme-shade-1: var(--tg-ink-900);
+  --tg-scheme-shade-2: var(--tg-ink-800);
+  --tg-scheme-shade-3: var(--tg-ink-700);
+  --tg-scheme-mute-1: var(--tg-sage-700);
+  --tg-scheme-mute-2: var(--tg-sage-600);
+  --tg-scheme-mute-3: var(--tg-sage-350);
+  --tg-scheme-mute-4: var(--tg-sage-300);
+
+  /* signals: butter, mint and coral */
+  --tg-scheme-accent: var(--tg-butter-400);
+  --tg-scheme-accent-deep: var(--tg-butter-600);
+  --tg-scheme-good: var(--tg-mint-300);
+  --tg-scheme-good-deep: var(--tg-mint-600);
+  --tg-scheme-bad: var(--tg-coral-500);
+  --tg-scheme-bad-deep: var(--tg-rust-700);
+  --tg-scheme-bad-mark: var(--tg-coral-600);
+  --tg-scheme-accent-soft: var(--tg-butter-200);
+  --tg-scheme-good-soft: var(--tg-mint-200);
+  --tg-scheme-bad-soft: var(--tg-coral-200);
+}
+
+[data-tg-scheme='cocoa'] {
+  --tg-scheme-deep: var(--tg-cocoa-700);
+  --tg-scheme-deep-2: var(--tg-cocoa-800);
+  --tg-scheme-lift: var(--tg-cocoa-400);
+  --tg-scheme-tint-1: var(--tg-cream-100);
+  --tg-scheme-tint-2: var(--tg-cream-200);
+  --tg-scheme-tint-3: var(--tg-cream-300);
+  --tg-scheme-shade-1: var(--tg-bark-900);
+  --tg-scheme-shade-2: var(--tg-bark-800);
+  --tg-scheme-shade-3: var(--tg-bark-700);
+  --tg-scheme-mute-1: var(--tg-clay-700);
+  --tg-scheme-mute-2: var(--tg-clay-600);
+  --tg-scheme-mute-3: var(--tg-clay-350);
+  --tg-scheme-mute-4: var(--tg-clay-300);
+
+  /* signals: honey, pistachio and terracotta */
+  --tg-scheme-accent: var(--tg-honey-400);
+  --tg-scheme-accent-deep: var(--tg-honey-600);
+  --tg-scheme-good: var(--tg-pistachio-300);
+  --tg-scheme-good-deep: var(--tg-pistachio-600);
+  --tg-scheme-bad: var(--tg-terracotta-500);
+  --tg-scheme-bad-deep: var(--tg-terracotta-700);
+  --tg-scheme-bad-mark: var(--tg-terracotta-600);
+  --tg-scheme-accent-soft: var(--tg-honey-200);
+  --tg-scheme-good-soft: var(--tg-pistachio-200);
+  --tg-scheme-bad-soft: var(--tg-terracotta-200);
+}
+
+[data-tg-scheme='navy'] {
+  --tg-scheme-deep: var(--tg-navy-700);
+  --tg-scheme-deep-2: var(--tg-navy-800);
+  --tg-scheme-lift: var(--tg-navy-400);
+  --tg-scheme-tint-1: var(--tg-paper-100);
+  --tg-scheme-tint-2: var(--tg-paper-200);
+  --tg-scheme-tint-3: var(--tg-paper-300);
+  --tg-scheme-shade-1: var(--tg-slate-900);
+  --tg-scheme-shade-2: var(--tg-slate-800);
+  --tg-scheme-shade-3: var(--tg-slate-700);
+  --tg-scheme-mute-1: var(--tg-steel-700);
+  --tg-scheme-mute-2: var(--tg-steel-600);
+  --tg-scheme-mute-3: var(--tg-steel-350);
+  --tg-scheme-mute-4: var(--tg-steel-300);
+
+  /* signals: gold, aqua and rose */
+  --tg-scheme-accent: var(--tg-gold-400);
+  --tg-scheme-accent-deep: var(--tg-gold-600);
+  --tg-scheme-good: var(--tg-aqua-300);
+  --tg-scheme-good-deep: var(--tg-aqua-600);
+  --tg-scheme-bad: var(--tg-rose-500);
+  --tg-scheme-bad-deep: var(--tg-rose-700);
+  --tg-scheme-bad-mark: var(--tg-rose-600);
+  --tg-scheme-accent-soft: var(--tg-gold-200);
+  --tg-scheme-good-soft: var(--tg-aqua-200);
+  --tg-scheme-bad-soft: var(--tg-rose-200);
+}
+
+[data-tg-scheme='plum'] {
+  --tg-scheme-deep: var(--tg-plum-700);
+  --tg-scheme-deep-2: var(--tg-plum-800);
+  --tg-scheme-lift: var(--tg-plum-400);
+  --tg-scheme-tint-1: var(--tg-lilac-100);
+  --tg-scheme-tint-2: var(--tg-lilac-200);
+  --tg-scheme-tint-3: var(--tg-lilac-300);
+  --tg-scheme-shade-1: var(--tg-fig-900);
+  --tg-scheme-shade-2: var(--tg-fig-800);
+  --tg-scheme-shade-3: var(--tg-fig-700);
+  --tg-scheme-mute-1: var(--tg-mauve-700);
+  --tg-scheme-mute-2: var(--tg-mauve-600);
+  --tg-scheme-mute-3: var(--tg-mauve-350);
+  --tg-scheme-mute-4: var(--tg-mauve-300);
+
+  /* signals: amber, jade and raspberry */
+  --tg-scheme-accent: var(--tg-amber-400);
+  --tg-scheme-accent-deep: var(--tg-amber-600);
+  --tg-scheme-good: var(--tg-jade-300);
+  --tg-scheme-good-deep: var(--tg-jade-600);
+  --tg-scheme-bad: var(--tg-raspberry-500);
+  --tg-scheme-bad-deep: var(--tg-raspberry-700);
+  --tg-scheme-bad-mark: var(--tg-raspberry-600);
+  --tg-scheme-accent-soft: var(--tg-amber-200);
+  --tg-scheme-good-soft: var(--tg-jade-200);
+  --tg-scheme-bad-soft: var(--tg-raspberry-200);
+}
+
+/* Calm: the green scale with the canvas turned bone. The header reads in ink;
+   buttons and the active nav stay green, in both modes. */
+[data-tg-scheme='calm'] {
+  --tg-scheme-deep: var(--tg-green-700);
+  --tg-scheme-deep-2: var(--tg-green-800);
+  --tg-scheme-lift: var(--tg-green-400);
+  --tg-scheme-tint-1: var(--tg-bone-100);
+  --tg-scheme-tint-2: var(--tg-bone-200);
+  --tg-scheme-tint-3: var(--tg-bone-300);
+  --tg-scheme-shade-1: var(--tg-ink-900);
+  --tg-scheme-shade-2: var(--tg-ink-800);
+  --tg-scheme-shade-3: var(--tg-ink-700);
+  --tg-scheme-mute-1: var(--tg-sage-700);
+  --tg-scheme-mute-2: var(--tg-sage-600);
+  --tg-scheme-mute-3: var(--tg-sage-350);
+  --tg-scheme-mute-4: var(--tg-sage-300);
+
+  /* signals: green’s own butter, mint and coral */
+  --tg-scheme-accent: var(--tg-butter-400);
+  --tg-scheme-accent-deep: var(--tg-butter-600);
+  --tg-scheme-good: var(--tg-mint-300);
+  --tg-scheme-good-deep: var(--tg-mint-600);
+  --tg-scheme-bad: var(--tg-coral-500);
+  --tg-scheme-bad-deep: var(--tg-rust-700);
+  --tg-scheme-bad-mark: var(--tg-coral-600);
+  --tg-scheme-accent-soft: var(--tg-butter-200);
+  --tg-scheme-good-soft: var(--tg-mint-200);
+  --tg-scheme-bad-soft: var(--tg-coral-200);
+
+  --tg-bg: var(--tg-scheme-tint-2);
+  --tg-bg-2: var(--tg-scheme-tint-3);
+  --tg-on-bg: var(--tg-scheme-shade-1);
+  --tg-on-bg-2: var(--tg-scheme-mute-1);
+  --tg-on-bg-line: var(--tg-scheme-shade-1);
+  --tg-on-bg-soft: color-mix(in srgb, var(--tg-scheme-shade-1) 8%, transparent);
+  --tg-focus: var(--tg-scheme-shade-1);
+}
+
+/* Calm's canvas is a tint, so everything the deep canvases hand this context is
+   wrong here. It takes the tile's own third text step and its ink ring back —
+   left off this rule a ghost button on the bone canvas kept the butter ring, at
+   1.11:1 — and the three marks go back to the deep ones, because the tints
+   vanish on a light canvas the way they do on any other light tile. */
+[data-tg-scheme='calm'] .tg-tile--green,
+[data-tg-scheme='calm'] .tg-on-bg {
+  --tg-ink-3: var(--tg-scheme-mute-2);
+  --tg-focus: var(--tg-scheme-shade-1);
+  --tg-accent-mark: var(--tg-scheme-accent-deep);
+  --tg-good-mark: var(--tg-scheme-good-deep);
+  --tg-bad-mark: var(--tg-scheme-bad-mark);
+}
+
+/* Calm is the one scheme whose canvas is a tint, and it lands on the same
+   bone 2 that a quiet tile takes, so an inset tile on the canvas disappears
+   into it. A tile is separated from the canvas by the canvas alone, with no
+   line and no shadow to fall back on, so in light calm the inset pane and the
+   inset tile take the plain surface. Dark calm keeps ink tiles on the bone
+   canvas, where the two never meet. */
+:root:not([data-tg-theme='dark'])[data-tg-scheme='calm'] .tg-pane--inset,
+:root:not([data-tg-theme='dark'])[data-tg-scheme='calm'] .tg-tile--inset {
+  --tg-scroll-track: var(--tg-surface);
+
+  background: var(--tg-surface);
+}
+
+/* ── density ── */
+[data-tg-density='compact'] {
+  --tg-radius-xl: 20px;
+  --tg-tile-pad: 18px;
+  --tg-gutter: 12px;
+  --tg-row-h: 44px;
+  --tg-control-h: 40px;
+  --tg-control-h-sm: 32px;
+  --tg-input-h: 42px;
+  --tg-nav-h: 38px;
+}
+
+/* ── island ── */
+[data-tg-island='rail'] {
+  --tg-island-w: var(--tg-island-rail-w);
+}
+
+/* ── contrast: the OS setting promotes the tertiary text and the soft lines ── */
+@media (prefers-contrast: more) {
+  :root,
+  [data-tg-theme='dark'] {
+    --tg-ink-3: var(--tg-ink-2);
+    --tg-line-2: var(--tg-line);
+    --tg-line-3: var(--tg-line-2);
+    --tg-edge: var(--tg-line);
+    --tg-line-focus: var(--tg-line);
+  }
+}

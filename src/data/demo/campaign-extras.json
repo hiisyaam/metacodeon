@@ -1,0 +1,73 @@
+{
+  "cmp-autumn": {
+    "goal": "Sell through the summer textiles before the winter throws land.",
+    "utm": "autumn-drop",
+    "audience": {
+      "segmentId": "seg-consent",
+      "name": "Newsletter",
+      "size": 1857,
+      "opened": 1142,
+      "clicked": 386
+    },
+    "creatives": [
+      {
+        "id": "cr-a",
+        "label": "Variant A",
+        "subject": "The throws are 20% off until Saturday",
+        "openRate": 64,
+        "clickRate": 22,
+        "tone": "mint"
+      },
+      {
+        "id": "cr-b",
+        "label": "Variant B",
+        "subject": "Autumn textiles, one week only",
+        "openRate": 58,
+        "clickRate": 17,
+        "tone": "bone"
+      }
+    ],
+    "days": [
+      { "date": "2026-08-29", "clicks": 1420, "orders": 48, "revenue": 2680 },
+      { "date": "2026-08-30", "clicks": 1280, "orders": 39, "revenue": 2210 },
+      { "date": "2026-08-31", "clicks": 1120, "orders": 33, "revenue": 1980 },
+      { "date": "2026-09-01", "clicks": 1040, "orders": 30, "revenue": 1740 },
+      { "date": "2026-09-02", "clicks": 1185, "orders": 36, "revenue": 2120 },
+      { "date": "2026-09-03", "clicks": 1255, "orders": 41, "revenue": 2480 },
+      { "date": "2026-09-04", "clicks": 1340, "orders": 44, "revenue": 2680 },
+      { "date": "2026-09-05", "clicks": 1200, "orders": 41, "revenue": 2530 }
+    ],
+    "channels": [
+      { "label": "Instagram", "orders": 186, "revenue": 11240, "tone": "coral" },
+      { "label": "Email", "orders": 84, "revenue": 4980, "tone": "mint" },
+      { "label": "Storefront", "orders": 42, "revenue": 2200, "tone": "bone" }
+    ],
+    "topProducts": ["SS-1005", "SS-1010", "SS-1002"],
+    "timeline": [
+      {
+        "at": "2026-09-05T09:00:00",
+        "title": "Reminder sent",
+        "text": "A last-day nudge went to everyone who opened but did not buy.",
+        "tone": "primary"
+      },
+      {
+        "at": "2026-09-02T11:30:00",
+        "title": "Budget topped up",
+        "text": "Another $500 added to the Instagram placement.",
+        "tone": "warn"
+      },
+      {
+        "at": "2026-08-31T08:15:00",
+        "title": "Variant A won",
+        "text": "The subject line test closed after four thousand sends.",
+        "tone": "good"
+      },
+      {
+        "at": "2026-08-29T07:00:00",
+        "title": "Campaign live",
+        "text": "Sent to the newsletter and pushed to the Instagram shop.",
+        "tone": "primary"
+      }
+    ]
+  }
+}

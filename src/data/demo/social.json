@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "published": 8,
+    "scheduled": 5,
+    "drafts": 2,
+    "engagementPct": 4.6,
+    "reach": 62400
+  },
+  "accounts": [
+    {
+      "id": "ig",
+      "name": "Instagram",
+      "handle": "@sundry.studio",
+      "followers": 18420,
+      "deltaPct": 3.8,
+      "tone": "coral"
+    },
+    {
+      "id": "pin",
+      "name": "Pinterest",
+      "handle": "@sundrystudio",
+      "followers": 6240,
+      "deltaPct": 5.2,
+      "tone": "mint"
+    },
+    {
+      "id": "fb",
+      "name": "Facebook",
+      "handle": "Sundry Studio homewares",
+      "followers": 4180,
+      "deltaPct": 0.6,
+      "tone": "bone"
+    }
+  ],
+  "items": [
+    {
+      "id": "sp-01",
+      "channel": "ig",
+      "date": "2026-09-01",
+      "time": "09:00",
+      "kind": "photo",
+      "caption": "Morning light on the stoneware.",
+      "asset": "Kitchen",
+      "status": "published",
+      "likes": 842,
+      "comments": 36,
+      "saves": 121
+    },
+    {
+      "id": "sp-02",
+      "channel": "pin",
+      "date": "2026-09-01",
+      "time": "15:30",
+      "kind": "photo",
+      "caption": "Five ways to layer a wool throw.",
+      "asset": "Textiles",
+      "status": "published",
+      "likes": 318,
+      "comments": 12,
+      "saves": 204
+    },
+    {
+      "id": "sp-03",
+      "channel": "ig",
+      "date": "2026-09-02",
+      "time": "11:00",
+      "kind": "carousel",
+      "caption": "Every color the waffle towel comes in.",
+      "asset": "Bath",
+      "status": "published",
+      "likes": 1124,
+      "comments": 58,
+      "saves": 246
+    },
+    {
+      "id": "sp-04",
+      "channel": "fb",
+      "date": "2026-09-02",
+      "time": "17:00",
+      "kind": "photo",
+      "caption": "The autumn textiles are on the shelf.",
+      "asset": "Textiles",
+      "status": "published",
+      "likes": 164,
+      "comments": 9,
+      "saves": 12
+    },
+    {
+      "id": "sp-05",
+      "channel": "ig",
+      "date": "2026-09-03",
+      "time": "08:30",
+      "kind": "reel",
+      "caption": "A mug, start to finish, in forty seconds.",
+      "asset": "Kitchen",
+      "status": "published",
+      "likes": 3420,
+      "comments": 142,
+      "saves": 512
+    },
+    {
+      "id": "sp-06",
+      "channel": "ig",
+      "date": "2026-09-04",
+      "time": "12:00",
+      "kind": "story",
+      "caption": "Two days left on the textiles.",
+      "asset": "Home",
+      "status": "published",
+      "likes": 286,
+      "comments": 4,
+      "saves": 18
+    },
+    {
+      "id": "sp-07",
+      "channel": "pin",
+      "date": "2026-09-04",
+      "time": "16:00",
+      "kind": "photo",
+      "caption": "A desk that makes you want to write.",
+      "asset": "Stationery",
+      "status": "published",
+      "likes": 212,
+      "comments": 4,
+      "saves": 168
+    },
+    {
+      "id": "sp-08",
+      "channel": "ig",
+      "date": "2026-09-05",
+      "time": "09:30",
+      "kind": "photo",
+      "caption": "Packed by hand, off to the post.",
+      "asset": "Bags",
+      "status": "published",
+      "likes": 968,
+      "comments": 41,
+      "saves": 96
+    },
+    {
+      "id": "sp-09",
+      "channel": "ig",
+      "date": "2026-09-06",
+      "time": "10:00",
+      "kind": "carousel",
+      "caption": "Three bundles for the gifting season.",
+      "asset": "Home",
+      "status": "scheduled",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-10",
+      "channel": "pin",
+      "date": "2026-09-07",
+      "time": "14:00",
+      "kind": "photo",
+      "caption": "Winter throws, a first look.",
+      "asset": "Textiles",
+      "status": "scheduled",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-11",
+      "channel": "ig",
+      "date": "2026-09-08",
+      "time": "09:00",
+      "kind": "reel",
+      "caption": "How the linen gets its waffle.",
+      "asset": "Bath",
+      "status": "scheduled",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-12",
+      "channel": "fb",
+      "date": "2026-09-09",
+      "time": "12:00",
+      "kind": "photo",
+      "caption": "The candle refills are back.",
+      "asset": "Home",
+      "status": "scheduled",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-13",
+      "channel": "ig",
+      "date": "2026-09-11",
+      "time": "18:00",
+      "kind": "story",
+      "caption": "Studio doors open on Saturday.",
+      "asset": "Garden",
+      "status": "scheduled",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-14",
+      "channel": "ig",
+      "date": "2026-09-12",
+      "time": "09:00",
+      "kind": "carousel",
+      "caption": "The candle, by candlelight.",
+      "asset": "Home",
+      "status": "draft",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    },
+    {
+      "id": "sp-15",
+      "channel": "pin",
+      "date": "2026-09-12",
+      "time": "13:00",
+      "kind": "photo",
+      "caption": "Bath textiles, folded and stacked.",
+      "asset": "Bath",
+      "status": "draft",
+      "likes": 0,
+      "comments": 0,
+      "saves": 0
+    }
+  ]
+}

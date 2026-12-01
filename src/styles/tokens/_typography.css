@@ -1,0 +1,14 @@
+/* Tangram type: families, features and the four text roles the concept names. */
+:root {
+  --tg-font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --tg-font-body: 'Figtree', system-ui, sans-serif;
+  --tg-font-mono: ui-monospace, 'SF Mono', menlo, consolas, monospace;
+  --tg-leading-body: 1.45;
+  --tg-leading-tight: 1.2;
+  --tg-leading-display: 1;
+  --tg-leading-num: 0.95;
+  --tg-track-display: -0.03em;
+  --tg-track-num: -0.045em;
+  --tg-track-title: -0.02em;
+  --tg-track-caps: 0.12em;
+}

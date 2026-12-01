@@ -1,0 +1,452 @@
+{
+  "mailSummary": { "unread": 5, "total": 12, "starred": 3, "sentWeek": 34, "archived": 214 },
+  "mailFolders": [
+    { "id": "inbox", "name": "Inbox", "count": 12 },
+    { "id": "starred", "name": "Starred", "count": 3 },
+    { "id": "sent", "name": "Sent", "count": 34 },
+    { "id": "archive", "name": "Archive", "count": 214 }
+  ],
+  "mail": [
+    {
+      "id": "ml-01",
+      "from": "Valley Mill",
+      "email": "orders@valleymill.example",
+      "subject": "Yarn for the winter throws is on the loom",
+      "preview": "The moss colorway finished dyeing this morning.",
+      "body": "The moss colorway finished dyeing this morning and looks exactly like the swatch you approved. Twelve blankets' worth goes on the loom tomorrow.\n\nDelivery is booked for Wednesday the ninth, before noon. Someone will need to sign for it.",
+      "at": "2026-09-05T14:02:00",
+      "folder": "inbox",
+      "unread": true,
+      "starred": true,
+      "attachment": "",
+      "tone": "mint"
+    },
+    {
+      "id": "ml-02",
+      "from": "Northwind Courier",
+      "email": "dispatch@northwind.example",
+      "subject": "Saturday pickup window has moved",
+      "preview": "The van will now reach you between three and five.",
+      "body": "The van will now reach you between three and five on Saturday rather than the morning slot.\n\nIf that does not work, the depot on Alder Street takes drop-offs until six.",
+      "at": "2026-09-05T11:36:00",
+      "folder": "inbox",
+      "unread": true,
+      "starred": false,
+      "attachment": "",
+      "tone": "coral"
+    },
+    {
+      "id": "ml-03",
+      "from": "Ballard Goods",
+      "email": "mara.oduya@outlook.com",
+      "subject": "Re: the trade price list",
+      "preview": "My buyer says yes to six of the throws.",
+      "body": "My buyer says yes to six of the throws and ten of the waffle towels to start.\n\nCan you invoice the shop rather than me, and add the order number BG-4418 to it?",
+      "at": "2026-09-05T09:48:00",
+      "folder": "inbox",
+      "unread": true,
+      "starred": true,
+      "attachment": "",
+      "tone": "butter"
+    },
+    {
+      "id": "ml-04",
+      "from": "Clay Supply",
+      "email": "accounts@claysupply.example",
+      "subject": "Invoice for the September stoneware",
+      "preview": "Attached, payable in thirty days.",
+      "body": "Attached is the invoice for the September stoneware, payable in thirty days.\n\nThe price of the white glaze goes up four percent in October, so order early if you can.",
+      "at": "2026-09-05T08:12:00",
+      "folder": "inbox",
+      "unread": true,
+      "starred": false,
+      "attachment": "clay-supply-september.pdf",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-05",
+      "from": "Ledger and Co",
+      "email": "hello@ledgerandco.example",
+      "subject": "August bookkeeping is closed",
+      "preview": "Everything reconciled except two card fees.",
+      "body": "August is closed. Everything reconciled except two card fees that came in late; they will land in the September books.\n\nThe quarterly filing is due at the end of the month.",
+      "at": "2026-09-04T16:20:00",
+      "folder": "inbox",
+      "unread": true,
+      "starred": false,
+      "attachment": "august-summary.pdf",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-06",
+      "from": "Pike Place Market",
+      "email": "stalls@pikeplace.example",
+      "subject": "Your stall is confirmed for the twenty-first",
+      "preview": "Pitch fourteen, on the corner by the flowers.",
+      "body": "Pitch fourteen is yours for the twenty-first, on the corner by the flower sellers.\n\nSetup opens at seven. Bring your own table; power is an extra charge on the day.",
+      "at": "2026-09-04T12:05:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": true,
+      "attachment": "",
+      "tone": "mint"
+    },
+    {
+      "id": "ml-07",
+      "from": "Alder and Pine",
+      "email": "milo@alderandpine.example",
+      "subject": "Reorder for October",
+      "preview": "Twenty mug sets and ten boards, same terms.",
+      "body": "Twenty mug sets and ten serving boards, on the same terms as last time.\n\nNo rush on the carafes; the shelf they are going on is not built yet.",
+      "at": "2026-09-03T15:42:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-08",
+      "from": "Kiln Services",
+      "email": "bookings@kilnservices.example",
+      "subject": "Service visit booked for Friday",
+      "preview": "The engineer will be with you at one.",
+      "body": "The engineer will be with you at one on Friday and should need about two hours.\n\nPlease do not fire anything the night before; the chamber has to be cold.",
+      "at": "2026-09-03T10:18:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-09",
+      "from": "Two Doves",
+      "email": "shop@twodoves.example",
+      "subject": "Thank you for the samples",
+      "preview": "The towels sold out in a weekend.",
+      "body": "The towels sold out in a weekend, so we would like a proper order before the winter rush.\n\nSend whatever you can spare in the oat and the clay.",
+      "at": "2026-09-02T17:30:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "mint"
+    },
+    {
+      "id": "ml-10",
+      "from": "Portland Small Business",
+      "email": "permits@portlandsb.example",
+      "subject": "Your studio permit renews next month",
+      "preview": "No action needed unless the floor plan changed.",
+      "body": "Your studio permit renews next month. No action is needed unless the floor plan or the use of the space has changed.\n\nThe renewal fee is taken automatically.",
+      "at": "2026-09-02T09:14:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-11",
+      "from": "Harbour Home",
+      "email": "nadia@harbourhome.example",
+      "subject": "Photographs for our shop window",
+      "preview": "May we use the studio shots in the display?",
+      "body": "May we use two of your studio photographs in the shop window display for the winter?\n\nWe would credit the studio on the card beside them.",
+      "at": "2026-09-01T14:50:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "bone"
+    },
+    {
+      "id": "ml-12",
+      "from": "Cascade Bank",
+      "email": "noreply@cascadebank.example",
+      "subject": "Your statement is ready",
+      "preview": "August statement for the account ending 8842.",
+      "body": "The August statement for the account ending 8842 is ready in online banking.\n\nTwo payouts arrived after the statement closed and will appear next month.",
+      "at": "2026-09-01T06:00:00",
+      "folder": "inbox",
+      "unread": false,
+      "starred": false,
+      "attachment": "",
+      "tone": "bone"
+    }
+  ],
+  "chatChannels": [
+    {
+      "id": "ch-studio",
+      "name": "studio",
+      "kind": "channel",
+      "topic": "Everything that happens on the bench",
+      "memberIds": ["u-iris", "u-lena", "u-omar", "u-kai", "u-june", "u-rhea"],
+      "unread": 3
+    },
+    {
+      "id": "ch-orders",
+      "name": "orders",
+      "kind": "channel",
+      "topic": "Packing, pickups and anything late",
+      "memberIds": ["u-lena", "u-kai", "u-omar"],
+      "unread": 2
+    },
+    {
+      "id": "ch-marketing",
+      "name": "marketing",
+      "kind": "channel",
+      "topic": "Campaigns, the journal and the socials",
+      "memberIds": ["u-rhea", "u-june", "u-iris"],
+      "unread": 0
+    },
+    {
+      "id": "ch-winter",
+      "name": "winter-drop",
+      "kind": "channel",
+      "topic": "Six pieces, one stubborn glaze",
+      "memberIds": ["u-iris", "u-june", "u-kai", "u-rhea"],
+      "unread": 0
+    },
+    {
+      "id": "ch-lena",
+      "name": "Lena Marsh",
+      "kind": "direct",
+      "topic": "",
+      "memberIds": ["u-lena"],
+      "unread": 1
+    },
+    {
+      "id": "ch-kai",
+      "name": "Kai Whitlock",
+      "kind": "direct",
+      "topic": "",
+      "memberIds": ["u-kai"],
+      "unread": 0
+    }
+  ],
+  "chatMessages": [
+    {
+      "id": "cm-01",
+      "channelId": "ch-studio",
+      "authorId": "u-kai",
+      "at": "2026-09-05T08:40:00",
+      "text": "Kiln is up to temperature. The mugs from yesterday came out clean."
+    },
+    {
+      "id": "cm-02",
+      "channelId": "ch-studio",
+      "authorId": "u-iris",
+      "at": "2026-09-05T08:52:00",
+      "text": "Good. Keep two of the best back for the trade buyer on the sixteenth."
+    },
+    {
+      "id": "cm-03",
+      "channelId": "ch-studio",
+      "authorId": "u-june",
+      "at": "2026-09-05T10:15:00",
+      "text": "I want to photograph the moss throw against the bare wall. Is the light still good at four?"
+    },
+    {
+      "id": "cm-04",
+      "channelId": "ch-studio",
+      "authorId": "u-lena",
+      "at": "2026-09-05T10:22:00",
+      "text": "Four is fine, the packing bench is clear by then."
+    },
+    {
+      "id": "cm-05",
+      "channelId": "ch-studio",
+      "authorId": "u-kai",
+      "at": "2026-09-05T13:05:00",
+      "text": "Yarn delivery moved to Wednesday before noon. Someone has to sign."
+    },
+    {
+      "id": "cm-06",
+      "channelId": "ch-studio",
+      "authorId": "u-iris",
+      "at": "2026-09-05T13:11:00",
+      "text": "I will be here. Put it in the calendar."
+    },
+    {
+      "id": "cm-07",
+      "channelId": "ch-orders",
+      "authorId": "u-lena",
+      "at": "2026-09-05T09:30:00",
+      "text": "Eighteen parcels packed, labels printed. The courier window moved to the afternoon."
+    },
+    {
+      "id": "cm-08",
+      "channelId": "ch-orders",
+      "authorId": "u-omar",
+      "at": "2026-09-05T09:44:00",
+      "text": "One of them is the replacement for the parcel that went missing in Seattle."
+    },
+    {
+      "id": "cm-09",
+      "channelId": "ch-orders",
+      "authorId": "u-kai",
+      "at": "2026-09-05T11:02:00",
+      "text": "We are down to four linen totes until Monday."
+    },
+    {
+      "id": "cm-10",
+      "channelId": "ch-orders",
+      "authorId": "u-lena",
+      "at": "2026-09-05T11:20:00",
+      "text": "Then we hide it from the storefront rather than oversell it again."
+    },
+    {
+      "id": "cm-11",
+      "channelId": "ch-marketing",
+      "authorId": "u-rhea",
+      "at": "2026-09-05T09:05:00",
+      "text": "Autumn campaign finishes at midnight. The last-day reminder went out at nine."
+    },
+    {
+      "id": "cm-12",
+      "channelId": "ch-marketing",
+      "authorId": "u-june",
+      "at": "2026-09-05T09:40:00",
+      "text": "The winter post is written but I am still arguing with the third paragraph."
+    },
+    {
+      "id": "cm-13",
+      "channelId": "ch-marketing",
+      "authorId": "u-iris",
+      "at": "2026-09-05T12:00:00",
+      "text": "Hold it until the photographs are in. No rush."
+    },
+    {
+      "id": "cm-14",
+      "channelId": "ch-winter",
+      "authorId": "u-iris",
+      "at": "2026-09-04T15:10:00",
+      "text": "Eleven attempts at the carafe glaze. Number eleven is the one."
+    },
+    {
+      "id": "cm-15",
+      "channelId": "ch-winter",
+      "authorId": "u-kai",
+      "at": "2026-09-04T15:26:00",
+      "text": "I have space for thirty pieces in the second firing."
+    },
+    {
+      "id": "cm-16",
+      "channelId": "ch-winter",
+      "authorId": "u-rhea",
+      "at": "2026-09-04T16:02:00",
+      "text": "Sale opens on the twenty-eighth. Email, socials and the storefront banner all set."
+    },
+    {
+      "id": "cm-17",
+      "channelId": "ch-lena",
+      "authorId": "u-lena",
+      "at": "2026-09-05T13:52:00",
+      "text": "Can you approve the refund for the cracked candles? It is over my limit."
+    },
+    {
+      "id": "cm-18",
+      "channelId": "ch-kai",
+      "authorId": "u-kai",
+      "at": "2026-09-04T10:30:00",
+      "text": "Shelves are counted. Two waffle towels are missing from the count."
+    }
+  ],
+  "notebooks": [
+    { "id": "nb-studio", "name": "Studio", "count": 3 },
+    { "id": "nb-selling", "name": "Selling", "count": 3 },
+    { "id": "nb-recipes", "name": "Recipes", "count": 2 }
+  ],
+  "notes": [
+    {
+      "id": "nt-winter",
+      "notebook": "nb-studio",
+      "title": "Winter drop checklist",
+      "body": "Six pieces, two colorways.\n\nPhotograph everything against the bare wall before the twentieth. Write the journal post once the pictures are in. Hold the email until stock is on the shelf, not on the loom.\n\nAsk Kai for a second firing slot if the carafes sell through the first week.",
+      "authorId": "u-iris",
+      "updated": "2026-09-05T11:40:00",
+      "pinned": true,
+      "tone": "butter",
+      "tags": ["winter", "launch"]
+    },
+    {
+      "id": "nt-trade",
+      "notebook": "nb-selling",
+      "title": "Wholesale pricing rules",
+      "body": "Trade price is forty percent off retail, minimum six pieces per colorway.\n\nFree delivery over four hundred dollars. Payment terms fourteen days, net, no exceptions for new accounts.\n\nSamples are half price and count towards the first order.",
+      "authorId": "u-iris",
+      "updated": "2026-09-02T09:15:00",
+      "pinned": true,
+      "tone": "mint",
+      "tags": ["trade", "pricing"]
+    },
+    {
+      "id": "nt-openday",
+      "notebook": "nb-studio",
+      "title": "Studio open day plan",
+      "body": "Doors at eleven, last visitors at four.\n\nOne table of seconds at half price, the wheel running all afternoon, tea in the back. Kai to move the pallet out of the doorway the night before.\n\nPut a sign on the corner; nobody found us last year.",
+      "authorId": "u-lena",
+      "updated": "2026-09-01T16:20:00",
+      "pinned": false,
+      "tone": "bone",
+      "tags": ["event"]
+    },
+    {
+      "id": "nt-packaging",
+      "notebook": "nb-selling",
+      "title": "Packaging suppliers",
+      "body": "Boxes from the mill town supplier, cheaper by the pallet but four weeks out.\n\nTissue and tape from the market wholesaler. Kraft ribbon only, the printed one looks cheap on camera.\n\nAsk about a recycled mailer for the towels.",
+      "authorId": "u-kai",
+      "updated": "2026-08-28T14:05:00",
+      "pinned": false,
+      "tone": "bone",
+      "tags": ["suppliers"]
+    },
+    {
+      "id": "nt-shotlist",
+      "notebook": "nb-studio",
+      "title": "Photography shot list",
+      "body": "Every product: front, detail, in use, and one flat lay.\n\nLifestyle: the table set for six, morning light on the shelf, a parcel half wrapped.\n\nNothing on white. The bare wall or the oak bench only.",
+      "authorId": "u-june",
+      "updated": "2026-08-26T10:50:00",
+      "pinned": false,
+      "tone": "coral",
+      "tags": ["photography"]
+    },
+    {
+      "id": "nt-glaze",
+      "notebook": "nb-recipes",
+      "title": "Moss glaze, attempt eleven",
+      "body": "The one that worked: copper carbonate raised slightly, iron left alone, fired to cone six with a slow cool.\n\nIt goes muddy if the cool is fast. Do not let anyone open the chamber early.",
+      "authorId": "u-iris",
+      "updated": "2026-08-24T17:30:00",
+      "pinned": false,
+      "tone": "mint",
+      "tags": ["glaze", "kiln"]
+    },
+    {
+      "id": "nt-stall",
+      "notebook": "nb-selling",
+      "title": "Market stall kit",
+      "body": "Table, two crates, the oak riser, card reader, float of forty dollars in coins.\n\nTake the seconds and the candles; the throws are too heavy to carry back unsold.\n\nPitch fourteen has no power, so charge everything the night before.",
+      "authorId": "u-lena",
+      "updated": "2026-08-20T08:45:00",
+      "pinned": false,
+      "tone": "bone",
+      "tags": ["market"]
+    },
+    {
+      "id": "nt-rota",
+      "notebook": "nb-recipes",
+      "title": "Firing rota",
+      "body": "Bisque on Monday, glaze on Thursday, the big chamber only when it is full.\n\nKai owns the schedule. Nobody else loads the kiln without telling him, including me.",
+      "authorId": "u-kai",
+      "updated": "2026-08-18T12:10:00",
+      "pinned": false,
+      "tone": "bone",
+      "tags": ["kiln"]
+    }
+  ]
+}

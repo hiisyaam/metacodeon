@@ -1,0 +1,88 @@
+{
+  "10482": {
+    "payment": {
+      "method": "Visa",
+      "last4": "4242",
+      "authorized": "2026-09-05T14:21:00",
+      "captured": "2026-09-05T14:21:00",
+      "gateway": "Stripe",
+      "fee": 3.08
+    },
+    "timeline": [
+      {
+        "at": "2026-09-05T14:21:00",
+        "title": "Order placed",
+        "text": "Through the online store, on mobile.",
+        "tone": "good"
+      },
+      {
+        "at": "2026-09-05T14:21:00",
+        "title": "Payment captured",
+        "text": "Visa ending 4242 via Stripe.",
+        "tone": "good"
+      },
+      {
+        "at": "2026-09-05T14:22:00",
+        "title": "Confirmation sent",
+        "text": "Email opened at 14:26.",
+        "tone": "primary"
+      },
+      {
+        "at": "",
+        "title": "Waiting to be packed",
+        "text": "In the DHL Express batch, pickup at 16:30.",
+        "tone": "warn"
+      }
+    ],
+    "notes": [
+      {
+        "userId": "u-lena",
+        "at": "2026-09-05T14:25:00",
+        "text": "Gift wrap requested for the napkins. Use the plain kraft paper."
+      }
+    ],
+    "tags": ["gift", "repeat"],
+    "shippingMethod": "DHL Express",
+    "address": {
+      "line1": "1120 Pine Street, Apt 4",
+      "city": "Seattle",
+      "region": "WA",
+      "postal": "98101",
+      "country": "United States"
+    }
+  },
+  "10480": {
+    "payment": {
+      "method": "Visa",
+      "last4": "0119",
+      "authorized": "2026-09-05T13:40:00",
+      "captured": "",
+      "gateway": "Stripe",
+      "fee": 5.76
+    },
+    "timeline": [
+      {
+        "at": "2026-09-05T13:40:00",
+        "title": "Order placed",
+        "text": "Through the online store.",
+        "tone": "good"
+      },
+      {
+        "at": "2026-09-05T13:40:00",
+        "title": "Payment authorized",
+        "text": "Capture waits for the backordered bowls.",
+        "tone": "warn"
+      }
+    ],
+    "notes": [],
+    "tags": ["backorder"],
+    "shippingMethod": "UPS Standard",
+    "address": {
+      "line1": "2200 Guadalupe Street",
+      "city": "Austin",
+      "region": "TX",
+      "postal": "78705",
+      "country": "United States"
+    }
+  }
+}

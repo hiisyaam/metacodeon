@@ -1,0 +1,472 @@
+{
+  "zones": [
+    {
+      "id": "zn-us",
+      "name": "United States",
+      "regions": ["Oregon", "Washington", "California", "Everywhere else"],
+      "status": "active",
+      "orders": 1842,
+      "rates": [
+        {
+          "id": "rt-us-std",
+          "name": "Standard post",
+          "price": 6,
+          "minDays": 3,
+          "maxDays": 5,
+          "freeOver": 60
+        },
+        {
+          "id": "rt-us-exp",
+          "name": "Two-day air",
+          "price": 14,
+          "minDays": 2,
+          "maxDays": 2,
+          "freeOver": 0
+        },
+        {
+          "id": "rt-us-pickup",
+          "name": "Studio pickup",
+          "price": 0,
+          "minDays": 0,
+          "maxDays": 1,
+          "freeOver": 0
+        }
+      ]
+    },
+    {
+      "id": "zn-ca",
+      "name": "Canada",
+      "regions": ["British Columbia", "Alberta", "Everywhere else"],
+      "status": "active",
+      "orders": 214,
+      "rates": [
+        {
+          "id": "rt-ca-std",
+          "name": "Standard post",
+          "price": 12,
+          "minDays": 5,
+          "maxDays": 9,
+          "freeOver": 120
+        },
+        {
+          "id": "rt-ca-exp",
+          "name": "Tracked air",
+          "price": 24,
+          "minDays": 3,
+          "maxDays": 4,
+          "freeOver": 0
+        }
+      ]
+    },
+    {
+      "id": "zn-eu",
+      "name": "Europe",
+      "regions": ["France", "Germany", "Sweden", "Portugal", "Everywhere else"],
+      "status": "active",
+      "orders": 386,
+      "rates": [
+        {
+          "id": "rt-eu-std",
+          "name": "Tracked air",
+          "price": 18,
+          "minDays": 6,
+          "maxDays": 10,
+          "freeOver": 150
+        },
+        {
+          "id": "rt-eu-exp",
+          "name": "Courier",
+          "price": 38,
+          "minDays": 3,
+          "maxDays": 5,
+          "freeOver": 0
+        }
+      ]
+    },
+    {
+      "id": "zn-rest",
+      "name": "Rest of the world",
+      "regions": ["Everywhere else"],
+      "status": "paused",
+      "orders": 62,
+      "rates": [
+        {
+          "id": "rt-row-std",
+          "name": "Tracked air",
+          "price": 32,
+          "minDays": 8,
+          "maxDays": 16,
+          "freeOver": 0
+        }
+      ]
+    }
+  ],
+  "taxes": [
+    {
+      "id": "tx-or",
+      "region": "Oregon",
+      "country": "US",
+      "kind": "sales",
+      "ratePct": 0,
+      "status": "active",
+      "registered": "2021-03-14",
+      "filing": "quarterly"
+    },
+    {
+      "id": "tx-wa",
+      "region": "Washington",
+      "country": "US",
+      "kind": "sales",
+      "ratePct": 10.25,
+      "status": "active",
+      "registered": "2022-06-01",
+      "filing": "monthly"
+    },
+    {
+      "id": "tx-ca",
+      "region": "California",
+      "country": "US",
+      "kind": "sales",
+      "ratePct": 8.75,
+      "status": "active",
+      "registered": "2023-01-09",
+      "filing": "quarterly"
+    },
+    {
+      "id": "tx-ny",
+      "region": "New York",
+      "country": "US",
+      "kind": "sales",
+      "ratePct": 8.88,
+      "status": "active",
+      "registered": "2024-02-20",
+      "filing": "quarterly"
+    },
+    {
+      "id": "tx-fr",
+      "region": "France",
+      "country": "FR",
+      "kind": "vat",
+      "ratePct": 20,
+      "status": "active",
+      "registered": "2025-04-11",
+      "filing": "quarterly"
+    },
+    {
+      "id": "tx-de",
+      "region": "Germany",
+      "country": "DE",
+      "kind": "vat",
+      "ratePct": 19,
+      "status": "active",
+      "registered": "2025-04-11",
+      "filing": "quarterly"
+    },
+    {
+      "id": "tx-ca-gst",
+      "region": "Canada",
+      "country": "CA",
+      "kind": "gst",
+      "ratePct": 5,
+      "status": "pending",
+      "registered": "2026-08-30",
+      "filing": "quarterly"
+    }
+  ],
+  "roles": [
+    {
+      "id": "rl-owner",
+      "name": "Owner",
+      "description": "Everything, including the plan and the bank account.",
+      "members": 1,
+      "scopes": [
+        "orders",
+        "products",
+        "customers",
+        "campaigns",
+        "content",
+        "payments",
+        "settings",
+        "team"
+      ],
+      "tone": "butter"
+    },
+    {
+      "id": "rl-manager",
+      "name": "Store manager",
+      "description": "Runs the shop day to day, but cannot change the plan.",
+      "members": 1,
+      "scopes": ["orders", "products", "customers", "campaigns", "content", "payments"],
+      "tone": "mint"
+    },
+    {
+      "id": "rl-support",
+      "name": "Support lead",
+      "description": "Talks to customers and settles returns.",
+      "members": 1,
+      "scopes": ["orders", "customers", "content"],
+      "tone": "coral"
+    },
+    {
+      "id": "rl-marketer",
+      "name": "Marketer",
+      "description": "Campaigns, the journal and the socials.",
+      "members": 1,
+      "scopes": ["campaigns", "content", "customers"],
+      "tone": "bone"
+    },
+    {
+      "id": "rl-warehouse",
+      "name": "Warehouse lead",
+      "description": "Stock, packing and the shipping app.",
+      "members": 1,
+      "scopes": ["orders", "products"],
+      "tone": "bone"
+    },
+    {
+      "id": "rl-editor",
+      "name": "Content editor",
+      "description": "Pages, the journal and the media library.",
+      "members": 1,
+      "scopes": ["content"],
+      "tone": "bone"
+    }
+  ],
+  "gateways": [
+    {
+      "id": "gw-card",
+      "name": "Card payments",
+      "feePct": 2.9,
+      "feeFixed": 0.3,
+      "status": "connected",
+      "share": 68
+    },
+    {
+      "id": "gw-paypal",
+      "name": "PayPal",
+      "feePct": 3.4,
+      "feeFixed": 0.3,
+      "status": "connected",
+      "share": 18
+    },
+    {
+      "id": "gw-apple",
+      "name": "Apple Pay",
+      "feePct": 2.9,
+      "feeFixed": 0.3,
+      "status": "connected",
+      "share": 14
+    },
+    {
+      "id": "gw-klarna",
+      "name": "Pay in three",
+      "feePct": 4.5,
+      "feeFixed": 0.4,
+      "status": "inactive",
+      "share": 0
+    }
+  ],
+  "apps": [
+    {
+      "id": "ap-mail",
+      "name": "Postmark",
+      "category": "email",
+      "developer": "Wildbit",
+      "status": "connected",
+      "installed": "2021-05-02",
+      "monthly": 15,
+      "scopes": ["customers", "content"],
+      "tone": "mint"
+    },
+    {
+      "id": "ap-books",
+      "name": "Ledger",
+      "category": "finance",
+      "developer": "Ledger and Co",
+      "status": "connected",
+      "installed": "2022-01-18",
+      "monthly": 29,
+      "scopes": ["payments", "orders"],
+      "tone": "bone"
+    },
+    {
+      "id": "ap-ship",
+      "name": "Northwind labels",
+      "category": "shipping",
+      "developer": "Northwind",
+      "status": "connected",
+      "installed": "2022-09-06",
+      "monthly": 12,
+      "scopes": ["orders"],
+      "tone": "coral"
+    },
+    {
+      "id": "ap-reviews",
+      "name": "Honest reviews",
+      "category": "marketing",
+      "developer": "Honest",
+      "status": "connected",
+      "installed": "2023-03-22",
+      "monthly": 19,
+      "scopes": ["products", "customers"],
+      "tone": "butter"
+    },
+    {
+      "id": "ap-social",
+      "name": "Planner for Instagram",
+      "category": "marketing",
+      "developer": "Fern Labs",
+      "status": "connected",
+      "installed": "2024-07-14",
+      "monthly": 9,
+      "scopes": ["content"],
+      "tone": "bone"
+    },
+    {
+      "id": "ap-stock",
+      "name": "Stock forecast",
+      "category": "operations",
+      "developer": "Bay Tools",
+      "status": "trial",
+      "installed": "2026-08-24",
+      "monthly": 25,
+      "scopes": ["products", "orders"],
+      "tone": "bone"
+    },
+    {
+      "id": "ap-loyal",
+      "name": "Circle rewards",
+      "category": "marketing",
+      "developer": "Bay Tools",
+      "status": "connected",
+      "installed": "2025-02-10",
+      "monthly": 22,
+      "scopes": ["customers"],
+      "tone": "mint"
+    },
+    {
+      "id": "ap-chat",
+      "name": "Live chat widget",
+      "category": "support",
+      "developer": "Talkbox",
+      "status": "inactive",
+      "installed": "2024-11-03",
+      "monthly": 0,
+      "scopes": ["customers"],
+      "tone": "bone"
+    },
+    {
+      "id": "ap-tax",
+      "name": "Tax filing helper",
+      "category": "finance",
+      "developer": "Ledger and Co",
+      "status": "connected",
+      "installed": "2025-09-01",
+      "monthly": 18,
+      "scopes": ["payments", "settings"],
+      "tone": "bone"
+    },
+    {
+      "id": "ap-backup",
+      "name": "Nightly backup",
+      "category": "operations",
+      "developer": "Bay Tools",
+      "status": "connected",
+      "installed": "2023-06-30",
+      "monthly": 6,
+      "scopes": ["settings"],
+      "tone": "bone"
+    }
+  ],
+  "billing": [
+    {
+      "id": "bl-sep",
+      "date": "2026-09-01",
+      "amount": 79,
+      "status": "paid",
+      "period": "September"
+    },
+    {
+      "id": "bl-aug",
+      "date": "2026-08-01",
+      "amount": 79,
+      "status": "paid",
+      "period": "August"
+    },
+    {
+      "id": "bl-jul",
+      "date": "2026-07-01",
+      "amount": 79,
+      "status": "paid",
+      "period": "July"
+    },
+    {
+      "id": "bl-jun",
+      "date": "2026-06-01",
+      "amount": 49,
+      "status": "paid",
+      "period": "June"
+    },
+    {
+      "id": "bl-may",
+      "date": "2026-05-01",
+      "amount": 49,
+      "status": "paid",
+      "period": "May"
+    },
+    {
+      "id": "bl-apr",
+      "date": "2026-04-01",
+      "amount": 49,
+      "status": "paid",
+      "period": "April"
+    }
+  ],
+  "plans": [
+    {
+      "id": "pl-starter",
+      "name": "Starter plan",
+      "price": 29,
+      "interval": "month",
+      "seats": 2,
+      "storageGb": 10,
+      "feePct": 3.4,
+      "features": [
+        "Two seats",
+        "Ten gigabytes of media",
+        "Orders, products and customers",
+        "Email support within two days"
+      ]
+    },
+    {
+      "id": "pl-growth",
+      "name": "Growth plan",
+      "price": 79,
+      "interval": "month",
+      "seats": 6,
+      "storageGb": 50,
+      "feePct": 2.9,
+      "features": [
+        "Six seats",
+        "Fifty gigabytes of media",
+        "Segments, loyalty and campaigns",
+        "Support within four hours"
+      ]
+    },
+    {
+      "id": "pl-studio",
+      "name": "Studio plan",
+      "price": 149,
+      "interval": "month",
+      "seats": 15,
+      "storageGb": 200,
+      "feePct": 2.4,
+      "features": [
+        "Fifteen seats",
+        "Two hundred gigabytes of media",
+        "Wholesale invoicing and trade accounts",
+        "A named person to call"
+      ]
+    }
+  ]
+}

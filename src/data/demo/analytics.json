@@ -1,0 +1,584 @@
+{
+  "revenue": {
+    "month": 128400,
+    "goal": 150000,
+    "deltaPct": 18,
+    "weekly": [
+      {
+        "label": "W1",
+        "period": "aug",
+        "value": 18200
+      },
+      {
+        "label": "W2",
+        "period": "aug",
+        "value": 21400
+      },
+      {
+        "label": "W3",
+        "period": "aug",
+        "value": 19800
+      },
+      {
+        "label": "W4",
+        "period": "aug",
+        "value": 24600
+      },
+      {
+        "label": "W1",
+        "period": "sep",
+        "value": 26100
+      },
+      {
+        "label": "W2",
+        "period": "sep",
+        "value": 29300
+      },
+      {
+        "label": "W3",
+        "period": "sep",
+        "value": 31800
+      },
+      {
+        "label": "W4",
+        "period": "sep",
+        "value": 24900
+      }
+    ]
+  },
+  "visitors": {
+    "total": 84200,
+    "deltaPct": 12,
+    "conversionPct": 2.9,
+    "bestSource": "Instagram",
+    "daily": [
+      2100, 2400, 2200, 2600, 2900, 2700, 3100, 3400, 3000, 3300, 3800, 3600, 4100, 3900, 4400
+    ]
+  },
+  "monthly": [
+    {
+      "month": "Jan",
+      "revenue": 64200,
+      "orders": 1210
+    },
+    {
+      "month": "Feb",
+      "revenue": 71300,
+      "orders": 1342
+    },
+    {
+      "month": "Mar",
+      "revenue": 78100,
+      "orders": 1468
+    },
+    {
+      "month": "Apr",
+      "revenue": 84600,
+      "orders": 1590
+    },
+    {
+      "month": "May",
+      "revenue": 92400,
+      "orders": 1735
+    },
+    {
+      "month": "Jun",
+      "revenue": 88200,
+      "orders": 1662
+    },
+    {
+      "month": "Jul",
+      "revenue": 101300,
+      "orders": 1908
+    },
+    {
+      "month": "Aug",
+      "revenue": 108900,
+      "orders": 2054
+    },
+    {
+      "month": "Sep",
+      "revenue": 128400,
+      "orders": 2418
+    }
+  ],
+  "channels": [
+    {
+      "id": "online",
+      "name": "Online store",
+      "revenue": 78400,
+      "orders": 1462,
+      "sessions": 47200,
+      "aov": 53.6,
+      "conversionPct": 3.1
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "revenue": 31900,
+      "orders": 611,
+      "sessions": 25400,
+      "aov": 52.2,
+      "conversionPct": 2.4
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "revenue": 12300,
+      "orders": 241,
+      "sessions": 2710,
+      "aov": 51.0,
+      "conversionPct": 8.9
+    },
+    {
+      "id": "wholesale",
+      "name": "Wholesale",
+      "revenue": 5800,
+      "orders": 104,
+      "sessions": 8630,
+      "aov": 55.8,
+      "conversionPct": 1.2
+    }
+  ],
+  "aov": {
+    "value": 53.1,
+    "deltaPct": 4
+  },
+  "refunds": {
+    "value": 2310,
+    "ratePct": 1.8,
+    "deltaPts": -0.4
+  },
+  "hourly": [2, 1, 1, 0, 1, 2, 4, 9, 14, 19, 24, 28, 31, 29, 27, 26, 24, 22, 19, 17, 14, 11, 7, 4],
+  "traffic": {
+    "sessions": 112400,
+    "deltaPct": 9,
+    "bounceRatePct": 41.2,
+    "avgSessionSec": 164,
+    "pagesPerSession": 3.4,
+    "daily": [
+      3120, 3340, 3010, 3560, 3890, 3620, 4010, 4230, 3980, 4120, 4460, 4310, 4680, 4520, 4890,
+      4720, 5010, 4860, 5120, 5340, 5060, 5280, 5510, 5390, 5620, 5840, 5710, 5960, 6120, 6280
+    ],
+    "sources": [
+      {
+        "name": "Instagram",
+        "sessions": 38200,
+        "pct": 34,
+        "conversionPct": 2.8
+      },
+      {
+        "name": "Direct",
+        "sessions": 24700,
+        "pct": 22,
+        "conversionPct": 3.6
+      },
+      {
+        "name": "Google organic",
+        "sessions": 21400,
+        "pct": 19,
+        "conversionPct": 2.2
+      },
+      {
+        "name": "Email",
+        "sessions": 13500,
+        "pct": 12,
+        "conversionPct": 4.9
+      },
+      {
+        "name": "Referral",
+        "sessions": 9000,
+        "pct": 8,
+        "conversionPct": 3.1
+      },
+      {
+        "name": "Pinterest",
+        "sessions": 5600,
+        "pct": 5,
+        "conversionPct": 1.4
+      }
+    ],
+    "landing": [
+      {
+        "path": "/",
+        "sessions": 24100,
+        "conversionPct": 2.1,
+        "bouncePct": 38
+      },
+      {
+        "path": "/collections/autumn-drop",
+        "sessions": 18600,
+        "conversionPct": 3.4,
+        "bouncePct": 29
+      },
+      {
+        "path": "/products/linen-tote-natural",
+        "sessions": 14200,
+        "conversionPct": 4.8,
+        "bouncePct": 33
+      },
+      {
+        "path": "/collections/textiles",
+        "sessions": 11800,
+        "conversionPct": 2.6,
+        "bouncePct": 41
+      },
+      {
+        "path": "/blog/slow-homewares-fast-shipping",
+        "sessions": 9400,
+        "conversionPct": 0.9,
+        "bouncePct": 58
+      },
+      {
+        "path": "/products/ceramic-mug-set",
+        "sessions": 8100,
+        "conversionPct": 4.1,
+        "bouncePct": 35
+      },
+      {
+        "path": "/pages/our-studio",
+        "sessions": 5300,
+        "conversionPct": 1.2,
+        "bouncePct": 52
+      }
+    ],
+    "devices": [
+      {
+        "name": "Mobile",
+        "pct": 63
+      },
+      {
+        "name": "Desktop",
+        "pct": 31
+      },
+      {
+        "name": "Tablet",
+        "pct": 6
+      }
+    ],
+    "countries": [
+      {
+        "name": "United States",
+        "pct": 68
+      },
+      {
+        "name": "Canada",
+        "pct": 9
+      },
+      {
+        "name": "United Kingdom",
+        "pct": 6
+      },
+      {
+        "name": "Germany",
+        "pct": 4
+      },
+      {
+        "name": "Australia",
+        "pct": 3
+      },
+      {
+        "name": "Other",
+        "pct": 10
+      }
+    ]
+  },
+  "cohorts": {
+    "months": ["M0", "M1", "M2", "M3", "M4", "M5"],
+    "rows": [
+      {
+        "cohort": "Mar",
+        "size": 412,
+        "retention": [100, 38, 29, 24, 21, 19]
+      },
+      {
+        "cohort": "Apr",
+        "size": 448,
+        "retention": [100, 41, 31, 26, 22, null]
+      },
+      {
+        "cohort": "May",
+        "size": 503,
+        "retention": [100, 39, 30, 25, null, null]
+      },
+      {
+        "cohort": "Jun",
+        "size": 471,
+        "retention": [100, 44, 33, null, null, null]
+      },
+      {
+        "cohort": "Jul",
+        "size": 536,
+        "retention": [100, 42, null, null, null, null]
+      },
+      {
+        "cohort": "Aug",
+        "size": 588,
+        "retention": [100, null, null, null, null, null]
+      }
+    ]
+  },
+  "ltv": [
+    {
+      "segment": "vip",
+      "label": "VIP",
+      "value": 486,
+      "customers": 214
+    },
+    {
+      "segment": "returning",
+      "label": "Returning",
+      "value": 168,
+      "customers": 1208
+    },
+    {
+      "segment": "new",
+      "label": "New",
+      "value": 52,
+      "customers": 1762
+    }
+  ],
+  "reports": [
+    {
+      "id": "rp-01",
+      "name": "Weekly sales summary",
+      "type": "Sales",
+      "schedule": "Every Monday 08:00",
+      "format": "PDF",
+      "owner": "u-iris",
+      "lastRun": "2026-08-31T08:00:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "rp-02",
+      "name": "Inventory at risk",
+      "type": "Inventory",
+      "schedule": "Daily 07:00",
+      "format": "CSV",
+      "owner": "u-kai",
+      "lastRun": "2026-09-05T07:00:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "rp-03",
+      "name": "Campaign results, Autumn Drop",
+      "type": "Marketing",
+      "schedule": "Manual",
+      "format": "PDF",
+      "owner": "u-rhea",
+      "lastRun": "2026-09-04T18:20:00",
+      "status": "manual"
+    },
+    {
+      "id": "rp-04",
+      "name": "Customer cohorts, Q3",
+      "type": "Customers",
+      "schedule": "Manual",
+      "format": "XLSX",
+      "owner": "u-iris",
+      "lastRun": "2026-09-01T10:05:00",
+      "status": "manual"
+    },
+    {
+      "id": "rp-05",
+      "name": "Payout reconciliation",
+      "type": "Finance",
+      "schedule": "Every Friday 17:00",
+      "format": "CSV",
+      "owner": "u-iris",
+      "lastRun": "2026-09-04T17:00:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "rp-06",
+      "name": "Support response times",
+      "type": "Support",
+      "schedule": "Every Monday 09:00",
+      "format": "PDF",
+      "owner": "u-omar",
+      "lastRun": "2026-08-31T09:00:00",
+      "status": "paused"
+    },
+    {
+      "id": "rp-07",
+      "name": "Traffic by source",
+      "type": "Traffic",
+      "schedule": "Monthly, 1st",
+      "format": "PDF",
+      "owner": "u-rhea",
+      "lastRun": "2026-09-01T06:00:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "rp-08",
+      "name": "Returns and refunds",
+      "type": "Sales",
+      "schedule": "Manual",
+      "format": "CSV",
+      "owner": "u-lena",
+      "lastRun": "2026-08-28T14:40:00",
+      "status": "manual"
+    },
+    {
+      "id": "rp-09",
+      "name": "Tax summary, August",
+      "type": "Finance",
+      "schedule": "Manual",
+      "format": "PDF",
+      "owner": "u-iris",
+      "lastRun": "2026-09-02T09:30:00",
+      "status": "manual"
+    },
+    {
+      "id": "rp-10",
+      "name": "Product reviews digest",
+      "type": "Products",
+      "schedule": "Every Friday 16:00",
+      "format": "PDF",
+      "owner": "u-omar",
+      "lastRun": "2026-09-04T16:00:00",
+      "status": "scheduled"
+    }
+  ],
+  "live": {
+    "visitorsNow": 128,
+    "carts": 14,
+    "checkouts": 3,
+    "ordersLastHour": 9,
+    "revenueLastHour": 476,
+    "minute": [
+      84, 88, 91, 87, 93, 97, 102, 99, 104, 108, 111, 106, 109, 114, 118, 121, 117, 123, 126, 122,
+      128, 131, 127, 124, 129, 133, 130, 126, 131, 128
+    ],
+    "sessions": [
+      {
+        "city": "Portland",
+        "country": "US",
+        "lat": 45.52,
+        "lng": -122.68,
+        "visitors": 18
+      },
+      {
+        "city": "Seattle",
+        "country": "US",
+        "lat": 47.61,
+        "lng": -122.33,
+        "visitors": 11
+      },
+      {
+        "city": "New York",
+        "country": "US",
+        "lat": 40.71,
+        "lng": -74.01,
+        "visitors": 23
+      },
+      {
+        "city": "Los Angeles",
+        "country": "US",
+        "lat": 34.05,
+        "lng": -118.24,
+        "visitors": 14
+      },
+      {
+        "city": "Chicago",
+        "country": "US",
+        "lat": 41.88,
+        "lng": -87.63,
+        "visitors": 9
+      },
+      {
+        "city": "Austin",
+        "country": "US",
+        "lat": 30.27,
+        "lng": -97.74,
+        "visitors": 7
+      },
+      {
+        "city": "Toronto",
+        "country": "CA",
+        "lat": 43.65,
+        "lng": -79.38,
+        "visitors": 8
+      },
+      {
+        "city": "London",
+        "country": "GB",
+        "lat": 51.51,
+        "lng": -0.13,
+        "visitors": 12
+      },
+      {
+        "city": "Berlin",
+        "country": "DE",
+        "lat": 52.52,
+        "lng": 13.41,
+        "visitors": 5
+      },
+      {
+        "city": "Amsterdam",
+        "country": "NL",
+        "lat": 52.37,
+        "lng": 4.9,
+        "visitors": 4
+      },
+      {
+        "city": "Copenhagen",
+        "country": "DK",
+        "lat": 55.68,
+        "lng": 12.57,
+        "visitors": 3
+      },
+      {
+        "city": "Lisbon",
+        "country": "PT",
+        "lat": 38.72,
+        "lng": -9.14,
+        "visitors": 3
+      },
+      {
+        "city": "Tokyo",
+        "country": "JP",
+        "lat": 35.68,
+        "lng": 139.69,
+        "visitors": 6
+      },
+      {
+        "city": "Melbourne",
+        "country": "AU",
+        "lat": -37.81,
+        "lng": 144.96,
+        "visitors": 5
+      }
+    ],
+    "pages": [
+      {
+        "path": "/products/linen-tote-natural",
+        "viewers": 21
+      },
+      {
+        "path": "/collections/autumn-drop",
+        "viewers": 19
+      },
+      {
+        "path": "/",
+        "viewers": 17
+      },
+      {
+        "path": "/products/ceramic-mug-set",
+        "viewers": 12
+      },
+      {
+        "path": "/checkout",
+        "viewers": 9
+      },
+      {
+        "path": "/products/wool-throw-oat",
+        "viewers": 8
+      },
+      {
+        "path": "/blog/slow-homewares-fast-shipping",
+        "viewers": 6
+      }
+    ]
+  }
+}

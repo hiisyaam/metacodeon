@@ -1,0 +1,150 @@
+/*
+ * Tangram motion tokens and keyframes. Only transform, opacity and
+ * stroke-dashoffset animate. Everything is inert under reduced motion.
+ * specs/DESIGN-SYSTEM.md §8.
+ */
+:root {
+  --tg-stagger: 50ms;
+  --tg-nav-stagger: 26ms;
+  --tg-rise: 16px;
+  --tg-rise-scale: 0.98;
+  --tg-rise-dur: 650ms;
+  --tg-hover-dur: 350ms;
+  --tg-fill-dur: 1000ms;
+  --tg-fill-delay: 350ms;
+  --tg-grow-dur: 800ms;
+  --tg-grow-stagger: 60ms;
+  --tg-grow-delay: 200ms;
+  --tg-draw-dur: 1400ms;
+  --tg-draw-delay: 250ms;
+  --tg-sweep-dur: 1300ms;
+  --tg-sweep-delay: 300ms;
+  --tg-count-dur: 1300ms;
+  --tg-fade-dur: 800ms;
+  --tg-fade-delay: 900ms;
+  --tg-canvas-fade: 300ms;
+  --tg-toast-in: 320ms;
+  --tg-toast-out: 200ms;
+  --tg-toast-slide: 24px;
+}
+
+@keyframes tg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--tg-rise)) scale(var(--tg-rise-scale));
+  }
+}
+
+/* The brand mark's pieces. The lengths are viewBox units of its 512 box. */
+@keyframes tg-mark-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes tg-mark-hop {
+  40% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes tg-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The scrim on the way out. An element that leaves is held in the tree for the
+   length of this animation by usePresence, and `forwards` keeps the last frame
+   until React lets go of it. */
+@keyframes tg-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes tg-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes tg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes tg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tg-toast-slide)) scale(0.96);
+  }
+}
+
+@keyframes tg-toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--tg-toast-slide)) scale(0.96);
+  }
+}
+
+@keyframes tg-slide-in-end {
+  from {
+    transform: translateX(var(--tg-slide-x, 100%));
+  }
+}
+
+/* A drawer leaves the way it came, on the same axis, and fades as it goes: the
+   tile is inset from the edge by a gutter, so travelling its own width alone
+   would stop with a sliver of it still on the canvas. */
+@keyframes tg-slide-out-end {
+  to {
+    opacity: 0;
+    transform: translateX(var(--tg-slide-x, 100%));
+  }
+}
+
+@keyframes tg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: entrances start at rest, draws start complete, loops stop. */
+[data-tg-motion='reduced'] *,
+[data-tg-motion='reduced'] *::before,
+[data-tg-motion='reduced'] *::after {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001s !important;
+
+  /* A zeroed duration is not enough on its own: a staggered or lead-in delay
+     would still hold the change back and play the entrance as a late pop. */
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001s !important;
+    transition-delay: 0s !important;
+  }
+}

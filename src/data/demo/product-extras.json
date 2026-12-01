@@ -1,0 +1,62 @@
+{
+  "SS-1001": {
+    "handle": "linen-tote-natural",
+    "description": "A generous everyday tote in stonewashed European linen, with a flat base that stands on its own and handles long enough for the shoulder. Sewn in Portland from cloth woven in Lithuania.",
+    "materials": "100% European linen, unbleached",
+    "dimensions": "42 \u00d7 38 \u00d7 14 cm",
+    "weight": "0.4 kg",
+    "care": "Machine wash cold, line dry",
+    "variants": [
+      {
+        "id": "v-1",
+        "name": "Natural / Standard",
+        "sku": "SS-1001-N",
+        "price": 42,
+        "stock": 62
+      },
+      {
+        "id": "v-2",
+        "name": "Natural / Large",
+        "sku": "SS-1001-NL",
+        "price": 48,
+        "stock": 9
+      },
+      {
+        "id": "v-3",
+        "name": "Indigo / Standard",
+        "sku": "SS-1018-I",
+        "price": 42,
+        "stock": 6
+      }
+    ],
+    "media": [
+      {
+        "id": "m-1",
+        "label": "Front",
+        "tone": "accent"
+      },
+      {
+        "id": "m-2",
+        "label": "On the shoulder",
+        "tone": "good"
+      },
+      {
+        "id": "m-3",
+        "label": "Base detail",
+        "tone": "neutral"
+      },
+      {
+        "id": "m-4",
+        "label": "Handle stitch",
+        "tone": "primary"
+      }
+    ],
+    "seo": {
+      "title": "Linen tote, natural | Sundry Studio",
+      "description": "A generous everyday tote in stonewashed European linen with a flat base. Sewn in Portland."
+    },
+    "compareAt": 52,
+    "collections": ["Autumn Drop", "Bestsellers", "Textiles"],
+    "tags": ["linen", "bag", "everyday"]
+  }
+}

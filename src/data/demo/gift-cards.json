@@ -1,0 +1,129 @@
+{
+  "summary": {
+    "outstanding": 594,
+    "issuedMonth": 4,
+    "redeemedPct": 31
+  },
+  "items": [
+    {
+      "id": "gc-9120",
+      "code": "SNDR-2951-6234",
+      "recipient": "Yara Haddad",
+      "email": "yara.haddad@gmail.com",
+      "message": "For Mom",
+      "initial": 50,
+      "balance": 50,
+      "issued": "2026-09-04",
+      "expires": "2027-09-04",
+      "status": "active"
+    },
+    {
+      "id": "gc-9121",
+      "code": "SNDR-9233-9385",
+      "recipient": "Owen Gallagher",
+      "email": "owen.gallagher@hey.com",
+      "message": "Housewarming",
+      "initial": 100,
+      "balance": 64,
+      "issued": "2026-09-02",
+      "expires": "2027-09-02",
+      "status": "active"
+    },
+    {
+      "id": "gc-9122",
+      "code": "SNDR-2681-4658",
+      "recipient": "Chloe Dubois",
+      "email": "chloe.dubois@proton.me",
+      "message": "Birthday",
+      "initial": 75,
+      "balance": 30,
+      "issued": "2026-08-30",
+      "expires": "2027-08-30",
+      "status": "active"
+    },
+    {
+      "id": "gc-9123",
+      "code": "SNDR-7891-9975",
+      "recipient": "Theo Janssen",
+      "email": "theo.janssen@hey.com",
+      "message": "Thank you",
+      "initial": 25,
+      "balance": 0,
+      "issued": "2026-08-24",
+      "expires": "2027-08-24",
+      "status": "redeemed"
+    },
+    {
+      "id": "gc-9124",
+      "code": "SNDR-9042-8226",
+      "recipient": "Nia Campbell",
+      "email": "nia.campbell@proton.me",
+      "message": "Wedding",
+      "initial": 150,
+      "balance": 150,
+      "issued": "2026-08-20",
+      "expires": "2027-08-20",
+      "status": "active"
+    },
+    {
+      "id": "gc-9125",
+      "code": "SNDR-4931-1041",
+      "recipient": "Felix Brandt",
+      "email": "felix.brandt@hey.com",
+      "message": "",
+      "initial": 50,
+      "balance": 0,
+      "issued": "2025-08-01",
+      "expires": "2026-08-01",
+      "status": "expired"
+    },
+    {
+      "id": "gc-9126",
+      "code": "SNDR-2322-2814",
+      "recipient": "Amara Okoye",
+      "email": "amara.okoye@icloud.com",
+      "message": "Welcome home",
+      "initial": 100,
+      "balance": 88,
+      "issued": "2026-08-12",
+      "expires": "2027-08-12",
+      "status": "active"
+    },
+    {
+      "id": "gc-9127",
+      "code": "SNDR-5706-2606",
+      "recipient": "Isla Murray",
+      "email": "isla.murray@gmail.com",
+      "message": "Birthday",
+      "initial": 40,
+      "balance": 0,
+      "issued": "2026-07-28",
+      "expires": "2027-07-28",
+      "status": "redeemed"
+    },
+    {
+      "id": "gc-9128",
+      "code": "SNDR-8367-1188",
+      "recipient": "Samir Qureshi",
+      "email": "samir.qureshi@proton.me",
+      "message": "",
+      "initial": 60,
+      "balance": 12,
+      "issued": "2026-07-15",
+      "expires": "2027-07-15",
+      "status": "active"
+    },
+    {
+      "id": "gc-9129",
+      "code": "SNDR-9032-6148",
+      "recipient": "Greta Lindgren",
+      "email": "greta.lindgren@gmail.com",
+      "message": "Holidays",
+      "initial": 200,
+      "balance": 200,
+      "issued": "2026-09-05",
+      "expires": "2027-09-05",
+      "status": "active"
+    }
+  ]
+}
