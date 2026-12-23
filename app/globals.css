@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 38% 95%;
+    --foreground: 161 36% 10%;
+    --card: 43 38% 95%;
+    --card-foreground: 161 36% 10%;
+    --popover: 43 38% 95%;
+    --popover-foreground: 161 36% 10%;
+    --primary: 160 51% 18%;
+    --primary-foreground: 43 38% 95%;
+    --secondary: 141 43% 86%;
+    --secondary-foreground: 161 36% 10%;
+    --muted: 43 24% 91%;
+    --muted-foreground: 157 12% 29%;
+    --accent: 47 90% 63%;
+    --accent-foreground: 161 36% 10%;
+    --destructive: 13 79% 41%;
+    --destructive-foreground: 43 38% 95%;
+    --border: 42 18% 82%;
+    --input: 42 18% 82%;
+    --ring: 160 51% 18%;
+    --radius: 0.875rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* Aturan R-39: pointer cursor pada seluruh kontrol aktif */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Aturan R-32: indikator fokus kontras tinggi untuk navigasi keyboard */
+  :focus-visible {
+    outline: 3px solid #f6d34b;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
