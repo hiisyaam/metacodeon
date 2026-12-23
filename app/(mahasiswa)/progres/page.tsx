@@ -105,7 +105,7 @@ export default function HalamanProgresDanRapor() {
                 id="filter-cakupan"
                 value={filterTopik}
                 onChange={(e) => setFilterTopik(e.target.value)}
-                className="h-11 rounded-full bg-[var(--tg-surface)] px-4 text-xs font-bold text-[var(--tg-ink)]"
+                className="rounded-full bg-[var(--tg-surface)] px-4 py-2.5 text-xs font-bold leading-tight text-[var(--tg-ink)]"
               >
                 <option value="">Semua Materi</option>
                 {data.daftarTopik.map((t) => (
