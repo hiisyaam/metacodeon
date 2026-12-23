@@ -16,6 +16,12 @@ import {
 } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
 import {
+  JalurProgres,
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
+import {
   PemutarVisualisasi,
   VisualStrukturData,
 } from "@/components/visual/VisualStrukturData";
@@ -234,12 +240,15 @@ export default function HalamanRuangRonde({
   if (memuat) {
     return (
       <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
-        <div className="flex min-h-[65vh] flex-col items-center justify-center rounded-[28px] bg-[#F6F3EB] p-8">
-          <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold text-[#42544D]">
+        <UbinBento className="flex min-h-[65vh] flex-col items-center justify-center p-8">
+          <Loader2
+            className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
+            aria-hidden="true"
+          />
+          <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-muted)]">
             Membuka ruang kerja ronde latihan...
           </p>
-        </div>
+        </UbinBento>
       </KerangkaAplikasi>
     );
   }
@@ -247,18 +256,17 @@ export default function HalamanRuangRonde({
   if (galat || !data) {
     return (
       <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
-        <div className="rounded-[28px] bg-[#F6F3EB] p-8">
-          <h1 className="text-xl font-extrabold text-[#11241E]">
+        <UbinBento className="p-8">
+          <h1 className="font-display text-xl font-extrabold text-[var(--tg-ink)]">
             Ruang ronde belum bisa dibuka
           </h1>
-          <p className="mt-2 text-sm text-[#42544D]">{galat}</p>
-          <Link
-            href="/materi"
-            className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-[#164435] px-5 text-sm font-bold text-[#F6F3EB]"
-          >
-            Kembali ke Daftar Materi
-          </Link>
-        </div>
+          <p className="mt-2 text-sm text-[var(--tg-ink-muted)]">{galat}</p>
+          <div className="mt-5">
+            <Link href="/materi" className="tg-btn tg-btn--primary">
+              Kembali ke Daftar Materi
+            </Link>
+          </div>
+        </UbinBento>
       </KerangkaAplikasi>
     );
   }
@@ -271,51 +279,51 @@ export default function HalamanRuangRonde({
     data.rondeInfo.hintDibuka <= data.rondeInfo.maksHintBersih &&
     gagalTahapAktif <= batasTahapAktif;
 
+  const persenRondeBersih =
+    (data.progresUnit.rondeBersih /
+      Math.max(1, data.progresUnit.targetRondeBersih)) *
+    100;
+  const persenStreak =
+    (data.progresUnit.streak / Math.max(1, data.progresUnit.targetStreak)) * 100;
+
   return (
     <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
       <div className="space-y-4">
-        {/* Bar atas ronde */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div>
-            <h1 className="text-xl font-extrabold text-[#F6F3EB] sm:text-2xl">
-              {data.topik.nama} /{" "}
-              <span className="font-mono text-[#F6D34B]">{data.operasi.nama}</span>{" "}
-              · Level {data.level}
-            </h1>
-            <p className="text-xs text-[#CBEAD5]">
-              Konteks kasus: {data.konteks} ({data.tagKasus}) · {data.levelNama}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href={`/topik/${data.topik.kode}`}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#CBEAD5]/40 px-3.5 text-xs font-bold text-[#F6F3EB] hover:bg-[#1E5945]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Matriks</span>
-            </Link>
-            <span className="rounded-xl bg-[#F6D34B] px-3 py-2 text-xs font-extrabold text-[#11241E]">
-              Ronde ke-{data.rondeKe} · {data.tagKasus}
-            </span>
-            <button
-              type="button"
-              onClick={() => setLaciKonsepTerbuka(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#F6F3EB] px-3.5 text-xs font-extrabold text-[#11241E] hover:bg-[#EFECE3]"
-            >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Konsep</span>
-            </button>
-          </div>
-        </div>
+        <KepalaHalaman
+          judul={`${data.topik.nama} / ${data.operasi.nama} · L${data.level}`}
+          subjudul={`Konteks kasus: ${data.konteks} (${data.tagKasus}) · ${data.levelNama}`}
+          aksi={
+            <>
+              <Link
+                href={`/topik/${data.topik.kode}`}
+                className="tg-btn tg-btn--surface tg-btn--sm"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Matriks</span>
+              </Link>
+              <KepingStatus nada="warn">
+                Ronde ke-{data.rondeKe} · {data.tagKasus}
+              </KepingStatus>
+              <button
+                type="button"
+                onClick={() => setLaciKonsepTerbuka(true)}
+                className="tg-btn tg-btn--surface tg-btn--sm"
+              >
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Konsep</span>
+              </button>
+            </>
+          }
+        />
 
         {/* Layout 2 kolom: Area tahapan aktif (kiri) + Panel Progres (kanan) */}
-        <div className="grid gap-4 lg:grid-cols-12">
-          <section className="flex flex-col justify-between rounded-[24px] bg-[#F6F3EB] p-5 sm:p-6 lg:col-span-9">
-            <div>
-              {/* Stepper 6 tahapan */}
+        <div className="tg-bento">
+          <section className="tg-tile justify-between lg:col-span-9">
+            <div className="space-y-5">
+              {/* Stepper 6 tahapan (pil penuh) */}
               <ol
                 aria-label="Tahapan ronde pembelajaran"
-                className="flex flex-wrap items-center gap-1.5 border-b border-[#DDD7C7] pb-4"
+                className="flex flex-wrap items-center gap-1.5"
               >
                 {DAFTAR_TAHAP.map((t) => {
                   const selesai = t.nomor < data.tahapanSekarang;
@@ -331,21 +339,21 @@ export default function HalamanRuangRonde({
                             t.nomor === data.tahapanSekarang ? null : t.nomor,
                           )
                         }
-                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition-colors ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors disabled:opacity-50 ${
                           aktif
-                            ? "bg-[#11241E] text-[#F6F3EB]"
+                            ? "bg-[var(--tg-primary)] text-[var(--tg-on-primary)]"
                             : selesai
-                              ? "bg-[#CBEAD5] text-[#11241E] hover:bg-[#B8E1C5]"
-                              : "bg-[#EFECE3] text-[#5B6863]"
+                              ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+                              : "bg-[var(--tg-inset)] text-[var(--tg-ink-muted)]"
                         }`}
                       >
                         <span
                           className={`inline-flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] font-extrabold ${
                             aktif
-                              ? "bg-[#F6D34B] text-[#11241E]"
+                              ? "bg-[var(--tg-accent)] text-[var(--tg-on-accent)]"
                               : selesai
-                                ? "bg-[#164435] text-[#F6F3EB]"
-                                : "bg-[#DDD7C7] text-[#42544D]"
+                                ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
+                                : "bg-[var(--tg-surface)] text-[var(--tg-ink-muted)]"
                           }`}
                         >
                           {t.nomor}
@@ -358,20 +366,20 @@ export default function HalamanRuangRonde({
               </ol>
 
               {/* Konten Tahap Aktif */}
-              <div className="mt-5 space-y-5">
+              <div className="space-y-5">
                 {data.tahapanTampil === 1 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 1 dari 6 · Pahami Konsep Inti
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Cara Kerja {data.operasi.nama}
                       </h2>
                     </div>
 
                     {String(tahap.md || "") ? (
-                      <div className="space-y-3 rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-5 text-sm leading-relaxed text-[#11241E]">
+                      <div className="tg-inset space-y-3 p-5 text-sm leading-relaxed text-[var(--tg-ink)]">
                         {String(tahap.md)
                           .split("\n\n")
                           .map((paragraf, i) => (
@@ -381,7 +389,7 @@ export default function HalamanRuangRonde({
                           ))}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-[#CFC8B6] bg-[#EFECE3] p-5 text-sm text-[#42544D]">
+                      <div className="tg-inset p-5 text-sm text-[var(--tg-ink-muted)]">
                         Di Level 5 ringkasan konsep disembunyikan supaya kamu
                         mengingat konsepnya sendiri. Kalau perlu menyegarkan
                         ingatan, klik tombol <strong>Konsep</strong> di kanan atas.
@@ -402,10 +410,10 @@ export default function HalamanRuangRonde({
                 {data.tahapanTampil === 2 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 2 dari 6 · Visualisasi 2D ({data.konteks})
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Amati Pergerakan Pointer &amp; Node
                       </h2>
                     </div>
@@ -436,16 +444,16 @@ export default function HalamanRuangRonde({
                 {data.tahapanTampil === 3 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 3 dari 6 · Analisis Studi Kasus ({data.konteks})
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Pahami Data Awal, Hasil Akhir, dan Kondisi Batas
                       </h2>
                     </div>
 
-                    <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-5">
-                      <p className="text-sm font-medium leading-relaxed text-[#11241E]">
+                    <div className="tg-inset p-5">
+                      <p className="text-sm font-medium leading-relaxed text-[var(--tg-ink)]">
                         {String(tahap.narasi || "")}
                       </p>
                       <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -481,10 +489,10 @@ export default function HalamanRuangRonde({
                 {data.tahapanTampil === 4 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 4 dari 6 · Identifikasi Masalah
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Susun Urutan Langkah Penyelesaian {data.operasi.nama}
                       </h2>
                     </div>
@@ -506,10 +514,10 @@ export default function HalamanRuangRonde({
                 {data.tahapanTampil === 5 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 5 dari 6 · Rangkai Pseudocode
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Susun Blok Pseudocode {data.operasi.nama}
                       </h2>
                     </div>
@@ -540,15 +548,14 @@ export default function HalamanRuangRonde({
                 {data.tahapanTampil === 6 && (
                   <>
                     <div>
-                      <span className="font-mono text-xs font-bold uppercase text-[#164435]">
+                      <span className="tg-caps font-mono">
                         Tahap 6 dari 6 · Implementasi &amp; Uji Kode Java
                       </span>
-                      <h2 className="mt-1 text-xl font-extrabold text-[#11241E]">
+                      <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                         Tulis dan Uji Method {data.operasi.nama}
                       </h2>
                     </div>
 
-                    {/* 6a: Cek variabel & tipe (I6) */}
                     {((tahap.butir6a as DataButirKlien[]) || []).map((b) => (
                       <KartuButir
                         key={b.butirRondeId}
@@ -558,7 +565,6 @@ export default function HalamanRuangRonde({
                       />
                     ))}
 
-                    {/* 6b & 6c: Editor Java + Panel Hasil Uji */}
                     <EditorKodeJava
                       rondeId={data.id}
                       mode={(tahap.mode as "isian" | "editor") || "isian"}
@@ -575,7 +581,6 @@ export default function HalamanRuangRonde({
                       saatLulusUji={() => void muatRonde(lihatTahap)}
                     />
 
-                    {/* 6d: Satu butir uji program (I8 / I9 / I10) setelah kode lulus */}
                     {Boolean(tahap.lulusUjiKode) &&
                       ((tahap.butir6d as DataButirKlien[]) || []).map((b) => (
                         <KartuButir
@@ -590,15 +595,15 @@ export default function HalamanRuangRonde({
 
                 {/* Tampilan Hint & Solusi jika dibuka */}
                 {hintTampil && (
-                  <div className="rounded-2xl border border-[#164435]/25 bg-[#F6D34B]/35 p-4 text-xs leading-relaxed text-[#11241E]">
+                  <div className="rounded-[18px] bg-[var(--tg-accent)] p-4 text-xs leading-relaxed text-[var(--tg-on-accent)]">
                     <p className="font-extrabold">Petunjuk:</p>
                     <p className="mt-1">{hintTampil}</p>
                   </div>
                 )}
 
                 {solusiTampil && (
-                  <div className="rounded-2xl border border-[#B93815]/30 bg-[#164435] p-4 text-xs text-[#F6F3EB]">
-                    <p className="font-bold text-[#F6D34B]">
+                  <div className="rounded-[18px] bg-[#0F241D] p-4 text-xs text-[#F5F1E8]">
+                    <p className="font-bold text-[#F5CF47]">
                       Solusi referensi (ronde ini otomatis tercatat berstatus Dibantu):
                     </p>
                     <pre className="mt-2 overflow-x-auto font-mono leading-relaxed">
@@ -608,7 +613,10 @@ export default function HalamanRuangRonde({
                 )}
 
                 {pesanAksi && (
-                  <p role="alert" className="text-xs font-bold text-[#B93815]">
+                  <p
+                    role="alert"
+                    className="rounded-[16px] bg-[var(--tg-bad)] px-4 py-2.5 text-xs font-bold text-[var(--tg-on-accent)]"
+                  >
                     {pesanAksi}
                   </p>
                 )}
@@ -616,13 +624,13 @@ export default function HalamanRuangRonde({
             </div>
 
             {/* Bilah aksi bawah */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD7C7] pt-4">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pt-3">
               <div className="flex flex-wrap items-center gap-2">
                 {data.rondeInfo.hintTersedia > 0 && (
                   <button
                     type="button"
                     onClick={() => void mintaHint(false)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-4 text-xs font-bold text-[#11241E] hover:bg-[#E5DFCF]"
+                    className="tg-btn tg-btn--soft tg-btn--sm"
                   >
                     <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -639,7 +647,7 @@ export default function HalamanRuangRonde({
                   <button
                     type="button"
                     onClick={bukaSolusi}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-4 text-xs font-bold text-[#42544D] hover:bg-[#E5DFCF]"
+                    className="tg-btn tg-btn--soft tg-btn--sm"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Lihat Solusi</span>
@@ -652,7 +660,7 @@ export default function HalamanRuangRonde({
                   type="button"
                   onClick={lanjutTahapBerikutnya}
                   disabled={!data.bisaLanjut || sedangProses}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#F6D34B] px-5 text-xs font-extrabold text-[#11241E] transition-colors hover:bg-[#EBC435] disabled:opacity-45"
+                  className="tg-btn tg-btn--accent"
                 >
                   {sedangProses ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -674,7 +682,7 @@ export default function HalamanRuangRonde({
                 <button
                   type="button"
                   onClick={() => setLihatTahap(null)}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#164435] px-4 text-xs font-extrabold text-[#F6F3EB]"
+                  className="tg-btn tg-btn--primary tg-btn--sm"
                 >
                   <span>Kembali ke Tahap Aktif ({data.tahapanSekarang})</span>
                 </button>
@@ -683,102 +691,67 @@ export default function HalamanRuangRonde({
           </section>
 
           {/* Panel kanan: Progres Level Ini */}
-          <aside className="space-y-3 rounded-[24px] bg-[#F6F3EB] p-5 lg:col-span-3">
+          <aside className="tg-tile lg:col-span-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-extrabold text-[#11241E]">
+              <h2 className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
                 Progres Level Ini
               </h2>
-              <span className="rounded-lg bg-[#F6D34B] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#11241E]">
+              <KepingStatus nada="warn" className="font-mono">
                 L{data.level}
-              </span>
+              </KepingStatus>
             </div>
 
-            <div className="rounded-2xl bg-[#EFECE3] p-3.5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#11241E]">
+            <div className="tg-inset space-y-2 p-3.5">
+              <div className="flex items-center justify-between text-xs font-bold text-[var(--tg-ink)]">
                 <span>Ronde bersih</span>
                 <span className="font-mono">
                   {data.progresUnit.rondeBersih} /{" "}
                   {data.progresUnit.targetRondeBersih}
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#164435]/15">
-                <div
-                  className="h-full rounded-full bg-[#164435]"
-                  style={{
-                    width: `${Math.min(
-                      100,
-                      (data.progresUnit.rondeBersih /
-                        Math.max(1, data.progresUnit.targetRondeBersih)) *
-                        100,
-                    )}%`,
-                  }}
-                />
-              </div>
+              <JalurProgres persen={persenRondeBersih} tipis />
             </div>
 
-            <div className="rounded-2xl bg-[#EFECE3] p-3.5">
-              <div className="flex items-center justify-between text-xs font-bold text-[#11241E]">
+            <div className="tg-inset space-y-2 p-3.5">
+              <div className="flex items-center justify-between text-xs font-bold text-[var(--tg-ink)]">
                 <span className="inline-flex items-center gap-1">
-                  <Flame className="h-3.5 w-3.5 text-[#B93815]" aria-hidden="true" />
+                  <Flame className="h-3.5 w-3.5 text-[#C94D34]" aria-hidden="true" />
                   <span>Streak bersih</span>
                 </span>
                 <span className="font-mono">
                   {data.progresUnit.streak} / {data.progresUnit.targetStreak}
                 </span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#164435]/15">
-                <div
-                  className="h-full rounded-full bg-[#F6D34B]"
-                  style={{
-                    width: `${Math.min(
-                      100,
-                      (data.progresUnit.streak /
-                        Math.max(1, data.progresUnit.targetStreak)) *
-                        100,
-                    )}%`,
-                  }}
-                />
-              </div>
+              <JalurProgres persen={persenStreak} nada="good" tipis />
             </div>
 
-            <div className="rounded-2xl bg-[#EFECE3] p-3.5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#42544D]">
-                Kasus Wajib Level {data.level}
-              </p>
+            <div className="tg-inset p-3.5">
+              <p className="tg-caps">Kasus Wajib Level {data.level}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {data.progresUnit.kasusWajib.map((tag) => {
                   const ok = data.progresUnit.kasusTerpenuhi.includes(tag);
                   return (
-                    <span
-                      key={tag}
-                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${
-                        ok
-                          ? "bg-[#CBEAD5] text-[#11241E]"
-                          : "border border-[#CFC8B6] bg-[#F6F3EB] text-[#42544D]"
-                      }`}
-                    >
-                      {ok ? "v " : ""}
+                    <KepingStatus key={tag} nada={ok ? "good" : "default"}>
+                      {ok ? "✓ " : ""}
                       {tag}
-                    </span>
+                    </KepingStatus>
                   );
                 })}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#EFECE3] p-3.5 text-xs">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#42544D]">
-                Ronde ke-{data.rondeKe} (Aktif)
-              </p>
+            <div className="tg-inset p-3.5 text-xs">
+              <p className="tg-caps">Ronde ke-{data.rondeKe} (Aktif)</p>
               <dl className="mt-2.5 space-y-1.5">
                 <div className="flex justify-between">
-                  <dt className="text-[#42544D]">Gagal tahap ini</dt>
-                  <dd className="font-mono font-bold text-[#11241E]">
+                  <dt className="text-[var(--tg-ink-muted)]">Gagal tahap ini</dt>
+                  <dd className="font-mono font-bold text-[var(--tg-ink)]">
                     {gagalTahapAktif} / {batasTahapAktif}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#42544D]">Hint dipakai</dt>
-                  <dd className="font-mono font-bold text-[#11241E]">
+                  <dt className="text-[var(--tg-ink-muted)]">Hint dipakai</dt>
+                  <dd className="font-mono font-bold text-[var(--tg-ink)]">
                     {data.rondeInfo.hintDibuka} /{" "}
                     {data.rondeInfo.maksHintBersih >= 50
                       ? "bebas"
@@ -786,15 +759,11 @@ export default function HalamanRuangRonde({
                   </dd>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <dt className="text-[#42544D]">Status proyeksi</dt>
-                  <dd
-                    className={`rounded-md px-2 py-0.5 font-bold ${
-                      proyeksiBersih
-                        ? "bg-[#CBEAD5] text-[#11241E]"
-                        : "bg-[#F6D34B] text-[#11241E]"
-                    }`}
-                  >
-                    {proyeksiBersih ? "Bersih" : "Dibantu"}
+                  <dt className="text-[var(--tg-ink-muted)]">Status proyeksi</dt>
+                  <dd>
+                    <KepingStatus nada={proyeksiBersih ? "good" : "warn"}>
+                      {proyeksiBersih ? "Bersih" : "Dibantu"}
+                    </KepingStatus>
                   </dd>
                 </div>
               </dl>
@@ -809,23 +778,23 @@ export default function HalamanRuangRonde({
           role="dialog"
           aria-modal="true"
           aria-label="Ringkasan konsep operasi"
-          className="fixed inset-0 z-50 flex justify-end bg-[#11241E]/60"
+          className="fixed inset-0 z-50 flex justify-end bg-black/55 p-3"
         >
-          <div className="flex h-full w-full max-w-md flex-col bg-[#F6F3EB] p-6">
-            <div className="flex items-center justify-between border-b border-[#DDD7C7] pb-3">
-              <h2 className="text-base font-extrabold text-[#11241E]">
+          <div className="tg-tile flex h-full w-full max-w-md flex-col">
+            <div className="flex items-center justify-between pb-2">
+              <h2 className="font-display text-base font-extrabold text-[var(--tg-ink)]">
                 Catatan Konsep · {data.operasi.nama}
               </h2>
               <button
                 type="button"
                 onClick={() => setLaciKonsepTerbuka(false)}
                 aria-label="Tutup laci konsep"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#E7E2D4]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-inset)] text-[var(--tg-ink)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <div className="mt-4 flex-1 space-y-3 overflow-y-auto text-sm leading-relaxed text-[#11241E]">
+            <div className="flex-1 space-y-3 overflow-y-auto text-sm leading-relaxed text-[var(--tg-ink)]">
               {data.konsepLaci.penuh.split("\n\n").map((p, i) => (
                 <p key={i} className="whitespace-pre-line">
                   {p.replace(/^###\s*/, "")}
@@ -842,29 +811,30 @@ export default function HalamanRuangRonde({
           role="dialog"
           aria-modal="true"
           aria-label="Konfirmasi buka petunjuk"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#11241E]/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
         >
-          <div className="w-full max-w-md rounded-2xl bg-[#F6F3EB] p-6">
-            <h2 className="text-lg font-extrabold text-[#11241E]">
+          <div className="tg-tile w-full max-w-md">
+            <h2 className="font-display text-lg font-extrabold text-[var(--tg-ink)]">
               Buka petunjuk tambahan?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#42544D]">
+            <p className="text-sm leading-relaxed text-[var(--tg-ink-muted)]">
               Kamu sudah memakai {data.rondeInfo.hintDibuka} petunjuk. Membuka
               petunjuk ini akan membuat ronde dihitung sebagai{" "}
-              <strong>Dibantu</strong> (bukan ronde bersih). Tetap buka?
+              <strong className="text-[var(--tg-ink)]">Dibantu</strong> (bukan
+              ronde bersih). Tetap buka?
             </p>
-            <div className="mt-5 flex justify-end gap-2">
+            <div className="mt-2 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setKonfirmasiHintTerbuka(false)}
-                className="min-h-[44px] rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-4 text-xs font-bold text-[#11241E]"
+                className="tg-btn tg-btn--soft tg-btn--sm"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={() => void mintaHint(true)}
-                className="min-h-[44px] rounded-xl bg-[#164435] px-4 text-xs font-extrabold text-[#F6F3EB]"
+                className="tg-btn tg-btn--primary tg-btn--sm"
               >
                 Ya, Buka Petunjuk
               </button>
