@@ -995,10 +995,12 @@ export function hitungRaporDuaKomponen(
   let catatan =
     "Belum ada data latihan yang cukup. Mulai satu ronde dulu supaya peta kemampuanmu muncul di sini.";
   if (k1.skor !== null || k2.skor !== null) {
-    const terendah = skorTerisi[0];
-    const fokusTeks = terendah
-      ? ` Fokus latihan berikutnya: ${terendah.id} (${KAMUS_INDIKATOR[terendah.id].teks}).`
-      : "";
+    const terendahPerluLatih = skorTerisi.find((x) => x.skor < 80);
+    const belumDinilai = semuaKode.find((id) => (petaBukti.get(id)?.length ?? 0) === 0);
+    const targetFokus = terendahPerluLatih?.id ?? belumDinilai;
+    const fokusTeks = targetFokus
+      ? ` Fokus latihan berikutnya: ${targetFokus} (${KAMUS_INDIKATOR[targetFokus].teks}).`
+      : " Semua 10 indikator sudah kamu kuasai dengan sangat baik!";
 
     if ((k1.skor ?? 100) < 60) {
       catatan = `Logika dasar dan analisis masalahmu masih perlu diperkuat dulu sebelum ngebut ke kode.${fokusTeks}`;
