@@ -14,6 +14,11 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 
 interface SelLevel {
   nomor: number;
@@ -165,12 +170,15 @@ export default function HalamanMatriksTopik({
   if (memuat) {
     return (
       <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
-        <div className="flex min-h-[60vh] flex-col items-center justify-center rounded-[28px] bg-[#F6F3EB] p-8">
-          <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold text-[#42544D]">
+        <UbinBento className="flex min-h-[60vh] flex-col items-center justify-center p-8">
+          <Loader2
+            className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
+            aria-hidden="true"
+          />
+          <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-muted)]">
             Menyiapkan matriks operasi dan tingkat kesulitan...
           </p>
-        </div>
+        </UbinBento>
       </KerangkaAplikasi>
     );
   }
@@ -178,18 +186,17 @@ export default function HalamanMatriksTopik({
   if (galat || !data) {
     return (
       <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
-        <div className="rounded-[28px] bg-[#F6F3EB] p-8">
-          <h1 className="text-xl font-extrabold text-[#11241E]">
+        <UbinBento className="p-8">
+          <h1 className="font-display text-xl font-extrabold text-[var(--tg-ink)]">
             Topik tidak tersedia
           </h1>
-          <p className="mt-2 text-sm text-[#42544D]">{galat}</p>
-          <Link
-            href="/materi"
-            className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-[#164435] px-5 text-sm font-bold text-[#F6F3EB]"
-          >
-            Kembali ke Daftar Materi
-          </Link>
-        </div>
+          <p className="mt-2 text-sm text-[var(--tg-ink-muted)]">{galat}</p>
+          <div className="mt-5">
+            <Link href="/materi" className="tg-btn tg-btn--primary">
+              Kembali ke Daftar Materi
+            </Link>
+          </div>
+        </UbinBento>
       </KerangkaAplikasi>
     );
   }
@@ -201,92 +208,78 @@ export default function HalamanMatriksTopik({
   return (
     <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
       <div className="space-y-4">
-        {/* Kepala halaman */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <div>
-            <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-              {data.topik.nama}
-            </h1>
-            <p className="mt-0.5 text-sm text-[#CBEAD5]">
-              {data.topik.kelompokNama} · {data.topik.kode} · Progres unit{" "}
-              {data.topik.persenUnit}% ({data.topik.unitDikuasai} /{" "}
-              {data.topik.totalUnit} unit dikuasai)
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/materi"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#CBEAD5]/40 px-4 text-xs font-bold text-[#F6F3EB] hover:bg-[#1E5945]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Daftar Materi</span>
-            </Link>
-            {data.topikCepat.map((t) => (
-              <Link
-                key={t.kode}
-                href={`/topik/${t.kode}`}
-                className={`inline-flex min-h-[44px] items-center rounded-xl px-4 text-xs font-bold transition-colors ${
-                  t.kode === data.topik.kode
-                    ? "bg-[#11241E] text-[#F6F3EB]"
-                    : "bg-[#F6F3EB] text-[#11241E] hover:bg-[#EFECE3]"
-                }`}
-              >
-                {t.nama}
+        <KepalaHalaman
+          judul={data.topik.nama}
+          subjudul={`${data.topik.kelompokNama} · ${data.topik.kode} · Progres ${data.topik.persenUnit}% (${data.topik.unitDikuasai}/${data.topik.totalUnit} unit dikuasai)`}
+          aksi={
+            <>
+              <Link href="/materi" className="tg-btn tg-btn--surface tg-btn--sm">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Daftar Materi</span>
               </Link>
-            ))}
-          </div>
-        </div>
+              {data.topikCepat.map((t) => (
+                <Link
+                  key={t.kode}
+                  href={`/topik/${t.kode}`}
+                  className={`tg-btn tg-btn--sm ${
+                    t.kode === data.topik.kode ? "tg-btn--ink" : "tg-btn--surface"
+                  }`}
+                >
+                  {t.nama}
+                </Link>
+              ))}
+            </>
+          }
+        />
 
         {/* Layout 2 kolom: Matriks kiri + Panel Pilih Level kanan */}
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="tg-bento">
           {/* Kolom kiri: Matriks Operasi x Level */}
-          <section className="rounded-[24px] bg-[#F6F3EB] p-5 sm:p-6 lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-extrabold text-[#11241E]">
-                Matriks Operasi x 6 Tingkat Kesulitan (L0 sampai L5)
-              </h2>
-              <span className="rounded-lg bg-[#164435] px-3 py-1 text-xs font-bold text-[#F6F3EB]">
+          <UbinBento
+            className="lg:col-span-8"
+            judul="Matriks Operasi x 6 Tingkat Kesulitan (L0 sampai L5)"
+            aksi={
+              <KepingStatus nada="primary">
                 Buka operasi berikut: L{data.topik.levelBukaOperasiBerikut}
-              </span>
-            </div>
-
+              </KepingStatus>
+            }
+          >
             {/* Legenda status */}
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#CBEAD5] px-2.5 py-1 font-bold text-[#11241E]">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <KepingStatus nada="good">
                 <Check className="h-3.5 w-3.5" aria-hidden="true" /> Dikuasai
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F6D34B] px-2.5 py-1 font-bold text-[#11241E]">
+              </KepingStatus>
+              <KepingStatus nada="warn">
                 <Circle className="h-3 w-3 fill-current" aria-hidden="true" /> Berjalan
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#CFC8B6] bg-white px-2.5 py-1 font-bold text-[#11241E]">
+              </KepingStatus>
+              <KepingStatus>
                 <Circle className="h-3 w-3" aria-hidden="true" /> Terbuka
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#E7E2D4] px-2.5 py-1 font-semibold text-[#42544D]">
+              </KepingStatus>
+              <KepingStatus className="opacity-70">
                 <Lock className="h-3 w-3" aria-hidden="true" /> Terkunci
-              </span>
+              </KepingStatus>
             </div>
 
             {data.operasi.length === 0 ? (
-              <div className="mt-6 rounded-2xl bg-[#EFECE3] p-6 text-center">
-                <p className="text-sm font-bold text-[#11241E]">
+              <div className="tg-inset p-6 text-center">
+                <p className="font-display text-sm font-bold text-[var(--tg-ink)]">
                   Daftar operasi untuk topik {data.topik.nama} sedang disiapkan.
                 </p>
-                <p className="mt-1 text-xs text-[#42544D]">
+                <p className="mt-1 text-xs text-[var(--tg-ink-muted)]">
                   Sementara itu, kamu bisa latihan di topik Singly Linked List atau
                   Stack menggunakan Array.
                 </p>
-                <Link
-                  href="/topik/TP-SLL"
-                  className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#164435] px-5 text-xs font-bold text-[#F6F3EB]"
-                >
-                  Ke Singly Linked List
-                </Link>
+                <div className="mt-4">
+                  <Link href="/topik/TP-SLL" className="tg-btn tg-btn--primary tg-btn--sm">
+                    Ke Singly Linked List
+                  </Link>
+                </div>
               </div>
             ) : (
-              <div className="mt-4 overflow-x-auto">
+              <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] border-separate border-spacing-y-2">
                   <thead>
-                    <tr className="text-left text-[11px] font-bold uppercase tracking-wider text-[#42544D]">
+                    <tr className="text-left text-[11px] font-bold uppercase tracking-wider text-[var(--tg-ink-muted)]">
                       <th className="pb-1 pl-3">Operasi</th>
                       {[0, 1, 2, 3, 4, 5].map((l) => (
                         <th key={l} className="pb-1 text-center">
@@ -301,15 +294,17 @@ export default function HalamanMatriksTopik({
                       return (
                         <tr
                           key={op.kode}
-                          className={`rounded-2xl transition-colors ${
-                            barisDipilih ? "bg-[#E7E2D4]" : "bg-[#EFECE3]/70"
+                          className={`transition-colors ${
+                            barisDipilih
+                              ? "bg-[var(--tg-surface-2)]"
+                              : "bg-[var(--tg-inset)]"
                           }`}
                         >
-                          <td className="rounded-l-2xl py-3 pl-3.5 pr-3">
-                            <p className="font-mono text-sm font-extrabold text-[#11241E]">
+                          <td className="rounded-l-[18px] py-3 pl-4 pr-3">
+                            <p className="font-mono text-sm font-extrabold text-[var(--tg-ink)]">
                               {op.nama}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-[#42544D]">
+                            <p className="mt-0.5 text-[11px] text-[var(--tg-ink-muted)]">
                               {op.jumlahDikuasai}/6 level dikuasai
                               {op.prasyaratNama
                                 ? ` · Setelah ${op.prasyaratNama}`
@@ -321,17 +316,17 @@ export default function HalamanMatriksTopik({
                               barisDipilih && sel.nomor === levelTerpilih;
                             const gayaStatus =
                               sel.status === "dikuasai"
-                                ? "bg-[#CBEAD5] text-[#11241E]"
+                                ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
                                 : sel.status === "berjalan"
-                                  ? "bg-[#F6D34B] text-[#11241E]"
+                                  ? "bg-[var(--tg-accent)] text-[var(--tg-on-accent)]"
                                   : sel.status === "terbuka"
-                                    ? "border border-[#11241E]/30 bg-white text-[#11241E]"
-                                    : "bg-[#E2DDD0] text-[#5B6863]";
+                                    ? "bg-[var(--tg-surface)] text-[var(--tg-ink)]"
+                                    : "bg-black/10 text-[var(--tg-ink-muted)]";
 
                             return (
                               <td
                                 key={sel.nomor}
-                                className="py-2 text-center last:rounded-r-2xl"
+                                className="py-2 text-center last:rounded-r-[18px]"
                               >
                                 <button
                                   type="button"
@@ -344,7 +339,7 @@ export default function HalamanMatriksTopik({
                                   aria-pressed={aktif}
                                   className={`mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform hover:scale-105 ${gayaStatus} ${
                                     aktif
-                                      ? "ring-2 ring-[#11241E] ring-offset-2 ring-offset-[#F6F3EB]"
+                                      ? "outline outline-2 outline-offset-2 outline-[var(--tg-ink)]"
                                       : ""
                                   }`}
                                 >
@@ -374,66 +369,70 @@ export default function HalamanMatriksTopik({
 
             {/* Kerangka Kelas Java */}
             {data.topik.kerangkaKelas && (
-              <div className="mt-5 rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#42544D]">
+              <div className="tg-inset p-4">
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[var(--tg-ink-muted)]">
                   <span>Kerangka Kelas Java ({data.topik.kode})</span>
                   <span className="font-mono">renderer: {data.topik.renderer}</span>
                 </div>
-                <pre className="mt-2 overflow-x-auto font-mono text-xs leading-relaxed text-[#11241E]">
+                <pre className="mt-2 overflow-x-auto rounded-[14px] bg-[#0F241D] p-3.5 font-mono text-xs leading-relaxed text-[#F5F1E8]">
                   <code>{data.topik.kerangkaKelas}</code>
                 </pre>
               </div>
             )}
-          </section>
+          </UbinBento>
 
-          {/* Kolom kanan: Panel Pilih Level (Mustard Gold) */}
-          <aside className="flex flex-col justify-between rounded-[24px] bg-[#F6D34B] p-6 text-[#11241E] lg:col-span-4">
+          {/* Kolom kanan: Panel Pilih Level (Hero Butter Tangram) */}
+          <aside className="tg-tile tg-tile--butter justify-between lg:col-span-4">
             {opTerpilih && selTerpilih ? (
               <>
-                <div>
+                <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold">Panel Pilih Level</span>
-                    <span className="rounded-lg bg-[#11241E] px-2.5 py-1 text-xs font-bold capitalize text-[#F6F3EB]">
+                    <span className="tg-caps text-[var(--tg-ink-fixed)]">
+                      Panel Pilih Level
+                    </span>
+                    <span className="rounded-full bg-[var(--tg-ink-fixed)] px-3 py-1 text-xs font-bold capitalize text-[#F5F1E8]">
                       L{selTerpilih.nomor} · {selTerpilih.status}
                     </span>
                   </div>
 
-                  <p className="mt-3 font-mono text-[11px] font-bold text-[#11241E]/75">
-                    {opTerpilih.kode}
-                  </p>
-                  <h2 className="mt-0.5 font-mono text-2xl font-extrabold text-[#11241E]">
-                    {opTerpilih.nama}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#11241E]/85">
-                    {opTerpilih.ringkasan || opTerpilih.signature}
-                  </p>
+                  <div>
+                    <p className="font-mono text-[11px] font-bold opacity-75">
+                      {opTerpilih.kode}
+                    </p>
+                    <h2 className="mt-0.5 font-mono text-2xl font-extrabold">
+                      {opTerpilih.nama}
+                    </h2>
+                    <p className="mt-1.5 text-xs leading-relaxed opacity-85">
+                      {opTerpilih.ringkasan || opTerpilih.signature}
+                    </p>
+                  </div>
 
                   {/* Progres unit */}
-                  <div className="mt-4 grid grid-cols-2 gap-2.5">
-                    <div className="rounded-xl bg-[#11241E]/10 p-3">
-                      <span className="text-[11px] font-bold uppercase text-[#11241E]/75">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="rounded-[18px] bg-black/10 p-3.5">
+                      <span className="tg-caps text-[var(--tg-ink-fixed)]">
                         Ronde Bersih
                       </span>
-                      <p className="mt-1 text-xl font-extrabold">
-                        {selTerpilih.progres.rondeBersih} /{" "}
+                      <p className="tg-num tg-num--md mt-1">
+                        {selTerpilih.progres.rondeBersih}/
                         {selTerpilih.progres.targetRondeBersih}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-[#11241E]/10 p-3">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase text-[#11241E]/75">
+                    <div className="rounded-[18px] bg-black/10 p-3.5">
+                      <span className="tg-caps inline-flex items-center gap-1 text-[var(--tg-ink-fixed)]">
                         <Flame className="h-3 w-3" aria-hidden="true" />
                         <span>Streak</span>
                       </span>
-                      <p className="mt-1 text-xl font-extrabold">
-                        {selTerpilih.progres.streak} /{" "}
+                      <p className="tg-num tg-num--md mt-1">
+                        {selTerpilih.progres.streak}/
                         {selTerpilih.progres.targetStreak}
                       </p>
                     </div>
                   </div>
 
                   {/* Kasus wajib */}
-                  <div className="mt-3 rounded-xl bg-[#11241E]/10 p-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#11241E]/75">
+                  <div className="rounded-[18px] bg-black/10 p-3.5">
+                    <p className="tg-caps text-[var(--tg-ink-fixed)]">
                       Kasus Wajib Level {selTerpilih.nomor}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
@@ -443,13 +442,13 @@ export default function HalamanMatriksTopik({
                         return (
                           <span
                             key={tag}
-                            className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                            className={`rounded-full px-3 py-1 text-xs font-bold ${
                               terpenuhi
-                                ? "bg-[#11241E] text-[#F6F3EB]"
-                                : "border border-[#11241E]/40 text-[#11241E]"
+                                ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
+                                : "bg-white/60 text-[var(--tg-ink-fixed)]"
                             }`}
                           >
-                            {terpenuhi ? "v " : ""}
+                            {terpenuhi ? "✓ " : ""}
                             {tag}
                           </span>
                         );
@@ -459,14 +458,14 @@ export default function HalamanMatriksTopik({
 
                   {/* Gradasi bantuan level */}
                   {infoLevelTerpilih && (
-                    <div className="mt-3 rounded-xl bg-[#F6F3EB]/75 p-4 text-xs leading-relaxed text-[#11241E]">
-                      <p className="font-extrabold uppercase tracking-wide text-[#164435]">
+                    <div className="rounded-[18px] bg-white/75 p-4 text-xs leading-relaxed text-[var(--tg-ink-fixed)]">
+                      <p className="font-extrabold uppercase tracking-wide">
                         {infoLevelTerpilih.kode} · {infoLevelTerpilih.julukan}
                       </p>
-                      <p className="mt-1 text-[#244136]">
+                      <p className="mt-1 opacity-85">
                         {infoLevelTerpilih.deskripsi}
                       </p>
-                      <ul className="mt-2.5 space-y-1 text-[11px] text-[#2B433A]">
+                      <ul className="mt-2.5 space-y-1 text-[11px] opacity-90">
                         {infoLevelTerpilih.aturan?.visualisasi && (
                           <li>
                             <strong>Visualisasi:</strong>{" "}
@@ -490,11 +489,11 @@ export default function HalamanMatriksTopik({
                   )}
                 </div>
 
-                <div className="mt-5">
+                <div className="mt-2 space-y-3">
                   {galatMulai && (
                     <div
                       role="alert"
-                      className="mb-3 flex items-start gap-2 rounded-xl bg-[#B93815] px-3.5 py-2.5 text-xs font-bold text-[#F6F3EB]"
+                      className="flex items-start gap-2 rounded-[16px] bg-[var(--tg-bad)] px-3.5 py-2.5 text-xs font-bold text-[var(--tg-on-accent)]"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{galatMulai}</span>
@@ -502,12 +501,12 @@ export default function HalamanMatriksTopik({
                   )}
 
                   {selTerpilih.status === "terkunci" ? (
-                    <div className="rounded-xl bg-[#11241E]/15 p-3.5 text-xs font-bold text-[#11241E]">
+                    <div className="rounded-[18px] bg-black/15 p-4 text-xs font-bold">
                       <div className="flex items-center gap-2">
                         <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>Level masih terkunci</span>
                       </div>
-                      <p className="mt-1 font-medium text-[#11241E]/85">
+                      <p className="mt-1 font-medium opacity-85">
                         {selTerpilih.alasanKunci}
                       </p>
                     </div>
@@ -516,7 +515,7 @@ export default function HalamanMatriksTopik({
                       type="button"
                       onClick={mulaiAtauLanjutkanRonde}
                       disabled={sedangMulai}
-                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#11241E] px-5 text-sm font-extrabold text-[#F6F3EB] transition-colors hover:bg-[#1E352D] disabled:opacity-60"
+                      className="tg-btn tg-btn--ink w-full"
                     >
                       {sedangMulai ? (
                         <>
@@ -551,3 +550,4 @@ export default function HalamanMatriksTopik({
     </KerangkaAplikasi>
   );
 }
+
