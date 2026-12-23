@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import { Loader2, Save } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 
 interface BarisLevel {
   id: number;
@@ -51,57 +56,54 @@ export default function HalamanAturanLevelAdmin() {
   };
 
   return (
-    <KerangkaAplikasi peran="admin" namaPengguna="Admin Metacodeon" subLabelPengguna="Pengelola Sistem">
+    <KerangkaAplikasi
+      peran="admin"
+      namaPengguna="Admin Metacodeon"
+      subLabelPengguna="Pengelola Sistem"
+    >
       <div className="space-y-4">
-        <div className="px-1">
-          <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-            Pengaturan Tingkat Kesulitan (Level 0 sampai 5)
-          </h1>
-          <p className="mt-0.5 text-sm text-[#CBEAD5]">
-            Atur target ronde bersih dan streak per level. Perubahan hanya berlaku untuk ronde baru.
-          </p>
-        </div>
+        <KepalaHalaman
+          judul="Aturan Tingkat Kesulitan"
+          subjudul="Atur target ronde bersih dan streak per level (Level 0 sampai 5). Perubahan berlaku untuk ronde baru."
+        />
 
         {pesan && (
-          <div className="rounded-2xl bg-[#CBEAD5] px-4 py-3 text-xs font-extrabold text-[#11241E]">
-            {pesan}
-          </div>
+          <UbinBento nada="mint">
+            <p className="text-sm font-bold text-[#12241E]">{pesan}</p>
+          </UbinBento>
         )}
 
         {memuat ? (
-          <div className="flex min-h-[50vh] items-center justify-center rounded-[28px] bg-[#F6F3EB]">
-            <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
+          <div className="tg-tile flex min-h-[50vh] items-center justify-center">
+            <Loader2 className="h-7 w-7 animate-spin text-[var(--tg-primary)]" aria-hidden="true" />
           </div>
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {daftar.map((lvl) => (
-              <section key={lvl.id} className="rounded-[24px] bg-[#F6F3EB] p-5">
-                <div className="flex items-center justify-between">
+              <UbinBento key={lvl.id}>
+                <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="font-mono text-xs font-bold text-[#164435]">
-                      {lvl.kode} · {lvl.julukan}
-                    </span>
-                    <h2 className="text-lg font-extrabold text-[#11241E]">
+                    <KepingStatus nada="primary">
+                      <span className="font-mono">{lvl.kode}</span> · {lvl.julukan}
+                    </KepingStatus>
+                    <h2 className="mt-2 font-display text-xl font-extrabold text-[var(--tg-ink)]">
                       {lvl.nama}
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => void simpanLevel(lvl)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#164435] px-4 text-xs font-extrabold text-[#F6F3EB] hover:bg-[#1E5945]"
+                    className="tg-btn tg-btn--primary tg-btn--sm"
                   >
                     <Save className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Simpan</span>
                   </button>
                 </div>
-                <p className="mt-1.5 text-xs text-[#42544D]">{lvl.deskripsi}</p>
+                <p className="text-xs text-[var(--tg-ink-2)]">{lvl.deskripsi}</p>
 
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label
-                      htmlFor={`rb-${lvl.id}`}
-                      className="block text-xs font-bold text-[#42544D]"
-                    >
+                    <label htmlFor={`rb-${lvl.id}`} className="tg-caps block pl-2">
                       Target Ronde Bersih
                     </label>
                     <input
@@ -120,14 +122,11 @@ export default function HalamanAturanLevelAdmin() {
                           ),
                         );
                       }}
-                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 font-mono text-xs font-bold text-[#11241E]"
+                      className="tg-input-pill mt-1.5 font-mono text-sm font-bold"
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor={`st-${lvl.id}`}
-                      className="block text-xs font-bold text-[#42544D]"
-                    >
+                    <label htmlFor={`st-${lvl.id}`} className="tg-caps block pl-2">
                       Target Streak Beruntun
                     </label>
                     <input
@@ -146,11 +145,11 @@ export default function HalamanAturanLevelAdmin() {
                           ),
                         );
                       }}
-                      className="mt-1 min-h-[40px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 font-mono text-xs font-bold text-[#11241E]"
+                      className="tg-input-pill mt-1.5 font-mono text-sm font-bold"
                     />
                   </div>
                 </div>
-              </section>
+              </UbinBento>
             ))}
           </div>
         )}

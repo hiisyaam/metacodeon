@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Loader2, TrendingUp } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  JalurProgres,
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 import type { HasilRaporKomponen } from "@/lib/asesmen/mesin-asesmen";
 
 interface DataProgres {
@@ -62,10 +68,14 @@ export default function HalamanProgresDanRapor() {
 
   if (memuat || !data) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
-        <div className="flex min-h-[60vh] flex-col items-center justify-center rounded-[28px] bg-[#F6F3EB]">
-          <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold text-[#42544D]">
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
+        <div className="tg-tile flex min-h-[60vh] flex-col items-center justify-center">
+          <Loader2 className="h-7 w-7 animate-spin text-[var(--tg-primary)]" aria-hidden="true" />
+          <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-2)]">
             Menghitung rapor keterampilan pemecahan masalah...
           </p>
         </div>
@@ -74,77 +84,75 @@ export default function HalamanProgresDanRapor() {
   }
 
   return (
-    <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+    <KerangkaAplikasi
+      peran="mahasiswa"
+      namaPengguna={namaUser}
+      subLabelPengguna={subLabel}
+    >
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <div>
-            <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-              Progres &amp; Rapor Pemecahan Masalah
-            </h1>
-            <p className="mt-0.5 text-sm text-[#CBEAD5]">
-              Skor dipecah menjadi dua komponen utama agar kamu tahu pasti bagian
-              mana yang perlu dilatih lagi.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <label htmlFor="filter-cakupan" className="text-xs font-bold text-[#CBEAD5]">
-              Cakupan:
-            </label>
-            <select
-              id="filter-cakupan"
-              value={filterTopik}
-              onChange={(e) => setFilterTopik(e.target.value)}
-              className="h-11 rounded-xl border border-[#CFC8B6] bg-[#F6F3EB] px-3.5 py-2 text-xs font-bold text-[#11241E]"
-            >
-              <option value="">Semua Materi</option>
-              {data.daftarTopik.map((t) => (
-                <option key={t.kode} value={t.kode}>
-                  {t.nama}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <KepalaHalaman
+          judul="Progres & Rapor Pemecahan Masalah"
+          subjudul="Skor dipecah menjadi dua komponen utama agar kamu tahu pasti bagian mana yang perlu dilatih lagi."
+          aksi={
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="filter-cakupan"
+                className="text-xs font-bold text-[var(--tg-on-bg-2)]"
+              >
+                Cakupan:
+              </label>
+              <select
+                id="filter-cakupan"
+                value={filterTopik}
+                onChange={(e) => setFilterTopik(e.target.value)}
+                className="h-11 rounded-full bg-[var(--tg-surface)] px-4 text-xs font-bold text-[var(--tg-ink)]"
+              >
+                <option value="">Semua Materi</option>
+                {data.daftarTopik.map((t) => (
+                  <option key={t.kode} value={t.kode}>
+                    {t.nama}
+                  </option>
+                ))}
+              </select>
+            </div>
+          }
+        />
 
-        {/* Catatan otomatis mentor */}
-        <section className="rounded-[24px] bg-[#F6D34B] p-5 text-[#11241E]">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+        {/* Ubin Hero Butter: Catatan Evaluasi Otomatis */}
+        <UbinBento nada="butter">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#12241E]">
             <TrendingUp className="h-4 w-4" aria-hidden="true" />
             <span>Catatan Evaluasi Otomatis</span>
           </div>
-          <p className="mt-1.5 text-sm font-bold leading-relaxed">
+          <p className="text-base font-bold leading-relaxed text-[#12241E]">
             {data.rapor.catatan}
           </p>
-        </section>
+        </UbinBento>
 
-        {/* Dua Komponen Rapor (K1 dan K2 terpisah, tanpa satu nilai total) */}
+        {/* Dua Komponen Rapor Terpisah (K1 dan K2) */}
         <div className="grid gap-4 lg:grid-cols-2">
           {data.rapor.komponen.map((komp) => (
-            <section
-              key={komp.id}
-              className="rounded-[24px] bg-[#F6F3EB] p-6"
-            >
+            <UbinBento key={komp.id}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#164435]">
-                    KOMPONEN {komp.id === "K1" ? "1" : "2"}
+                  <span className="tg-caps">
+                    Komponen {komp.id === "K1" ? "1" : "2"}
                   </span>
-                  <h2 className="mt-0.5 text-lg font-extrabold text-[#11241E]">
+                  <h2 className="mt-1 font-display text-2xl font-extrabold text-[var(--tg-ink)]">
                     {komp.nama}
                   </h2>
                 </div>
-                <span className="rounded-xl bg-[#CBEAD5] px-3.5 py-1.5 font-mono text-lg font-extrabold text-[#11241E]">
-                  {komp.skor !== null ? komp.skor : "Belum dinilai"}
+                <span className="tg-chip tg-chip--good px-4 py-2">
+                  <span className="tg-num text-2xl">
+                    {komp.skor !== null ? komp.skor : "Belum dinilai"}
+                  </span>
                 </span>
               </div>
 
-              <div className="mt-5 space-y-4">
+              <div className="space-y-3">
                 {komp.aspek.map((aspek) => (
-                  <div
-                    key={aspek.id}
-                    className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4"
-                  >
-                    <div className="flex items-center justify-between text-xs font-extrabold text-[#11241E]">
+                  <div key={aspek.id} className="tg-inset space-y-2.5 p-4">
+                    <div className="flex items-center justify-between text-xs font-extrabold text-[var(--tg-ink)]">
                       <span>
                         {aspek.id} · {aspek.nama}
                       </span>
@@ -153,28 +161,29 @@ export default function HalamanProgresDanRapor() {
                       </span>
                     </div>
 
-                    <ul className="mt-3 space-y-2">
+                    <ul className="space-y-2">
                       {aspek.indikator.map((ind) => (
                         <li
                           key={ind.id}
-                          className="rounded-xl bg-[#F6F3EB] px-3 py-2.5 text-xs"
+                          className="rounded-[14px] bg-[var(--tg-surface)] px-3.5 py-2.5 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#11241E]">
-                              <span className="font-mono text-[#164435]">
+                            <span className="font-bold text-[var(--tg-ink)]">
+                              <span className="font-mono text-[var(--tg-primary)]">
                                 {ind.id}
                               </span>{" "}
                               · {ind.teks}
                             </span>
-                            <span className="shrink-0 font-mono font-extrabold text-[#11241E]">
+                            <span className="shrink-0 font-mono font-extrabold text-[var(--tg-ink)]">
                               {ind.skor !== null ? ind.skor : "belum dinilai"}
                             </span>
                           </div>
                           {ind.skor !== null && (
-                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#164435]/15">
-                              <div
-                                className="h-full rounded-full bg-[#164435]"
-                                style={{ width: `${ind.skor}%` }}
+                            <div className="mt-2">
+                              <JalurProgres
+                                persen={ind.skor}
+                                tipis
+                                label={`Skor ${ind.id} ${ind.skor}%`}
                               />
                             </div>
                           )}
@@ -184,74 +193,68 @@ export default function HalamanProgresDanRapor() {
                   </div>
                 ))}
               </div>
-            </section>
+            </UbinBento>
           ))}
         </div>
 
         {/* Riwayat Ronde Terbaru */}
-        <section className="rounded-[24px] bg-[#F6F3EB] p-6">
-          <h2 className="text-lg font-extrabold text-[#11241E]">
-            Riwayat Ronde Terbaru
-          </h2>
+        <UbinBento judul="Riwayat Ronde Terbaru">
           {data.riwayatRonde.length === 0 ? (
-            <div className="mt-4 rounded-2xl bg-[#EFECE3] p-6 text-center">
-              <p className="text-sm font-bold text-[#11241E]">
+            <div className="tg-inset p-6 text-center">
+              <p className="font-display text-base font-bold text-[var(--tg-ink)]">
                 Belum ada riwayat ronde latihan.
               </p>
-              <p className="mt-1 text-xs text-[#42544D]">
+              <p className="mt-1 text-xs text-[var(--tg-ink-2)]">
                 Mulai ronde pertamamu dari Daftar Materi supaya riwayat dan rapor
                 mulai terisi.
               </p>
-              <Link
-                href="/materi"
-                className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#164435] px-5 text-xs font-extrabold text-[#F6F3EB]"
-              >
+              <Link href="/materi" className="tg-btn tg-btn--primary mt-4">
                 Pilih Materi Sekarang
               </Link>
             </div>
           ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-xs">
+            <div className="overflow-x-auto">
+              <table className="tg-table min-w-[560px]">
                 <thead>
-                  <tr className="border-b border-[#DDD7C7] text-[11px] uppercase text-[#42544D]">
-                    <th className="py-2 pr-3">Operasi</th>
-                    <th className="py-2 pr-3">Level</th>
-                    <th className="py-2 pr-3">Konteks Kasus</th>
-                    <th className="py-2 pr-3">Status</th>
-                    <th className="py-2 text-right">Aksi</th>
+                  <tr>
+                    <th>Operasi</th>
+                    <th>Level</th>
+                    <th>Konteks Kasus</th>
+                    <th>Status</th>
+                    <th className="text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.riwayatRonde.map((r) => (
-                    <tr key={r.id} className="border-b border-[#EFECE3]">
-                      <td className="py-3 pr-3 font-mono font-bold text-[#11241E]">
+                    <tr key={r.id}>
+                      <td className="font-mono font-bold text-[var(--tg-ink)]">
                         {r.operasiNama}
                       </td>
-                      <td className="py-3 pr-3 font-mono">L{r.level}</td>
-                      <td className="py-3 pr-3 text-[#42544D]">
+                      <td className="font-mono">L{r.level}</td>
+                      <td>
                         {r.konteks} ({r.tagKasus})
                       </td>
-                      <td className="py-3 pr-3">
-                        <span
-                          className={`rounded-md px-2 py-0.5 font-bold capitalize ${
+                      <td>
+                        <KepingStatus
+                          nada={
                             r.status === "bersih"
-                              ? "bg-[#CBEAD5] text-[#11241E]"
+                              ? "good"
                               : r.status === "berjalan"
-                                ? "bg-[#F6D34B] text-[#11241E]"
-                                : "bg-[#E7E2D4] text-[#42544D]"
-                          }`}
+                                ? "warn"
+                                : "default"
+                          }
                         >
-                          {r.status}
-                        </span>
+                          <span className="capitalize">{r.status}</span>
+                        </KepingStatus>
                       </td>
-                      <td className="py-3 text-right">
+                      <td className="text-right">
                         <Link
                           href={
                             r.status === "berjalan" || r.status === "ditinggalkan"
                               ? `/ronde/${r.id}`
                               : `/ronde/${r.id}/ringkasan`
                           }
-                          className="font-bold text-[#164435] underline"
+                          className="tg-btn tg-btn--soft tg-btn--sm"
                         >
                           {r.status === "berjalan" || r.status === "ditinggalkan"
                             ? "Lanjutkan"
@@ -264,7 +267,7 @@ export default function HalamanProgresDanRapor() {
               </table>
             </div>
           )}
-        </section>
+        </UbinBento>
       </div>
     </KerangkaAplikasi>
   );

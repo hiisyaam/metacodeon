@@ -3,6 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 
 interface PohonKelompok {
   id: string;
@@ -105,69 +110,76 @@ export default function HalamanKontenAdmin() {
       subLabelPengguna="Pengelola Sistem"
     >
       <div className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3 px-1">
-          <div>
-            <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-              Pohon Konten & Bank Soal Evaluasi
-            </h1>
-            <p className="mt-0.5 text-sm text-[#CBEAD5]">
-              Kelola 40 butir soal evaluasi (PG, Uraian, Praktik Java) serta peta 5 kelompok materi dan 17 topik.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setTabAktif("bank_soal")}
-              className={`min-h-[42px] rounded-xl px-4 text-xs font-extrabold transition-colors ${
-                tabAktif === "bank_soal"
-                  ? "bg-[#F6D34B] text-[#11241E]"
-                  : "bg-[#F6F3EB]/15 text-[#F6F3EB] hover:bg-[#F6F3EB]/25"
-              }`}
-            >
-              Bank Soal ({bankSoal.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setTabAktif("pohon_materi")}
-              className={`min-h-[42px] rounded-xl px-4 text-xs font-extrabold transition-colors ${
-                tabAktif === "pohon_materi"
-                  ? "bg-[#F6D34B] text-[#11241E]"
-                  : "bg-[#F6F3EB]/15 text-[#F6F3EB] hover:bg-[#F6F3EB]/25"
-              }`}
-            >
-              Pohon Materi & Operasi
-            </button>
-          </div>
-        </div>
+        <KepalaHalaman
+          judul="Pohon Konten & Bank Soal"
+          subjudul="Kelola 40 butir soal evaluasi (PG, Uraian, Praktik Java) serta peta 5 kelompok materi dan 17 topik."
+          aksi={
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setTabAktif("bank_soal")}
+                className={`tg-btn tg-btn--sm ${
+                  tabAktif === "bank_soal" ? "tg-btn--accent" : "tg-btn--ghost"
+                }`}
+              >
+                Bank Soal ({bankSoal.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setTabAktif("pohon_materi")}
+                className={`tg-btn tg-btn--sm ${
+                  tabAktif === "pohon_materi" ? "tg-btn--accent" : "tg-btn--ghost"
+                }`}
+              >
+                Pohon Materi &amp; Operasi
+              </button>
+            </div>
+          }
+        />
 
         {memuat ? (
-          <div className="flex min-h-[50vh] items-center justify-center rounded-[28px] bg-[#F6F3EB]">
-            <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
+          <div className="tg-tile flex min-h-[50vh] items-center justify-center">
+            <Loader2 className="h-7 w-7 animate-spin text-[var(--tg-primary)]" aria-hidden="true" />
           </div>
         ) : tabAktif === "bank_soal" ? (
           <div className="space-y-4">
-            {/* Ringkasan Bank Soal */}
-            <div className="grid gap-3 sm:grid-cols-4">
-              <div className="rounded-[20px] bg-[#F6F3EB] p-4">
-                <p className="text-xs font-bold text-[#42544D]">Total Soal Tersimpan</p>
-                <p className="mt-1 text-2xl font-extrabold text-[#11241E]">{bankSoal.length} Butir</p>
-              </div>
-              <div className="rounded-[20px] bg-[#F6F3EB] p-4">
-                <p className="text-xs font-bold text-[#42544D]">Pilihan Ganda</p>
-                <p className="mt-1 text-2xl font-extrabold text-[#11241E]">{jumlahPg} Butir</p>
-              </div>
-              <div className="rounded-[20px] bg-[#F6F3EB] p-4">
-                <p className="text-xs font-bold text-[#42544D]">Uraian Interaktif</p>
-                <p className="mt-1 text-2xl font-extrabold text-[#11241E]">{jumlahUraian} Butir</p>
-              </div>
-              <div className="rounded-[20px] bg-[#CBEAD5] p-4">
-                <p className="text-xs font-bold text-[#164435]">Praktik Kode Java</p>
-                <p className="mt-1 text-2xl font-extrabold text-[#11241E]">{jumlahKinerja} Butir</p>
-              </div>
+            {/* Bento KPI Tangram: 1 butter hero + 2 bone + 1 mint */}
+            <div className="tg-bento">
+              <UbinBento nada="butter" className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <span className="tg-caps">Total Soal Tersimpan</span>
+                <p className="tg-num text-5xl">{bankSoal.length}</p>
+                <span className="text-xs font-semibold text-[#2D443C]">
+                  Butir aktif di Supabase
+                </span>
+              </UbinBento>
+
+              <UbinBento className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <span className="tg-caps">Pilihan Ganda</span>
+                <p className="tg-num text-5xl text-[var(--tg-ink)]">{jumlahPg}</p>
+                <span className="text-xs text-[var(--tg-ink-2)]">
+                  Skor 0 atau 5 (total 100)
+                </span>
+              </UbinBento>
+
+              <UbinBento className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <span className="tg-caps">Uraian Interaktif</span>
+                <p className="tg-num text-5xl text-[var(--tg-ink)]">{jumlahUraian}</p>
+                <span className="text-xs text-[var(--tg-ink-2)]">
+                  Skor 1 sampai 5 (total 50)
+                </span>
+              </UbinBento>
+
+              <UbinBento nada="mint" className="col-span-12 sm:col-span-6 lg:col-span-3">
+                <span className="tg-caps">Praktik Kode Java</span>
+                <p className="tg-num text-5xl">{jumlahKinerja}</p>
+                <span className="text-xs font-semibold text-[#2D443C]">
+                  Uji otomatis di sandbox Java
+                </span>
+              </UbinBento>
             </div>
 
-            {/* Filter & Daftar 40 Soal */}
-            <section className="rounded-[24px] bg-[#F6F3EB] p-5 space-y-4">
+            {/* Filter Pil & Tabel Tangram */}
+            <UbinBento>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
                   {[
@@ -180,10 +192,8 @@ export default function HalamanKontenAdmin() {
                       key={k.id}
                       type="button"
                       onClick={() => setFilterKategori(k.id)}
-                      className={`min-h-[36px] rounded-xl px-3 text-xs font-bold ${
-                        filterKategori === k.id
-                          ? "bg-[#164435] text-[#F6F3EB]"
-                          : "bg-[#EFECE3] text-[#11241E]"
+                      className={`tg-btn tg-btn--sm ${
+                        filterKategori === k.id ? "tg-btn--primary" : "tg-btn--soft"
                       }`}
                     >
                       {k.label}
@@ -198,10 +208,8 @@ export default function HalamanKontenAdmin() {
                         key={m}
                         type="button"
                         onClick={() => setFilterMateri(m)}
-                        className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold ${
-                          filterMateri === m
-                            ? "bg-[#CBEAD5] text-[#11241E]"
-                            : "bg-[#EFECE3] text-[#42544D]"
+                        className={`tg-btn tg-btn--sm ${
+                          filterMateri === m ? "tg-btn--ink" : "tg-btn--soft"
                         }`}
                       >
                         {m}
@@ -212,63 +220,61 @@ export default function HalamanKontenAdmin() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="tg-table min-w-[700px]">
                   <thead>
-                    <tr className="border-b border-[#DDD7C7] text-[11px] uppercase tracking-wider text-[#42544D]">
-                      <th className="py-2.5 pr-3">Kode</th>
-                      <th className="py-2.5 pr-3">Materi & Topik</th>
-                      <th className="py-2.5 pr-3">Judul Butir Soal</th>
-                      <th className="py-2.5 pr-3">Indikator</th>
-                      <th className="py-2.5 pr-3">Level</th>
-                      <th className="py-2.5 pr-3">Pengerjaan</th>
-                      <th className="py-2.5 text-right">Status</th>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Materi &amp; Topik</th>
+                      <th>Judul Butir Soal</th>
+                      <th>Indikator</th>
+                      <th>Level</th>
+                      <th>Pengerjaan</th>
+                      <th className="text-right">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E2D4]">
+                  <tbody>
                     {soalTersaring.map((s) => (
-                      <tr key={s.kode} className="align-middle">
-                        <td className="py-3 pr-3 font-mono font-extrabold text-[#164435]">
+                      <tr key={s.kode}>
+                        <td className="font-mono font-extrabold text-[var(--tg-ink)]">
                           {s.kode}
                         </td>
-                        <td className="py-3 pr-3">
-                          <p className="font-bold text-[#11241E]">{s.kelompok_materi}</p>
-                          <p className="text-[11px] text-[#42544D]">{s.topik}</p>
+                        <td>
+                          <p className="font-bold text-[var(--tg-ink)]">{s.kelompok_materi}</p>
+                          <p className="text-xs text-[var(--tg-ink-3)]">{s.topik}</p>
                         </td>
-                        <td className="py-3 pr-3">
-                          <p className="font-semibold text-[#11241E]">{s.judul}</p>
-                          <p className="text-[11px] text-[#42544D]">
+                        <td>
+                          <p className="font-semibold text-[var(--tg-ink)]">{s.judul}</p>
+                          <p className="text-xs text-[var(--tg-ink-3)]">
                             {s.bentuk_interaksi.replace(/_/g, " ")} · maks {s.skor_maks} poin
                           </p>
                         </td>
-                        <td className="py-3 pr-3">
-                          <span className="rounded-md bg-[#CBEAD5] px-2 py-0.5 font-mono text-[11px] font-bold text-[#11241E]">
-                            {(s.indikator || []).join(", ")}
-                          </span>
+                        <td>
+                          <KepingStatus nada="good">
+                            <span className="font-mono">{(s.indikator || []).join(", ")}</span>
+                          </KepingStatus>
                         </td>
-                        <td className="py-3 pr-3 font-mono font-bold text-[#11241E]">
+                        <td className="font-mono font-bold text-[var(--tg-ink)]">
                           {s.level_taksonomi}
                         </td>
-                        <td className="py-3 pr-3 text-[#42544D]">
+                        <td>
                           {s.jumlahPengerjaan}x
                           {s.rataSkor !== null ? ` · rata ${s.rataSkor}/5` : ""}
                         </td>
-                        <td className="py-3 text-right">
+                        <td className="text-right">
                           <button
                             type="button"
                             disabled={sedangUbah === s.kode}
                             onClick={() => ubahStatusAktifSoal(s.kode, !s.aktif)}
-                            className={`inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold ${
-                              s.aktif
-                                ? "bg-[#CBEAD5] text-[#11241E]"
-                                : "bg-[#E7E2D4] text-[#42544D]"
+                            className={`tg-btn tg-btn--sm ${
+                              s.aktif ? "tg-btn--primary" : "tg-btn--soft"
                             }`}
                           >
                             {s.aktif ? (
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#164435]" />
+                              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                             ) : (
-                              <XCircle className="h-3.5 w-3.5" />
+                              <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
-                            {s.aktif ? "Aktif" : "Nonaktif"}
+                            <span>{s.aktif ? "Aktif" : "Nonaktif"}</span>
                           </button>
                         </td>
                       </tr>
@@ -276,57 +282,45 @@ export default function HalamanKontenAdmin() {
                   </tbody>
                 </table>
               </div>
-            </section>
+            </UbinBento>
           </div>
         ) : (
           <div className="space-y-4">
             {pohon.map((klp) => (
-              <section key={klp.id} className="rounded-[24px] bg-[#F6F3EB] p-6">
-                <h2 className="text-lg font-extrabold text-[#11241E]">
-                  {klp.nama} ({klp.kode})
-                </h2>
-                <div className="mt-4 space-y-3">
+              <UbinBento key={klp.id} judul={`${klp.nama} (${klp.kode})`}>
+                <div className="space-y-3">
                   {klp.topik.map((t) => (
-                    <div
-                      key={t.id}
-                      className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4"
-                    >
+                    <div key={t.id} className="tg-inset space-y-3 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-sm font-extrabold text-[#11241E]">
+                        <h3 className="font-display text-base font-bold text-[var(--tg-ink)]">
                           {t.nama}{" "}
-                          <span className="font-mono text-xs text-[#42544D]">
+                          <span className="font-mono text-xs text-[var(--tg-ink-3)]">
                             ({t.kode})
                           </span>
                         </h3>
-                        <span className="rounded-lg bg-[#F6F3EB] px-2.5 py-1 text-[11px] font-bold text-[#164435]">
+                        <KepingStatus>
                           Mode: {t.mode_level} · {t.operasi.length} operasi
-                        </span>
+                        </KepingStatus>
                       </div>
 
                       {t.operasi.length > 0 && (
-                        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                        <ul className="grid gap-2 sm:grid-cols-2">
                           {t.operasi.map((op) => (
                             <li
                               key={op.id}
-                              className="flex items-center justify-between rounded-xl bg-[#F6F3EB] px-3 py-2 text-xs"
+                              className="flex items-center justify-between rounded-[14px] bg-[var(--tg-surface)] px-3.5 py-2.5 text-xs"
                             >
                               <div>
-                                <p className="font-mono font-bold text-[#11241E]">
+                                <p className="font-mono font-bold text-[var(--tg-ink)]">
                                   {op.nama}
                                 </p>
-                                <p className="text-[11px] text-[#42544D]">
+                                <p className="text-[11px] text-[var(--tg-ink-3)]">
                                   {op.jumlahVarian} varian aktif
                                 </p>
                               </div>
-                              <span
-                                className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                                  op.siapMain
-                                    ? "bg-[#CBEAD5] text-[#11241E]"
-                                    : "bg-[#E7E2D4] text-[#42544D]"
-                                }`}
-                              >
+                              <KepingStatus nada={op.siapMain ? "good" : "default"}>
                                 {op.siapMain ? "Siap Latih" : "Antrean Konten"}
-                              </span>
+                              </KepingStatus>
                             </li>
                           ))}
                         </ul>
@@ -334,7 +328,7 @@ export default function HalamanKontenAdmin() {
                     </div>
                   ))}
                 </div>
-              </section>
+              </UbinBento>
             ))}
           </div>
         )}
