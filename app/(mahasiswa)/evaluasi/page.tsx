@@ -15,6 +15,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 import type {
   CatatanJawabanTersimpan,
   SoalEvaluasiPublik,
@@ -324,65 +329,60 @@ export default function HalamanBankSoalEvaluasi() {
       }
     >
       <div className="space-y-4">
-        {/* Header */}
-        <div className="px-1">
-          <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-            Bank 40 Soal Latihan & Uji Pemahaman
-          </h1>
-          <p className="mt-1 text-sm text-[#CBEAD5]">
-            Latihan bertahap mencakup 20 Pilihan Ganda, 10 Uraian Interaktif, dan 10 Praktik Kode Java di semua 5 kelompok struktur data.
-          </p>
-        </div>
+        <KepalaHalaman
+          judul="Bank 40 Soal Latihan & Uji Pemahaman"
+          subjudul="Latihan bertahap mencakup 20 Pilihan Ganda, 10 Uraian Interaktif, dan 10 Praktik Kode Java di semua 5 kelompok struktur data."
+        />
 
-        {/* Kartu Ringkasan Skor */}
+        {/* Kartu Ringkasan Skor (Tangram Bento: 2 Bone + 1 Butter Hero) */}
         {ringkasan && (
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-[20px] bg-[#F6F3EB] p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#42544D]">
+          <div className="tg-bento">
+            <UbinBento className="col-span-12 sm:col-span-4">
+              <span className="tg-caps">
                 Pilihan Ganda ({ringkasan.pilihanGanda.terjawab}/{ringkasan.pilihanGanda.total})
-              </p>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-[#11241E]">
+              </span>
+              <div className="flex items-baseline justify-between">
+                <span className="tg-num text-5xl text-[var(--tg-ink)]">
                   {ringkasan.pilihanGanda.nilaiAkhir}
                 </span>
-                <span className="font-mono text-xs font-semibold text-[#42544D]">
+                <span className="font-mono text-xs font-semibold text-[var(--tg-ink-3)]">
                   {ringkasan.pilihanGanda.skorMentah} / {ringkasan.pilihanGanda.skorMaks} poin
                 </span>
               </div>
-            </div>
+            </UbinBento>
 
-            <div className="rounded-[20px] bg-[#F6F3EB] p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#42544D]">
+            <UbinBento className="col-span-12 sm:col-span-4">
+              <span className="tg-caps">
                 Uraian Interaktif ({ringkasan.uraian.terjawab}/{ringkasan.uraian.total})
-              </p>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold text-[#11241E]">
+              </span>
+              <div className="flex items-baseline justify-between">
+                <span className="tg-num text-5xl text-[var(--tg-ink)]">
                   {ringkasan.uraian.nilaiAkhir}
                 </span>
-                <span className="font-mono text-xs font-semibold text-[#42544D]">
+                <span className="font-mono text-xs font-semibold text-[var(--tg-ink-3)]">
                   {ringkasan.uraian.skorMentah} / {ringkasan.uraian.skorMaks} poin
                 </span>
               </div>
-            </div>
+            </UbinBento>
 
-            <div className="rounded-[20px] bg-[#F6D34B] p-4 text-[#11241E]">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#2B433A]">
+            <UbinBento nada="butter" className="col-span-12 sm:col-span-4">
+              <span className="tg-caps">
                 Praktik Kode Java ({ringkasan.kinerja.terjawab}/{ringkasan.kinerja.total})
-              </p>
-              <div className="mt-1.5 flex items-baseline justify-between">
-                <span className="text-3xl font-extrabold">
+              </span>
+              <div className="flex items-baseline justify-between">
+                <span className="tg-num text-5xl">
                   {ringkasan.kinerja.nilaiAkhir}
                 </span>
-                <span className="font-mono text-xs font-semibold text-[#2B433A]">
+                <span className="font-mono text-xs font-semibold text-[#2D443C]">
                   {ringkasan.kinerja.skorMentah} / {ringkasan.kinerja.skorMaks} poin
                 </span>
               </div>
-            </div>
+            </UbinBento>
           </div>
         )}
 
-        {/* Filter Kategori & Materi */}
-        <div className="rounded-[22px] bg-[#F6F3EB] p-4 space-y-3">
+        {/* Filter Pil Kategori & Materi */}
+        <UbinBento className="p-4">
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -396,10 +396,8 @@ export default function HalamanBankSoalEvaluasi() {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilterKategori(tab.id)}
-                className={`min-h-[40px] rounded-xl px-3.5 text-xs font-bold transition-colors ${
-                  filterKategori === tab.id
-                    ? "bg-[#164435] text-[#F6F3EB]"
-                    : "bg-[#EFECE3] text-[#11241E] hover:bg-[#E5DFCF]"
+                className={`tg-btn tg-btn--sm ${
+                  filterKategori === tab.id ? "tg-btn--primary" : "tg-btn--soft"
                 }`}
               >
                 {tab.label}
@@ -408,40 +406,39 @@ export default function HalamanBankSoalEvaluasi() {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-bold text-[#42544D]">Materi:</span>
+            <span className="tg-caps mr-1">Materi:</span>
             {DAFTAR_MATERI.map((mat) => (
               <button
                 key={mat}
                 type="button"
                 onClick={() => setFilterMateri(mat)}
-                className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold transition-colors ${
-                  filterMateri === mat
-                    ? "bg-[#CBEAD5] text-[#11241E] ring-1 ring-[#164435]/30"
-                    : "bg-[#EFECE3] text-[#42544D] hover:bg-[#E5DFCF]"
+                className={`tg-btn tg-btn--sm ${
+                  filterMateri === mat ? "tg-btn--ink" : "tg-btn--soft"
                 }`}
               >
                 {mat}
               </button>
             ))}
           </div>
-        </div>
+        </UbinBento>
 
         {memuat ? (
-          <div className="flex min-h-[45vh] items-center justify-center rounded-[24px] bg-[#F6F3EB]">
-            <Loader2 className="h-7 w-7 animate-spin text-[#164435]" aria-hidden="true" />
-          </div>
+          <UbinBento className="flex min-h-[45vh] items-center justify-center">
+            <Loader2
+              className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
+              aria-hidden="true"
+            />
+          </UbinBento>
         ) : !soalAktif ? (
-          <div className="rounded-[24px] bg-[#F6F3EB] p-8 text-center text-sm text-[#42544D]">
+          <UbinBento className="p-8 text-center text-sm text-[var(--tg-ink-muted)]">
             Tidak ada soal yang cocok dengan filter ini.
-          </div>
+          </UbinBento>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-12">
+          <div className="tg-bento">
             {/* Daftar Soal Kiri */}
-            <aside className="rounded-[24px] bg-[#F6F3EB] p-4 lg:col-span-4 lg:max-h-[78vh] lg:overflow-y-auto">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#42544D]">
-                Daftar Soal ({soalTersaring.length})
-              </p>
-              <ul className="space-y-1.5">
+            <aside className="tg-tile lg:col-span-4 lg:max-h-[78vh] lg:overflow-y-auto">
+              <p className="tg-caps">Daftar Soal ({soalTersaring.length})</p>
+              <ul className="space-y-2">
                 {soalTersaring.map((s) => {
                   const aktif = s.kode === soalAktif.kode;
                   const catatan = petaJawaban[s.kode];
@@ -450,10 +447,10 @@ export default function HalamanBankSoalEvaluasi() {
                       <button
                         type="button"
                         onClick={() => setKodeAktif(s.kode)}
-                        className={`flex w-full items-start justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                        className={`flex w-full items-start justify-between gap-2.5 rounded-[18px] px-3.5 py-3 text-left transition-colors ${
                           aktif
-                            ? "bg-[#164435] text-[#F6F3EB]"
-                            : "bg-[#EFECE3] text-[#11241E] hover:bg-[#E5DFCF]"
+                            ? "bg-[var(--tg-primary)] text-[var(--tg-on-primary)]"
+                            : "bg-[var(--tg-inset)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                         }`}
                       >
                         <div className="min-w-0 flex-1">
@@ -462,43 +459,45 @@ export default function HalamanBankSoalEvaluasi() {
                               {s.kode}
                             </span>
                             <span
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 aktif
-                                  ? "bg-[#F6F3EB]/15 text-[#F6F3EB]"
-                                  : "bg-[#F6F3EB] text-[#42544D]"
+                                  ? "bg-white/15 text-[var(--tg-on-primary)]"
+                                  : "bg-[var(--tg-surface)] text-[var(--tg-ink-muted)]"
                               }`}
                             >
                               {s.kelompokMateri}
                             </span>
                             <span
-                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                              className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
                                 aktif
-                                  ? "bg-[#F6D34B] text-[#11241E]"
-                                  : "bg-[#CBEAD5] text-[#11241E]"
+                                  ? "bg-[var(--tg-accent)] text-[var(--tg-on-accent)]"
+                                  : "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
                               }`}
                             >
                               {s.indikator.join(",")}
                             </span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs font-semibold leading-snug">
+                          <p className="mt-1.5 line-clamp-2 text-xs font-semibold leading-snug">
                             {s.judul}
                           </p>
                         </div>
 
                         {catatan ? (
                           <span
-                            className={`shrink-0 rounded-lg px-2 py-1 font-mono text-[11px] font-extrabold ${
+                            className={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[11px] font-extrabold ${
                               catatan.lulus
-                                ? "bg-[#CBEAD5] text-[#11241E]"
-                                : "bg-[#F6D34B] text-[#11241E]"
+                                ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+                                : "bg-[var(--tg-accent)] text-[var(--tg-on-accent)]"
                             }`}
                           >
                             {catatan.skor}/{s.skorMaks}
                           </span>
                         ) : (
                           <span
-                            className={`shrink-0 rounded-lg px-2 py-1 text-[10px] font-semibold ${
-                              aktif ? "text-[#CBEAD5]" : "text-[#42544D]"
+                            className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
+                              aktif
+                                ? "bg-white/15 text-[var(--tg-on-primary)]"
+                                : "text-[var(--tg-ink-muted)]"
                             }`}
                           >
                             Baru
@@ -512,41 +511,39 @@ export default function HalamanBankSoalEvaluasi() {
             </aside>
 
             {/* Area Pengerjaan Soal Kanan */}
-            <section className="rounded-[24px] bg-[#F6F3EB] p-5 sm:p-6 lg:col-span-8 space-y-5">
+            <section className="tg-tile lg:col-span-8">
               {/* Identitas Soal */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDD7C7] pb-4">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-lg bg-[#164435] px-2.5 py-1 font-mono text-xs font-extrabold text-[#F6F3EB]">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <KepingStatus nada="primary" className="font-mono">
                       {soalAktif.kode}
-                    </span>
-                    <span className="rounded-lg bg-[#EFECE3] px-2.5 py-1 text-xs font-bold text-[#11241E]">
-                      {labelKategori(soalAktif.kategori)}
-                    </span>
-                    <span className="rounded-lg bg-[#CBEAD5] px-2.5 py-1 text-xs font-bold text-[#11241E]">
+                    </KepingStatus>
+                    <KepingStatus>{labelKategori(soalAktif.kategori)}</KepingStatus>
+                    <KepingStatus nada="good">
                       {soalAktif.kelompokMateri} · {soalAktif.topik}
-                    </span>
-                    <span className="rounded-lg bg-[#F6D34B] px-2 py-1 font-mono text-xs font-extrabold text-[#11241E]">
+                    </KepingStatus>
+                    <KepingStatus nada="warn" className="font-mono">
                       {soalAktif.indikator.join(" & ")} · {soalAktif.levelTaksonomi}
-                    </span>
+                    </KepingStatus>
                   </div>
-                  <h2 className="mt-2.5 text-lg font-extrabold text-[#11241E] sm:text-xl">
+                  <h2 className="mt-3 font-display text-xl font-extrabold tracking-tight text-[var(--tg-ink)] sm:text-2xl">
                     {soalAktif.judul}
                   </h2>
                 </div>
-                <span className="rounded-xl bg-[#EFECE3] px-3 py-1.5 font-mono text-xs font-bold text-[#11241E]">
+                <KepingStatus className="font-mono">
                   Maks {soalAktif.skorMaks} poin
-                </span>
+                </KepingStatus>
               </div>
 
               {/* Narasi Pertanyaan */}
-              <p className="text-sm leading-relaxed text-[#11241E]">
+              <p className="text-sm leading-relaxed text-[var(--tg-ink)]">
                 {soalAktif.narasi}
               </p>
 
               {/* Kotak Kode / Visual Pendukung */}
               {soalAktif.pendukung && (
-                <pre className="overflow-x-auto rounded-2xl bg-[#11241E] p-4 font-mono text-xs leading-relaxed text-[#F6F3EB]">
+                <pre className="overflow-x-auto rounded-[18px] bg-[#0F241D] p-4 font-mono text-xs leading-relaxed text-[#F5F1E8]">
                   <code>{soalAktif.pendukung}</code>
                 </pre>
               )}
@@ -563,22 +560,22 @@ export default function HalamanBankSoalEvaluasi() {
                         role="radio"
                         aria-checked={terpilih}
                         onClick={() => setPilihanPg(o.huruf)}
-                        className={`flex min-h-[48px] w-full items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors ${
+                        className={`flex min-h-[50px] w-full items-start gap-3 rounded-[18px] p-3.5 text-left transition-colors ${
                           terpilih
-                            ? "border-[#164435] bg-[#CBEAD5]/60 text-[#11241E]"
-                            : "border-[#DDD7C7] bg-[#EFECE3] text-[#11241E] hover:bg-[#E7E2D4]"
+                            ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+                            : "bg-[var(--tg-inset)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                         }`}
                       >
                         <span
-                          className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
+                          className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-extrabold ${
                             terpilih
-                              ? "bg-[#164435] text-[#F6F3EB]"
-                              : "bg-[#F6F3EB] text-[#11241E]"
+                              ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
+                              : "bg-[var(--tg-surface)] text-[var(--tg-ink)]"
                           }`}
                         >
                           {o.huruf}
                         </span>
-                        <span className="text-sm leading-snug">{o.teks}</span>
+                        <span className="pt-0.5 text-sm leading-snug">{o.teks}</span>
                       </button>
                     );
                   })}
@@ -591,13 +588,13 @@ export default function HalamanBankSoalEvaluasi() {
                   soalAktif.bentukInteraksi === "susun_pseudocode") &&
                 soalAktif.daftarKartu && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#164435]">
+                    <div className="tg-inset">
+                      <p className="tg-caps text-[var(--tg-ink)]">
                         Urutan Jawabanmu ({urutanKartu.length} / {soalAktif.jumlahLangkahBenar || 0} kartu)
                       </p>
                       {urutanKartu.length === 0 ? (
-                        <p className="mt-2 text-xs text-[#42544D]">
-                          Klik tombol &quot;Pilih&quot; pada kartu di bawah untuk menyusun langkah dari pertama sampai terakhir.
+                        <p className="mt-2 text-xs text-[var(--tg-ink-muted)]">
+                          Klik tombol &quot;+ Susun&quot; pada kartu di bawah untuk menyusun langkah dari pertama sampai terakhir.
                         </p>
                       ) : (
                         <ol className="mt-3 space-y-2">
@@ -606,16 +603,16 @@ export default function HalamanBankSoalEvaluasi() {
                             return (
                               <li
                                 key={id}
-                                className="flex items-center justify-between gap-2 rounded-xl bg-[#F6F3EB] px-3 py-2 text-xs"
+                                className="flex items-center justify-between gap-2 rounded-[16px] bg-[var(--tg-surface)] px-3.5 py-2.5 text-xs"
                               >
-                                <div className="flex items-start gap-2 min-w-0">
-                                  <span className="rounded bg-[#164435] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#F6F3EB]">
+                                <div className="flex min-w-0 items-start gap-2">
+                                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--tg-primary)] font-mono text-[11px] font-bold text-[var(--tg-on-primary)]">
                                     {idx + 1}
                                   </span>
-                                  <span className="font-mono font-bold text-[#164435]">
+                                  <span className="pt-0.5 font-mono font-bold text-[var(--tg-ink)]">
                                     [{id}]
                                   </span>
-                                  <span className="font-mono text-[#11241E]">
+                                  <span className="pt-0.5 font-mono text-[var(--tg-ink)]">
                                     {kartu?.teks}
                                   </span>
                                 </div>
@@ -625,7 +622,7 @@ export default function HalamanBankSoalEvaluasi() {
                                     aria-label={`Naikkan ${id}`}
                                     onClick={() => geserKartu(idx, -1)}
                                     disabled={idx === 0}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFECE3] text-[#11241E] disabled:opacity-40"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--tg-inset)] text-[var(--tg-ink)] disabled:opacity-40"
                                   >
                                     <ArrowUp className="h-3.5 w-3.5" />
                                   </button>
@@ -634,7 +631,7 @@ export default function HalamanBankSoalEvaluasi() {
                                     aria-label={`Turunkan ${id}`}
                                     onClick={() => geserKartu(idx, 1)}
                                     disabled={idx === urutanKartu.length - 1}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFECE3] text-[#11241E] disabled:opacity-40"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--tg-inset)] text-[var(--tg-ink)] disabled:opacity-40"
                                   >
                                     <ArrowDown className="h-3.5 w-3.5" />
                                   </button>
@@ -642,7 +639,7 @@ export default function HalamanBankSoalEvaluasi() {
                                     type="button"
                                     aria-label={`Hapus ${id}`}
                                     onClick={() => hapusKartuDariUrutan(id)}
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBE9E7] text-[#8E2A1E]"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </button>
@@ -655,7 +652,7 @@ export default function HalamanBankSoalEvaluasi() {
                     </div>
 
                     <div>
-                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#42544D]">
+                      <p className="tg-caps mb-2">
                         Bank Kartu Acak (Pilih untuk urutan atau tandai {soalAktif.jumlahPengecoh || 2} pengecoh)
                       </p>
                       <div className="space-y-2">
@@ -665,19 +662,19 @@ export default function HalamanBankSoalEvaluasi() {
                           return (
                             <div
                               key={k.id}
-                              className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                              className={`flex flex-wrap items-center justify-between gap-2 rounded-[18px] px-4 py-3 text-xs transition-colors ${
                                 diUrutan
-                                  ? "border-[#164435] bg-[#CBEAD5]/40"
+                                  ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
                                   : jadiPengecoh
-                                    ? "border-[#C4533C] bg-[#FBE9E7]/70"
-                                    : "border-[#DDD7C7] bg-[#EFECE3]"
+                                    ? "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
+                                    : "bg-[var(--tg-inset)] text-[var(--tg-ink)]"
                               }`}
                             >
-                              <div className="flex items-start gap-2 min-w-0 flex-1">
-                                <span className="font-mono font-extrabold text-[#164435]">
+                              <div className="flex min-w-0 flex-1 items-start gap-2">
+                                <span className="font-mono font-extrabold">
                                   [{k.id}]
                                 </span>
-                                <span className="font-mono text-[#11241E]">{k.teks}</span>
+                                <span className="font-mono">{k.teks}</span>
                               </div>
                               <div className="flex shrink-0 items-center gap-1.5">
                                 <button
@@ -687,10 +684,8 @@ export default function HalamanBankSoalEvaluasi() {
                                       ? hapusKartuDariUrutan(k.id)
                                       : tambahKartuKeUrutan(k.id)
                                   }
-                                  className={`min-h-[34px] rounded-lg px-2.5 text-[11px] font-bold ${
-                                    diUrutan
-                                      ? "bg-[#164435] text-[#F6F3EB]"
-                                      : "bg-[#F6F3EB] text-[#11241E] hover:bg-[#CBEAD5]"
+                                  className={`tg-btn tg-btn--sm ${
+                                    diUrutan ? "tg-btn--ink" : "tg-btn--surface"
                                   }`}
                                 >
                                   {diUrutan ? "Dipilih" : "+ Susun"}
@@ -698,13 +693,11 @@ export default function HalamanBankSoalEvaluasi() {
                                 <button
                                   type="button"
                                   onClick={() => ubahTandaPengecoh(k.id)}
-                                  className={`min-h-[34px] rounded-lg px-2.5 text-[11px] font-bold ${
-                                    jadiPengecoh
-                                      ? "bg-[#8E2A1E] text-[#F6F3EB]"
-                                      : "bg-[#F6F3EB] text-[#42544D] hover:bg-[#FBE9E7]"
+                                  className={`tg-btn tg-btn--sm ${
+                                    jadiPengecoh ? "tg-btn--ink" : "tg-btn--soft"
                                   }`}
                                 >
-                                  {jadiPengecoh ? "Pengecoh ✓" : "Tandai Pengecoh"}
+                                  {jadiPengecoh ? "Pengecoh" : "Tandai Pengecoh"}
                                 </button>
                               </div>
                             </div>
@@ -722,7 +715,7 @@ export default function HalamanBankSoalEvaluasi() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     {soalAktif.daftarSlot.map((sl) => (
                       <label key={sl.nomor} className="block space-y-1.5">
-                        <span className="text-xs font-bold text-[#11241E]">
+                        <span className="text-xs font-bold text-[var(--tg-ink)]">
                           {sl.label}
                         </span>
                         <input
@@ -735,7 +728,7 @@ export default function HalamanBankSoalEvaluasi() {
                             }))
                           }
                           placeholder={`Ketik ekspresi Java untuk [${sl.nomor}]`}
-                          className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E] focus:border-[#164435] focus:outline-none"
+                          className="tg-input-pill font-mono"
                         />
                       </label>
                     ))}
@@ -746,8 +739,8 @@ export default function HalamanBankSoalEvaluasi() {
               {soalAktif.kategori === "uraian" &&
                 soalAktif.bentukInteraksi === "prediksi_io" && (
                   <div className="space-y-3">
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Siapa pasien yang dipanggil pada langkah ke-3 (dequeue)?
                       </span>
                       <input
@@ -755,11 +748,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={pasienDipanggil}
                         onChange={(e) => setPasienDipanggil(e.target.value)}
                         placeholder="Contoh: Budi"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 text-sm text-[#11241E]"
+                        className="tg-input-pill"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Urutan lengkap sisa pasien dari depan ke belakang (pisahkan koma):
                       </span>
                       <input
@@ -767,11 +760,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={urutanAkhirUgd}
                         onChange={(e) => setUrutanAkhirUgd(e.target.value)}
                         placeholder="Contoh: Nama1, Nama2, Nama3, Nama4"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 text-sm text-[#11241E]"
+                        className="tg-input-pill"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Ringkasan komponen Input dan Output masalah ini:
                       </span>
                       <textarea
@@ -779,7 +772,7 @@ export default function HalamanBankSoalEvaluasi() {
                         value={catatanIO}
                         onChange={(e) => setCatatanIO(e.target.value)}
                         placeholder="Sebutkan apa input (antrean awal + operasi) dan output yang diharapkan..."
-                        className="w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] p-3 text-sm text-[#11241E]"
+                        className="w-full rounded-[18px] bg-[var(--tg-inset)] px-4 py-3 text-sm text-[var(--tg-ink)] placeholder:text-[var(--tg-ink-muted)]"
                       />
                     </label>
                   </div>
@@ -789,8 +782,8 @@ export default function HalamanBankSoalEvaluasi() {
               {soalAktif.kategori === "uraian" &&
                 soalAktif.bentukInteraksi === "jejak_output" && (
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Output sementara tepat setelah membaca &apos;)&apos;:
                       </span>
                       <input
@@ -798,11 +791,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={setelahKurungTutup}
                         onChange={(e) => setSetelahKurungTutup(e.target.value)}
                         placeholder="Contoh: AB+"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                        className="tg-input-pill font-mono"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Output sementara saat ketemu operator &apos;-&apos;:
                       </span>
                       <input
@@ -810,11 +803,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={saatKetemuMinus}
                         onChange={(e) => setSaatKetemuMinus(e.target.value)}
                         placeholder="Contoh: AB+C*"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                        className="tg-input-pill font-mono"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Isi stack tepat setelah membaca &apos;/&apos; (bawah ke atas):
                       </span>
                       <input
@@ -822,11 +815,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={stackSebelumAkhir}
                         onChange={(e) => setStackSebelumAkhir(e.target.value)}
                         placeholder="Contoh: -/"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                        className="tg-input-pill font-mono"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Hasil akhir ekspresi Postfix lengkap:
                       </span>
                       <input
@@ -834,7 +827,7 @@ export default function HalamanBankSoalEvaluasi() {
                         value={hasilPostfix}
                         onChange={(e) => setHasilPostfix(e.target.value)}
                         placeholder="Contoh: A B + C * D E / -"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                        className="tg-input-pill font-mono"
                       />
                     </label>
                   </div>
@@ -845,8 +838,8 @@ export default function HalamanBankSoalEvaluasi() {
                 soalAktif.bentukInteraksi === "perbaiki_error" && (
                   <div className="space-y-3">
                     <div className="grid gap-3 sm:grid-cols-2">
-                      <label className="block space-y-1">
-                        <span className="text-xs font-bold text-[#11241E]">
+                      <label className="block space-y-1.5">
+                        <span className="text-xs font-bold text-[var(--tg-ink)]">
                           Nomor baris error sintaks:
                         </span>
                         <input
@@ -854,11 +847,11 @@ export default function HalamanBankSoalEvaluasi() {
                           value={barisSintaks}
                           onChange={(e) => setBarisSintaks(e.target.value)}
                           placeholder="Contoh: 8"
-                          className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                          className="tg-input-pill font-mono"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-xs font-bold text-[#11241E]">
+                      <label className="block space-y-1.5">
+                        <span className="text-xs font-bold text-[var(--tg-ink)]">
                           Perbaikan baris sintaks tersebut:
                         </span>
                         <input
@@ -866,12 +859,12 @@ export default function HalamanBankSoalEvaluasi() {
                           value={perbaikanSintaks}
                           onChange={(e) => setPerbaikanSintaks(e.target.value)}
                           placeholder="Contoh: deg++;"
-                          className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                          className="tg-input-pill font-mono"
                         />
                       </label>
                     </div>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Baris tambahan untuk memperbaiki bug logika di addEdge():
                       </span>
                       <input
@@ -879,11 +872,11 @@ export default function HalamanBankSoalEvaluasi() {
                         value={perbaikanLogika}
                         onChange={(e) => setPerbaikanLogika(e.target.value)}
                         placeholder="Contoh: adj[v][u] = 1;"
-                        className="min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] px-3.5 font-mono text-sm text-[#11241E]"
+                        className="tg-input-pill font-mono"
                       />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-xs font-bold text-[#11241E]">
+                    <label className="block space-y-1.5">
+                      <span className="text-xs font-bold text-[var(--tg-ink)]">
                         Jelaskan singkat dampak bug logika itu pada getDegree(v):
                       </span>
                       <textarea
@@ -891,7 +884,7 @@ export default function HalamanBankSoalEvaluasi() {
                         value={penjelasanDampak}
                         onChange={(e) => setPenjelasanDampak(e.target.value)}
                         placeholder="Apa yang terjadi kalau sisi balik tidak ikut diisi?"
-                        className="w-full rounded-xl border border-[#CFC8B6] bg-[#FFFFFF] p-3 text-sm text-[#11241E]"
+                        className="w-full rounded-[18px] bg-[var(--tg-inset)] px-4 py-3 text-sm text-[var(--tg-ink)] placeholder:text-[var(--tg-ink-muted)]"
                       />
                     </label>
                   </div>
@@ -901,14 +894,14 @@ export default function HalamanBankSoalEvaluasi() {
               {soalAktif.kategori === "kinerja" && (
                 <div className="space-y-4">
                   {soalAktif.daftarKasusUji && (
-                    <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#164435]">
+                    <div className="tg-inset">
+                      <p className="tg-caps text-[var(--tg-ink)]">
                         Skenario Uji Otomatis ({soalAktif.daftarKasusUji.length} kasus)
                       </p>
-                      <ul className="mt-2 space-y-1.5 text-xs text-[#11241E]">
+                      <ul className="mt-2 space-y-1.5 text-xs text-[var(--tg-ink)]">
                         {soalAktif.daftarKasusUji.map((u) => (
                           <li key={u.nama} className="font-mono">
-                            <span className="font-bold text-[#164435]">{u.nama}:</span>{" "}
+                            <span className="font-bold">{u.nama}:</span>{" "}
                             {u.ringkasan}
                           </li>
                         ))}
@@ -917,18 +910,18 @@ export default function HalamanBankSoalEvaluasi() {
                   )}
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <label
                         htmlFor="editor-evaluasi-java"
-                        className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#11241E]"
+                        className="tg-caps flex items-center gap-1.5 text-[var(--tg-ink)]"
                       >
-                        <Code2 className="h-4 w-4 text-[#164435]" aria-hidden="true" />
+                        <Code2 className="h-4 w-4" aria-hidden="true" />
                         Editor Kode Java
                       </label>
                       <button
                         type="button"
                         onClick={() => setKodeJava(soalAktif.kodeAwal || "")}
-                        className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-[#EFECE3] px-2.5 text-xs font-bold text-[#42544D] hover:bg-[#E5DFCF]"
+                        className="tg-btn tg-btn--soft tg-btn--sm"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                         Reset Kerangka
@@ -954,14 +947,17 @@ export default function HalamanBankSoalEvaluasi() {
                           });
                         }
                       }}
-                      className="w-full rounded-2xl border border-[#164435]/30 bg-[#11241E] p-4 font-mono text-xs leading-relaxed text-[#F6F3EB] focus:border-[#F6D34B] focus:outline-none"
+                      className="w-full rounded-[18px] bg-[#0F241D] p-4 font-mono text-xs leading-relaxed text-[#F5F1E8]"
                     />
                   </div>
                 </div>
               )}
 
               {galatKirim && (
-                <div className="rounded-xl border border-[#C4533C] bg-[#FBE9E7] px-4 py-3 text-xs font-semibold text-[#8E2A1E]">
+                <div
+                  role="alert"
+                  className="rounded-[18px] bg-[var(--tg-bad)] px-4 py-3 text-xs font-bold text-[var(--tg-on-accent)]"
+                >
                   {galatKirim}
                 </div>
               )}
@@ -976,7 +972,7 @@ export default function HalamanBankSoalEvaluasi() {
                       indeksAktif > 0 &&
                       setKodeAktif(soalTersaring[indeksAktif - 1].kode)
                     }
-                    className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-3.5 text-xs font-bold text-[#11241E] disabled:opacity-40"
+                    className="tg-btn tg-btn--soft"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     Sebelumnya
@@ -990,7 +986,7 @@ export default function HalamanBankSoalEvaluasi() {
                       indeksAktif < soalTersaring.length - 1 &&
                       setKodeAktif(soalTersaring[indeksAktif + 1].kode)
                     }
-                    className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-3.5 text-xs font-bold text-[#11241E] disabled:opacity-40"
+                    className="tg-btn tg-btn--soft"
                   >
                     Berikutnya
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1001,7 +997,7 @@ export default function HalamanBankSoalEvaluasi() {
                   type="button"
                   onClick={kirimJawaban}
                   disabled={sedangKirim}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#164435] px-5 text-sm font-extrabold text-[#F6F3EB] transition-colors hover:bg-[#1D5643] disabled:opacity-60"
+                  className="tg-btn tg-btn--primary"
                 >
                   {sedangKirim ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -1019,31 +1015,31 @@ export default function HalamanBankSoalEvaluasi() {
               {/* Panel Hasil & Umpan Balik Otomatis */}
               {hasilTerbaru && (
                 <div
-                  className={`rounded-2xl border p-4 space-y-3 ${
+                  className={`space-y-3 rounded-[22px] p-5 ${
                     hasilTerbaru.lulus
-                      ? "border-[#164435]/40 bg-[#CBEAD5]/50"
-                      : "border-[#C4533C]/40 bg-[#FBE9E7]/70"
+                      ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+                      : "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {hasilTerbaru.lulus ? (
-                        <CheckCircle2 className="h-5 w-5 text-[#164435]" aria-hidden="true" />
+                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                       ) : (
-                        <XCircle className="h-5 w-5 text-[#8E2A1E]" aria-hidden="true" />
+                        <XCircle className="h-5 w-5" aria-hidden="true" />
                       )}
-                      <p className="text-sm font-extrabold text-[#11241E]">
+                      <p className="font-display text-base font-extrabold">
                         {hasilTerbaru.pesanUtama}
                       </p>
                     </div>
-                    <span className="rounded-lg bg-[#11241E] px-2.5 py-1 font-mono text-xs font-extrabold text-[#F6D34B]">
+                    <span className="rounded-full bg-[var(--tg-ink-fixed)] px-3 py-1 font-mono text-xs font-extrabold text-[var(--tg-accent)]">
                       Skor {hasilTerbaru.skor} / {hasilTerbaru.skorMaks}
                     </span>
                   </div>
 
                   {/* Error Sintaks Java */}
                   {hasilTerbaru.galatSintaks && hasilTerbaru.galatSintaks.length > 0 && (
-                    <ul className="space-y-1 rounded-xl bg-[#11241E] p-3 font-mono text-xs text-[#F6D34B]">
+                    <ul className="space-y-1 rounded-[16px] bg-[#0F241D] p-3.5 font-mono text-xs text-[#F5CF47]">
                       {hasilTerbaru.galatSintaks.map((g, idx) => (
                         <li key={idx}>
                           Baris {g.baris}: {g.pesan}
@@ -1058,28 +1054,28 @@ export default function HalamanBankSoalEvaluasi() {
                       {hasilTerbaru.hasilUji.map((u) => (
                         <div
                           key={u.nama}
-                          className="rounded-xl bg-[#F6F3EB] p-3 text-xs"
+                          className="rounded-[16px] bg-white/80 p-3.5 text-xs text-[var(--tg-ink-fixed)]"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#11241E]">{u.nama}</span>
+                            <span className="font-bold">{u.nama}</span>
                             <span
-                              className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
+                              className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${
                                 u.lulus
-                                  ? "bg-[#CBEAD5] text-[#11241E]"
-                                  : "bg-[#FBE9E7] text-[#8E2A1E]"
+                                  ? "bg-[var(--tg-good)] text-[var(--tg-ink-fixed)]"
+                                  : "bg-[var(--tg-bad)] text-[var(--tg-ink-fixed)]"
                               }`}
                             >
                               {u.lulus ? "LULUS" : "GAGAL"}
                             </span>
                           </div>
-                          <p className="mt-1 font-mono text-[11px] text-[#42544D]">
+                          <p className="mt-1 font-mono text-[11px] opacity-80">
                             Harapan: {u.harapan}
                           </p>
-                          <p className="font-mono text-[11px] text-[#11241E]">
+                          <p className="font-mono text-[11px]">
                             Aktual: {u.aktual}
                           </p>
                           {!u.lulus && (
-                            <p className="mt-1 text-[11px] font-semibold text-[#8E2A1E]">
+                            <p className="mt-1 text-[11px] font-bold">
                               {u.pesan}
                             </p>
                           )}
@@ -1090,7 +1086,7 @@ export default function HalamanBankSoalEvaluasi() {
 
                   {/* Detail Poin Benar & Perbaikan (Uraian) */}
                   {hasilTerbaru.detailBenar && hasilTerbaru.detailBenar.length > 0 && (
-                    <ul className="list-disc pl-5 text-xs text-[#11241E] space-y-0.5">
+                    <ul className="list-disc space-y-0.5 pl-5 text-xs">
                       {hasilTerbaru.detailBenar.map((d, i) => (
                         <li key={i}>{d}</li>
                       ))}
@@ -1098,7 +1094,7 @@ export default function HalamanBankSoalEvaluasi() {
                   )}
                   {hasilTerbaru.detailPerbaikan &&
                     hasilTerbaru.detailPerbaikan.length > 0 && (
-                      <ul className="list-disc pl-5 text-xs font-semibold text-[#8E2A1E] space-y-0.5">
+                      <ul className="list-disc space-y-0.5 pl-5 text-xs font-semibold">
                         {hasilTerbaru.detailPerbaikan.map((d, i) => (
                           <li key={i}>{d}</li>
                         ))}
@@ -1106,8 +1102,8 @@ export default function HalamanBankSoalEvaluasi() {
                     )}
 
                   {/* Pembahasan */}
-                  <div className="rounded-xl bg-[#F6F3EB] p-3.5 text-xs leading-relaxed text-[#11241E]">
-                    <span className="font-extrabold text-[#164435]">Pembahasan: </span>
+                  <div className="rounded-[16px] bg-white/80 p-3.5 text-xs leading-relaxed text-[var(--tg-ink-fixed)]">
+                    <span className="font-extrabold">Pembahasan: </span>
                     {hasilTerbaru.pembahasan}
                   </div>
                 </div>
