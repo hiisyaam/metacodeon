@@ -164,23 +164,23 @@ export function SusunKartu({
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Bank Kartu (Kiri) */}
-        <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4 lg:col-span-5">
-          <div className="flex items-center justify-between text-xs font-extrabold text-[#11241E]">
-            <span>BANK KARTU ({bankTersisa.length} tersisa)</span>
+        <div className="tg-inset p-4 lg:col-span-5">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[var(--tg-ink)]">
+            <span className="tg-caps text-[var(--tg-ink)]">
+              BANK KARTU ({bankTersisa.length} tersisa)
+            </span>
             {kartuDipilihId && (
-              <span className="rounded bg-[#F6D34B] px-2 py-0.5 text-[10px]">
-                Klik slot tujuan
-              </span>
+              <span className="tg-chip tg-chip--warn">Klik slot tujuan</span>
             )}
           </div>
-          <p className="mt-1 text-xs text-[#42544D]">
+          <p className="mt-1 text-xs text-[var(--tg-ink-muted)]">
             Seret kartu ke slot kosong di sebelah kanan, atau klik kartu lalu
             klik slot tujuan.
           </p>
 
           <div className="mt-3 space-y-2">
             {bankTersisa.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-[#CFC8B6] bg-[#F6F3EB] p-4 text-center text-xs font-semibold text-[#42544D]">
+              <p className="rounded-[16px] bg-[var(--tg-surface)] p-4 text-center text-xs font-semibold text-[var(--tg-ink-muted)]">
                 Semua kartu yang dibutuhkan sudah masuk ke slot.
               </p>
             ) : (
@@ -201,14 +201,14 @@ export function SusunKartu({
                         prev === kartu.kartuId ? null : kartu.kartuId,
                       )
                     }
-                    className={`flex min-h-[44px] w-full items-start gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-colors ${
+                    className={`flex min-h-[44px] w-full items-start gap-2 rounded-[16px] px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                       dipilih
-                        ? "border-[#11241E] bg-[#F6D34B] font-bold text-[#11241E]"
-                        : "border-[#CFC8B6] bg-[#F6F3EB] text-[#11241E] hover:bg-white"
+                        ? "bg-[var(--tg-accent)] font-bold text-[var(--tg-on-accent)]"
+                        : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                     } ${tahapan === 5 ? "font-mono" : ""}`}
                   >
                     <GripVertical
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#5B6863]"
+                      className="mt-0.5 h-4 w-4 shrink-0 opacity-60"
                       aria-hidden="true"
                     />
                     <span>{kartu.teks}</span>
@@ -220,16 +220,16 @@ export function SusunKartu({
         </div>
 
         {/* Slot Urutan (Kanan) */}
-        <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4 lg:col-span-7">
-          <div className="flex items-center justify-between text-xs font-extrabold text-[#11241E]">
-            <span>
+        <div className="tg-inset p-4 lg:col-span-7">
+          <div className="flex items-center justify-between text-xs font-extrabold text-[var(--tg-ink)]">
+            <span className="tg-caps text-[var(--tg-ink)]">
               {tahapan === 4
                 ? `SLOT URUTAN LANGKAH (1 sampai ${slot.length})`
                 : `BLOK PSEUDOCODE (1 sampai ${slot.length})`}
             </span>
             {statusBenar && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#CBEAD5] px-2.5 py-0.5 text-[11px] text-[#11241E]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#164435]" aria-hidden="true" />
+              <span className="tg-chip tg-chip--good">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Selesai</span>
               </span>
             )}
@@ -255,21 +255,21 @@ export function SusunKartu({
                   className="flex items-center gap-2"
                 >
                   {nomorPosisi && (
-                    <span className="w-5 shrink-0 font-mono text-xs font-bold text-[#42544D]">
+                    <span className="w-5 shrink-0 font-mono text-xs font-bold text-[var(--tg-ink-muted)]">
                       {s.posisi}.
                     </span>
                   )}
 
                   {s.terisi ? (
                     <div
-                      className={`flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-xs ${
+                      className={`flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-[16px] px-3.5 py-2 text-xs ${
                         s.terisi.terkunci
-                          ? "border-[#CFC8B6] bg-[#E5DFCF] font-semibold text-[#2B433A]"
+                          ? "bg-[var(--tg-surface-2)] font-semibold text-[var(--tg-ink-muted)]"
                           : statusSlot === false
-                            ? "border-[#B93815] bg-[#B93815]/10 font-bold text-[#8C280C]"
+                            ? "bg-[var(--tg-bad)] font-bold text-[var(--tg-on-accent)]"
                             : statusSlot === true || statusBenar
-                              ? "border-[#164435] bg-[#CBEAD5] font-bold text-[#11241E]"
-                              : "border-[#11241E] bg-[#F6F3EB] font-bold text-[#11241E]"
+                              ? "bg-[var(--tg-good)] font-bold text-[var(--tg-on-accent)]"
+                              : "bg-[var(--tg-surface)] font-bold text-[var(--tg-ink)]"
                       } ${tahapan === 5 ? "font-mono" : ""}`}
                     >
                       <span>{s.terisi.teks}</span>
@@ -281,7 +281,7 @@ export function SusunKartu({
                               type="button"
                               onClick={() => ubahIndentasi(idx, -1)}
                               aria-label={`Kurangi indentasi baris ${s.posisi}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-md hover:bg-[#11241E]/10"
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-black/10"
                             >
                               <IndentDecrease className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -289,21 +289,21 @@ export function SusunKartu({
                               type="button"
                               onClick={() => ubahIndentasi(idx, 1)}
                               aria-label={`Tambah indentasi baris ${s.posisi}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-md hover:bg-[#11241E]/10"
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-black/10"
                             >
                               <IndentIncrease className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
                           </>
                         )}
                         {s.terisi.terkunci ? (
-                          <Lock className="h-3.5 w-3.5 text-[#5B6863]" aria-label="Terkunci" />
+                          <Lock className="h-3.5 w-3.5 opacity-60" aria-label="Terkunci" />
                         ) : (
                           !statusBenar && (
                             <button
                               type="button"
                               onClick={() => lepasKartuDariSlot(idx)}
                               aria-label={`Keluarkan kartu dari slot ${s.posisi}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-md hover:bg-[#11241E]/10"
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full hover:bg-black/10"
                             >
                               <X className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>
@@ -320,10 +320,10 @@ export function SusunKartu({
                           taruhKartuKeSlot(idx, kartuDipilihId);
                         }
                       }}
-                      className={`flex min-h-[44px] flex-1 items-center rounded-xl border-2 border-dashed px-3.5 text-left text-xs font-semibold transition-colors ${
+                      className={`flex min-h-[44px] flex-1 items-center rounded-[16px] border-2 border-dashed px-3.5 text-left text-xs font-semibold transition-colors ${
                         kartuDipilihId
-                          ? "border-[#164435] bg-[#F6D34B]/25 text-[#11241E] hover:bg-[#F6D34B]/45"
-                          : "border-[#CFC8B6] bg-[#F6F3EB]/60 text-[#5B6863]"
+                          ? "border-[var(--tg-primary)] bg-[var(--tg-accent)]/30 text-[var(--tg-ink)]"
+                          : "border-[var(--tg-line-soft)] bg-[var(--tg-surface)]/70 text-[var(--tg-ink-muted)]"
                       }`}
                     >
                       {kartuDipilihId
@@ -341,16 +341,16 @@ export function SusunKartu({
       {pesanUmpanBalik && (
         <div
           role="status"
-          className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs leading-relaxed ${
+          className={`flex items-start gap-2.5 rounded-[18px] px-4 py-3 text-xs leading-relaxed ${
             pesanUmpanBalik.benar
-              ? "border-[#164435]/30 bg-[#CBEAD5] text-[#11241E]"
-              : "border-[#B93815]/30 bg-[#B93815]/10 text-[#8C280C]"
+              ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+              : "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
           }`}
         >
           {pesanUmpanBalik.benar ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#164435]" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           ) : (
-            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B93815]" aria-hidden="true" />
+            <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           )}
           <div>
             <p className="font-extrabold">{pesanUmpanBalik.judul}</p>
@@ -364,7 +364,7 @@ export function SusunKartu({
           <button
             type="button"
             onClick={aturUlangSlot}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#CFC8B6] bg-[#F6F3EB] px-4 text-xs font-bold text-[#11241E] hover:bg-[#E7E2D4]"
+            className="tg-btn tg-btn--soft tg-btn--sm"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset Slot</span>
@@ -374,7 +374,7 @@ export function SusunKartu({
             type="button"
             onClick={periksaSusunan}
             disabled={!semuaTerisi || sedangPeriksa}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#164435] px-5 text-xs font-extrabold text-[#F6F3EB] hover:bg-[#1E5945] disabled:opacity-45"
+            className="tg-btn tg-btn--primary tg-btn--sm"
           >
             {sedangPeriksa ? (
               <>
