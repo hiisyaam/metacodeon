@@ -10,156 +10,138 @@ export default async function HalamanUtama() {
   }
 
   return (
-    <div className="min-h-screen bg-[#164435] px-4 py-6 sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-        <header className="flex items-center justify-between rounded-2xl bg-[#F6F3EB] px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
+    <div className="min-h-screen bg-[var(--tg-bg)] px-4 py-6 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-6xl space-y-5">
+        <header className="flex items-center justify-between rounded-full bg-[var(--tg-surface)] px-5 py-2.5 text-[var(--tg-ink)]">
+          <div className="flex items-center gap-2.5 pl-1">
             <LogoMetacodeon />
-            <span className="text-lg font-extrabold tracking-tight text-[#11241E]">
+            <span className="font-display text-xl font-extrabold tracking-tight">
               Metacodeon
             </span>
           </div>
-          <Link
-            href="/login"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#164435] px-5 text-sm font-bold text-[#F6F3EB] transition-colors hover:bg-[#1E5945]"
-          >
+          <Link href="/login" className="tg-btn tg-btn--primary">
             Masuk Akun
           </Link>
         </header>
 
-        <main className="mt-6 grid gap-5 lg:grid-cols-12">
-          {/* Kolom kiri: Narasi utama */}
-          <section className="flex flex-col justify-between rounded-[28px] bg-[#F6F3EB] p-7 sm:p-10 lg:col-span-7">
+        <main className="tg-bento">
+          {/* Kolom kiri: Ubin hero gading */}
+          <section className="tg-tile col-span-12 justify-between p-7 sm:p-10 lg:col-span-7">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#164435]">
-                Ruang Latihan Struktur Data & Java
-              </p>
-              <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#11241E] sm:text-5xl">
+              <span className="tg-chip tg-chip--primary">
+                Ruang Latihan Struktur Data &amp; Java
+              </span>
+              <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] text-[var(--tg-ink)] sm:text-5xl">
                 Paham alur pointer dulu, baru tulis kode Java tanpa bingung.
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#42544D]">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--tg-ink-2)]">
                 Banyak orang ngerti gambar Linked List atau Stack di kelas, tapi
                 langsung mentok pas disuruh ngoding sendiri. Metacodeon memecah
                 setiap operasi jadi enam langkah bertahap, mulai dari pemanasan
-                pointer, simulasi visual 2D, menyusun logika, sampai uji kode
-                Java otomatis.
+                pointer, simulasi visual 2D, menyusun logika, bank 40 soal, sampai
+                uji kode Java otomatis.
               </p>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/login"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#F6D34B] px-6 text-sm font-extrabold text-[#11241E] transition-colors hover:bg-[#EBC435]"
-              >
+              <Link href="/login" className="tg-btn tg-btn--accent">
                 Masuk ke Ruang Belajar
               </Link>
-              <a
-                href="#alur-enam-tahap"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-5 text-sm font-bold text-[#11241E] transition-colors hover:bg-[#E5DFCF]"
-              >
+              <a href="#alur-enam-tahap" className="tg-btn tg-btn--soft">
                 Lihat Cara Belajarnya
               </a>
             </div>
           </section>
 
-          {/* Kolom kanan: Pratinjau nyata diagram pointer Linked List */}
+          {/* Kolom kanan: Ubin mint pratinjau visualisasi */}
           <section
             aria-label="Contoh visualisasi Singly Linked List"
-            className="flex flex-col justify-between rounded-[28px] bg-[#CBEAD5] p-6 sm:p-8 lg:col-span-5"
+            className="tg-tile tg-tile--mint col-span-12 justify-between p-6 sm:p-8 lg:col-span-5"
           >
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-[#164435]">
-                <span>CONTOH VISUALISASI NYATA</span>
-                <span className="font-mono">removeFirst()</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="tg-caps">Contoh Visualisasi Nyata</span>
+                <span className="tg-chip tg-chip--ink font-mono">removeFirst()</span>
               </div>
-              <p className="mt-2 text-lg font-extrabold text-[#11241E]">
+              <p className="mt-3 font-display text-xl font-extrabold leading-tight text-[#12241E]">
                 Lihat ke mana head, tail, dan temp bergerak di setiap baris kode.
               </p>
             </div>
 
-            <div className="my-6 rounded-2xl bg-[#F6F3EB] p-5">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#42544D]">
+            <div className="my-4 rounded-[20px] bg-[#F5F1E8] p-5 text-[#12241E]">
+              <div className="flex items-center justify-between text-xs font-bold text-[#4B6057]">
                 <span>Antrean Cetak</span>
                 <span className="font-mono">size = 3</span>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <div className="flex flex-col items-center">
-                  <span className="mb-1.5 rounded-md bg-[#F6D34B] px-2 py-0.5 font-mono text-[11px] font-bold text-[#11241E]">
+                  <span className="mb-1.5 rounded-full bg-[#F6D75E] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#12241E]">
                     temp
                   </span>
-                  <div className="rounded-xl border-2 border-[#11241E] bg-[#F6D34B]/30 px-3.5 py-2.5 text-center">
-                    <div className="text-xs font-extrabold text-[#11241E]">
-                      Laporan
-                    </div>
-                    <div className="mt-0.5 font-mono text-[10px] text-[#42544D]">
+                  <div className="rounded-[16px] bg-[#F5E5AA] px-3.5 py-2.5 text-center">
+                    <div className="text-xs font-extrabold">Laporan</div>
+                    <div className="mt-0.5 font-mono text-[10px] text-[#2D443C]">
                       next: -&gt;
                     </div>
                   </div>
                 </div>
-                <span className="font-mono text-sm font-bold text-[#164435]" aria-hidden="true">
+                <span className="font-mono text-sm font-bold text-[#0E4A3A]" aria-hidden="true">
                   -&gt;
                 </span>
                 <div className="flex flex-col items-center">
-                  <span className="mb-1.5 rounded-md bg-[#11241E] px-2 py-0.5 font-mono text-[11px] font-bold text-[#F6F3EB]">
+                  <span className="mb-1.5 rounded-full bg-[#12241E] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#F5F1E8]">
                     head
                   </span>
-                  <div className="rounded-xl border-2 border-[#164435] bg-[#CBEAD5] px-3.5 py-2.5 text-center">
-                    <div className="text-xs font-extrabold text-[#11241E]">
-                      Tugas
-                    </div>
-                    <div className="mt-0.5 font-mono text-[10px] text-[#42544D]">
+                  <div className="rounded-[16px] bg-[#C6E9D0] px-3.5 py-2.5 text-center">
+                    <div className="text-xs font-extrabold">Tugas</div>
+                    <div className="mt-0.5 font-mono text-[10px] text-[#2D443C]">
                       next: -&gt;
                     </div>
                   </div>
                 </div>
-                <span className="font-mono text-sm font-bold text-[#164435]" aria-hidden="true">
+                <span className="font-mono text-sm font-bold text-[#0E4A3A]" aria-hidden="true">
                   -&gt;
                 </span>
                 <div className="flex flex-col items-center">
-                  <span className="mb-1.5 rounded-md bg-[#164435] px-2 py-0.5 font-mono text-[11px] font-bold text-[#F6F3EB]">
+                  <span className="mb-1.5 rounded-full bg-[#0E4A3A] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#F5F1E8]">
                     tail
                   </span>
-                  <div className="rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-3.5 py-2.5 text-center">
-                    <div className="text-xs font-extrabold text-[#11241E]">
-                      Surat
-                    </div>
-                    <div className="mt-0.5 font-mono text-[10px] text-[#42544D]">
+                  <div className="rounded-[16px] bg-[#E9E3D5] px-3.5 py-2.5 text-center">
+                    <div className="text-xs font-extrabold">Surat</div>
+                    <div className="mt-0.5 font-mono text-[10px] text-[#4B6057]">
                       next: null
                     </div>
                   </div>
                 </div>
               </div>
-              <p className="mt-4 rounded-xl bg-[#EFECE3] px-3 py-2 font-mono text-xs text-[#11241E]">
+              <p className="mt-4 rounded-full bg-[#E9E3D5] px-4 py-2 font-mono text-xs text-[#12241E]">
                 head = head.next; // geser ke &quot;Tugas&quot;
               </p>
             </div>
 
-            <p className="text-xs leading-relaxed text-[#244136]">
+            <p className="text-xs font-medium leading-relaxed text-[#2D443C]">
               Setiap ronde mengganti data dan cerita kasus supaya kamu benar-benar
               paham polanya, bukan sekadar hafal posisi baris kode.
             </p>
           </section>
         </main>
 
-        <section
-          id="alur-enam-tahap"
-          className="mt-5 rounded-[28px] bg-[#F6F3EB] p-7 sm:p-9"
-        >
+        <section id="alur-enam-tahap" className="tg-tile p-7 sm:p-9">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-extrabold text-[#11241E]">
+              <h2 className="font-display text-2xl font-extrabold text-[var(--tg-ink)] sm:text-3xl">
                 Enam tahap di setiap ronde latihan
               </h2>
-              <p className="mt-1 text-sm text-[#42544D]">
+              <p className="mt-1 text-sm text-[var(--tg-ink-2)]">
                 Dimulai dari panduan penuh di Level 0, lalu bantuan dikurangi pelan-pelan sampai kamu menulis kode Java mandiri di Level 5.
               </p>
             </div>
-            <span className="font-mono text-xs font-semibold text-[#164435]">
+            <span className="tg-chip font-mono">
               5 kelompok struktur data · Level 0 sampai 5
             </span>
           </div>
 
-          <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 no: "01",
@@ -192,17 +174,14 @@ export default async function HalamanUtama() {
                 isi: "Lengkapi atau tulis method Java lalu uji otomatis pada kasus normal, kosong, dan satu elemen.",
               },
             ].map((tahap) => (
-              <li
-                key={tahap.no}
-                className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-4"
-              >
-                <span className="font-mono text-xs font-bold text-[#164435]">
+              <li key={tahap.no} className="tg-inset p-5">
+                <span className="tg-chip tg-chip--primary font-mono text-[11px]">
                   TAHAP {tahap.no}
                 </span>
-                <h3 className="mt-1 text-base font-extrabold text-[#11241E]">
+                <h3 className="mt-3 font-display text-base font-extrabold text-[var(--tg-ink)]">
                   {tahap.judul}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#42544D]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--tg-ink-2)]">
                   {tahap.isi}
                 </p>
               </li>

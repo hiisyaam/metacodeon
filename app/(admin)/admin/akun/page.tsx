@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import { Loader2, Plus, UserCheck, UserX } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
+import {
+  KepalaHalaman,
+  KepingStatus,
+  UbinBento,
+} from "@/components/tangram/KomponenTangram";
 
 interface BarisMahasiswa {
   id: string;
@@ -81,25 +86,22 @@ export default function HalamanKelolaAkunAdmin() {
   };
 
   return (
-    <KerangkaAplikasi peran="admin" namaPengguna="Admin Metacodeon" subLabelPengguna="Pengelola Sistem">
+    <KerangkaAplikasi
+      peran="admin"
+      namaPengguna="Admin Metacodeon"
+      subLabelPengguna="Pengelola Sistem"
+    >
       <div className="space-y-4">
-        <div className="px-1">
-          <h1 className="text-2xl font-extrabold text-[#F6F3EB] sm:text-3xl">
-            Kelola Akun Pelajar
-          </h1>
-          <p className="mt-0.5 text-sm text-[#CBEAD5]">
-            Tambah akun baru atau nonaktifkan akses tanpa menghapus riwayat belajar.
-          </p>
-        </div>
+        <KepalaHalaman
+          judul="Kelola Akun Pelajar"
+          subjudul="Tambah akun baru atau nonaktifkan akses tanpa menghapus riwayat belajar."
+        />
 
-        {/* Form tambah akun */}
-        <section className="rounded-[24px] bg-[#F6F3EB] p-6">
-          <h2 className="text-base font-extrabold text-[#11241E]">
-            Tambah Akun Pelajar Baru
-          </h2>
-          <form onSubmit={tambahAkun} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Form tambah akun bergaya pil Tangram */}
+        <UbinBento judul="Tambah Akun Pelajar Baru">
+          <form onSubmit={tambahAkun} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div>
-              <label htmlFor="f-nim" className="block text-xs font-bold text-[#42544D]">
+              <label htmlFor="f-nim" className="tg-caps block pl-2">
                 Username / NIM
               </label>
               <input
@@ -109,11 +111,11 @@ export default function HalamanKelolaAkunAdmin() {
                 value={nim}
                 onChange={(e) => setNim(e.target.value)}
                 placeholder="mis. 2351506001"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 text-xs text-[#11241E]"
+                className="tg-input-pill mt-1.5 text-xs"
               />
             </div>
             <div>
-              <label htmlFor="f-nama" className="block text-xs font-bold text-[#42544D]">
+              <label htmlFor="f-nama" className="tg-caps block pl-2">
                 Nama Lengkap
               </label>
               <input
@@ -123,11 +125,11 @@ export default function HalamanKelolaAkunAdmin() {
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
                 placeholder="Nama pelajar"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 text-xs text-[#11241E]"
+                className="tg-input-pill mt-1.5 text-xs"
               />
             </div>
             <div>
-              <label htmlFor="f-kelas" className="block text-xs font-bold text-[#42544D]">
+              <label htmlFor="f-kelas" className="tg-caps block pl-2">
                 Kelas (opsional)
               </label>
               <input
@@ -136,11 +138,11 @@ export default function HalamanKelolaAkunAdmin() {
                 value={kelas}
                 onChange={(e) => setKelas(e.target.value)}
                 placeholder="mis. TI-A"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 text-xs text-[#11241E]"
+                className="tg-input-pill mt-1.5 text-xs"
               />
             </div>
             <div>
-              <label htmlFor="f-sandi" className="block text-xs font-bold text-[#42544D]">
+              <label htmlFor="f-sandi" className="tg-caps block pl-2">
                 Kata Sandi Awal
               </label>
               <input
@@ -151,14 +153,14 @@ export default function HalamanKelolaAkunAdmin() {
                 value={kataSandi}
                 onChange={(e) => setKataSandi(e.target.value)}
                 placeholder="Min. 6 karakter"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3 text-xs text-[#11241E]"
+                className="tg-input-pill mt-1.5 text-xs"
               />
             </div>
             <div className="flex items-end">
               <button
                 type="submit"
                 disabled={sedangSimpan}
-                className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#164435] px-4 text-xs font-extrabold text-[#F6F3EB] hover:bg-[#1E5945]"
+                className="tg-btn tg-btn--primary w-full"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>{sedangSimpan ? "Menyimpan..." : "Buat Akun"}</span>
@@ -166,67 +168,56 @@ export default function HalamanKelolaAkunAdmin() {
             </div>
           </form>
           {pesan && (
-            <p className="mt-3 text-xs font-bold text-[#164435]">{pesan}</p>
+            <div className="tg-inset px-4 py-2.5 text-xs font-bold text-[var(--tg-ink)]">
+              {pesan}
+            </div>
           )}
-        </section>
+        </UbinBento>
 
-        {/* Tabel akun */}
-        <section className="rounded-[24px] bg-[#F6F3EB] p-6">
-          <h2 className="text-base font-extrabold text-[#11241E]">
-            Daftar Akun Terdaftar ({daftar.length})
-          </h2>
+        {/* Tabel akun bergaya Tangram */}
+        <UbinBento judul={`Daftar Akun Terdaftar (${daftar.length})`}>
           {memuat ? (
             <div className="flex justify-center py-8">
-              <Loader2 className="h-6 w-6 animate-spin text-[#164435]" aria-hidden="true" />
+              <Loader2 className="h-6 w-6 animate-spin text-[var(--tg-primary)]" aria-hidden="true" />
             </div>
           ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-xs">
+            <div className="overflow-x-auto">
+              <table className="tg-table min-w-[640px]">
                 <thead>
-                  <tr className="border-b border-[#DDD7C7] text-[11px] uppercase text-[#42544D]">
-                    <th className="py-2 pr-3">NIM / Username</th>
-                    <th className="py-2 pr-3">Nama</th>
-                    <th className="py-2 pr-3">Kelas</th>
-                    <th className="py-2 pr-3">Pemanasan</th>
-                    <th className="py-2 pr-3">Unit Dikuasai</th>
-                    <th className="py-2 pr-3">Status</th>
-                    <th className="py-2 text-right">Aksi</th>
+                  <tr>
+                    <th>NIM / Username</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Pemanasan</th>
+                    <th>Unit Dikuasai</th>
+                    <th>Status</th>
+                    <th className="text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {daftar.map((m) => (
-                    <tr key={m.id} className="border-b border-[#EFECE3]">
-                      <td className="py-3 pr-3 font-mono font-bold text-[#11241E]">
+                    <tr key={m.id}>
+                      <td className="font-mono font-bold text-[var(--tg-ink)]">
                         {m.nim}
                       </td>
-                      <td className="py-3 pr-3 font-semibold text-[#11241E]">
-                        {m.nama}
+                      <td className="font-semibold text-[var(--tg-ink)]">{m.nama}</td>
+                      <td>{m.kelas || "-"}</td>
+                      <td>
+                        {m.pemanasanLulus ? `Lulus (${m.pemanasanSkor}%)` : "Belum"}
                       </td>
-                      <td className="py-3 pr-3 text-[#42544D]">{m.kelas || "-"}</td>
-                      <td className="py-3 pr-3">
-                        {m.pemanasanLulus
-                          ? `Lulus (${m.pemanasanSkor}%)`
-                          : "Belum"}
-                      </td>
-                      <td className="py-3 pr-3 font-mono font-bold">
+                      <td className="font-mono font-bold text-[var(--tg-ink)]">
                         {m.unitDikuasai}
                       </td>
-                      <td className="py-3 pr-3">
-                        <span
-                          className={`rounded-md px-2 py-0.5 font-bold ${
-                            m.aktif
-                              ? "bg-[#CBEAD5] text-[#11241E]"
-                              : "bg-[#B93815]/15 text-[#8C280C]"
-                          }`}
-                        >
+                      <td>
+                        <KepingStatus nada={m.aktif ? "good" : "bad"}>
                           {m.aktif ? "Aktif" : "Nonaktif"}
-                        </span>
+                        </KepingStatus>
                       </td>
-                      <td className="py-3 text-right">
+                      <td className="text-right">
                         <button
                           type="button"
                           onClick={() => void ubahStatusAktif(m)}
-                          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#CFC8B6] bg-[#EFECE3] px-3 text-xs font-bold text-[#11241E] hover:bg-[#E5DFCF]"
+                          className="tg-btn tg-btn--soft tg-btn--sm"
                         >
                           {m.aktif ? (
                             <>
@@ -247,7 +238,7 @@ export default function HalamanKelolaAkunAdmin() {
               </table>
             </div>
           )}
-        </section>
+        </UbinBento>
       </div>
     </KerangkaAplikasi>
   );

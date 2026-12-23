@@ -51,45 +51,43 @@ export default function HalamanMasuk() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#164435] px-4 py-8">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-[28px] bg-[#F6F3EB] lg:grid-cols-12">
-        {/* Panel kiri: Penjelasan ringkas */}
-        <section className="flex flex-col justify-between bg-[#CBEAD5] p-7 sm:p-9 lg:col-span-5">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--tg-bg)] px-4 py-8">
+      <div className="grid w-full max-w-4xl gap-4 lg:grid-cols-12">
+        {/* Ubin kiri: Mint Tangram */}
+        <section className="tg-tile tg-tile--mint justify-between p-7 sm:p-9 lg:col-span-5">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5">
               <LogoMetacodeon />
-              <span className="text-lg font-extrabold text-[#11241E]">
+              <span className="font-display text-xl font-extrabold text-[#12241E]">
                 Metacodeon
               </span>
             </Link>
-            <h1 className="mt-7 text-2xl font-extrabold leading-snug text-[#11241E]">
+            <h1 className="mt-7 font-display text-3xl font-extrabold leading-[1.08] text-[#12241E]">
               Masuk dulu untuk lanjut latihan struktur data.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#244136]">
-              Progres pemanasan pointer, riwayat ronde, streak, dan rapor
+            <p className="mt-3 text-sm leading-relaxed text-[#2D443C]">
+              Progres pemanasan pointer, riwayat ronde, bank 40 soal, dan rapor
               kemampuanmu tersimpan otomatis di akun masing-masing.
             </p>
           </div>
 
-          <div className="mt-8 rounded-2xl bg-[#F6F3EB] p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#164435]">
-              Akun Demo Siap Pakai
-            </p>
-            <p className="mt-1 text-xs text-[#42544D]">
-              Klik salah satu tombol di bawah untuk mengisi formulir otomatis.
+          <div className="mt-6 rounded-[20px] bg-[#F5F1E8] p-4 text-[#12241E]">
+            <p className="tg-caps text-[#0E4A3A]">Akun Demo Siap Pakai</p>
+            <p className="mt-1 text-xs text-[#4B6057]">
+              Klik salah satu pil di bawah untuk mengisi formulir otomatis.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => isiAkunCoba("uji01", "password123")}
-                className="min-h-[40px] rounded-xl bg-[#F6D34B] px-3.5 text-xs font-extrabold text-[#11241E] transition-colors hover:bg-[#EBC435]"
+                className="tg-btn tg-btn--accent tg-btn--sm"
               >
                 Pelajar (uji01)
               </button>
               <button
                 type="button"
                 onClick={() => isiAkunCoba("admin", "admin123")}
-                className="min-h-[40px] rounded-xl border border-[#CFC8B6] bg-[#EFECE3] px-3.5 text-xs font-bold text-[#11241E] transition-colors hover:bg-[#E5DFCF]"
+                className="tg-btn tg-btn--soft tg-btn--sm"
               >
                 Admin (admin)
               </button>
@@ -97,20 +95,22 @@ export default function HalamanMasuk() {
           </div>
         </section>
 
-        {/* Panel kanan: Form masuk */}
-        <main className="p-7 sm:p-10 lg:col-span-7">
-          <h2 className="text-2xl font-extrabold text-[#11241E]">
-            Masuk ke Akun
-          </h2>
-          <p className="mt-1 text-sm text-[#42544D]">
-            Gunakan username atau NIM yang sudah didaftarkan oleh pengelola.
-          </p>
+        {/* Ubin kanan: Bone Tangram */}
+        <main className="tg-tile justify-center p-7 sm:p-10 lg:col-span-7">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold text-[var(--tg-ink)]">
+              Masuk ke Akun
+            </h2>
+            <p className="mt-1 text-sm text-[var(--tg-ink-2)]">
+              Gunakan username atau NIM yang sudah didaftarkan oleh pengelola.
+            </p>
+          </div>
 
-          <form onSubmit={kirimMasuk} className="mt-6 space-y-5">
+          <form onSubmit={kirimMasuk} className="mt-4 space-y-5">
             {pesanGalat && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-[#B93815]/30 bg-[#B93815]/10 px-4 py-3 text-sm font-medium text-[#8C280C]"
+                className="flex items-start gap-2.5 rounded-[18px] bg-[var(--tg-bad)] px-4 py-3 text-sm font-bold text-[#12241E]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{pesanGalat}</span>
@@ -120,7 +120,7 @@ export default function HalamanMasuk() {
             <div>
               <label
                 htmlFor="input-username"
-                className="block text-sm font-bold text-[#11241E]"
+                className="block pl-2 text-xs font-bold uppercase tracking-wider text-[var(--tg-ink-2)]"
               >
                 Username atau NIM
               </label>
@@ -133,14 +133,14 @@ export default function HalamanMasuk() {
                 disabled={sedangMemuat}
                 required
                 autoComplete="username"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B6] bg-white px-4 text-sm text-[#11241E] placeholder:text-[#6B7A74] focus:border-[#164435] focus:outline-none"
+                className="tg-input-pill mt-1.5"
               />
             </div>
 
             <div>
               <label
                 htmlFor="input-sandi"
-                className="block text-sm font-bold text-[#11241E]"
+                className="block pl-2 text-xs font-bold uppercase tracking-wider text-[var(--tg-ink-2)]"
               >
                 Kata Sandi
               </label>
@@ -153,14 +153,14 @@ export default function HalamanMasuk() {
                 disabled={sedangMemuat}
                 required
                 autoComplete="current-password"
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#CFC8B6] bg-white px-4 text-sm text-[#11241E] placeholder:text-[#6B7A74] focus:border-[#164435] focus:outline-none"
+                className="tg-input-pill mt-1.5"
               />
             </div>
 
             <button
               type="submit"
               disabled={sedangMemuat}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#164435] px-5 text-sm font-extrabold text-[#F6F3EB] transition-colors hover:bg-[#1E5945] disabled:opacity-60"
+              className="tg-btn tg-btn--primary w-full"
             >
               {sedangMemuat ? (
                 <>
@@ -173,7 +173,7 @@ export default function HalamanMasuk() {
             </button>
           </form>
 
-          <p className="mt-6 text-xs leading-relaxed text-[#42544D]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--tg-ink-3)]">
             Belum punya akun? Akun pelajar dibuatkan langsung oleh pengelola
             kelas atau admin.
           </p>
