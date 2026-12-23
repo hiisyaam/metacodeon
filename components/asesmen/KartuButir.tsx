@@ -118,33 +118,33 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
       (butir.bentukJawaban === "nomor_baris" && barisDipilih !== null));
 
   return (
-    <div className="rounded-2xl border border-[#DDD7C7] bg-[#EFECE3] p-5">
+    <div className="tg-inset space-y-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-lg bg-[#164435] px-2.5 py-1 text-[11px] font-bold text-[#F6F3EB]">
+        <span className="tg-chip tg-chip--primary">
           {butir.indikator.id} · {butir.indikator.teks}
         </span>
         {sudahBenar && (
-          <span className="inline-flex items-center gap-1 rounded-lg bg-[#CBEAD5] px-2.5 py-1 text-xs font-extrabold text-[#11241E]">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[#164435]" aria-hidden="true" />
+          <span className="tg-chip tg-chip--good">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Tepat</span>
           </span>
         )}
       </div>
 
-      <p className="mt-3 text-sm font-extrabold leading-relaxed text-[#11241E]">
+      <p className="font-display text-sm font-extrabold leading-relaxed text-[var(--tg-ink)]">
         {butir.soal}
       </p>
 
       {/* Pseudocode untuk evaluasi algoritma */}
       {butir.pseudocode && butir.pseudocode.length > 0 && (
-        <pre className="mt-3 overflow-x-auto rounded-xl bg-[#164435] p-3.5 font-mono text-xs leading-relaxed text-[#F6F3EB]">
+        <pre className="overflow-x-auto rounded-[16px] bg-[#0F241D] p-4 font-mono text-xs leading-relaxed text-[#F5F1E8]">
           <code>{butir.pseudocode.join("\n")}</code>
         </pre>
       )}
 
       {/* Pilihan ganda */}
       {butir.bentukJawaban === "pg" && butir.opsi && (
-        <div className="mt-3 space-y-2">
+        <div className="space-y-2">
           {butir.opsi.map((o, idx) => {
             const huruf = String.fromCharCode(65 + idx);
             const dipilih = pilihanPg === o.id;
@@ -154,13 +154,19 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                 type="button"
                 disabled={sudahBenar}
                 onClick={() => setPilihanPg(o.id)}
-                className={`flex min-h-[46px] w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+                className={`flex min-h-[48px] w-full items-start gap-3 rounded-[16px] px-4 py-3 text-left text-sm transition-colors ${
                   dipilih
-                    ? "border-[#164435] bg-[#CBEAD5] font-bold text-[#11241E]"
-                    : "border-[#CFC8B6] bg-[#F6F3EB] text-[#11241E] hover:bg-white"
+                    ? "bg-[var(--tg-good)] font-bold text-[var(--tg-on-accent)]"
+                    : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                 }`}
               >
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E2DDD0] font-mono text-xs font-extrabold text-[#11241E]">
+                <span
+                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-extrabold ${
+                    dipilih
+                      ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
+                      : "bg-[var(--tg-inset)] text-[var(--tg-ink)]"
+                  }`}
+                >
                   {huruf}
                 </span>
                 <span className="pt-0.5">{o.teks}</span>
@@ -172,8 +178,8 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
 
       {/* Pilihan jamak */}
       {butir.bentukJawaban === "pilihan_jamak" && butir.opsi && (
-        <div className="mt-3 space-y-2">
-          <p className="text-xs font-semibold text-[#42544D]">
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-[var(--tg-ink-muted)]">
             Pilih semua jawaban yang benar (bisa lebih dari satu):
           </p>
           {butir.opsi.map((o) => {
@@ -181,10 +187,10 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
             return (
               <label
                 key={o.id}
-                className={`flex min-h-[44px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm ${
+                className={`flex min-h-[46px] cursor-pointer items-center gap-3 rounded-[16px] px-4 py-2.5 text-sm transition-colors ${
                   dipilih
-                    ? "border-[#164435] bg-[#CBEAD5] font-bold text-[#11241E]"
-                    : "border-[#CFC8B6] bg-[#F6F3EB] text-[#11241E] hover:bg-white"
+                    ? "bg-[var(--tg-good)] font-bold text-[var(--tg-on-accent)]"
+                    : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                 }`}
               >
                 <input
@@ -192,7 +198,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                   checked={dipilih}
                   disabled={sudahBenar}
                   onChange={() => ubahPilihanJamak(o.id)}
-                  className="h-4 w-4 accent-[#164435]"
+                  className="h-4 w-4 accent-[var(--tg-primary)]"
                 />
                 <span>{o.teks}</span>
               </label>
@@ -203,10 +209,10 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
 
       {/* Isian singkat */}
       {butir.bentukJawaban === "isian" && (
-        <div className="mt-3">
+        <div className="space-y-1.5">
           <label
             htmlFor={`isian-${butir.butirRondeId}`}
-            className="block text-xs font-bold text-[#42544D]"
+            className="block text-xs font-bold text-[var(--tg-ink-muted)]"
           >
             Tulis jawabanmu di bawah ini:
           </label>
@@ -217,63 +223,57 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
             disabled={sudahBenar}
             onChange={(e) => setTeksIsian(e.target.value)}
             placeholder="Ketik jawaban singkat di sini..."
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#CFC8B6] bg-white px-3.5 font-mono text-sm text-[#11241E] focus:border-[#164435] focus:outline-none"
+            className="tg-input-pill bg-[var(--tg-surface)] font-mono"
           />
         </div>
       )}
 
       {/* Kelompokkan Kartu Input / Output */}
       {butir.bentukJawaban === "kelompok_io" && butir.kartuIO && (
-        <div className="mt-3 space-y-3">
-          <div className="space-y-2">
-            {butir.kartuIO.map((kartu) => {
-              const diInput = kelompokInput.includes(kartu.id);
-              const diOutput = kelompokOutput.includes(kartu.id);
-              return (
-                <div
-                  key={kartu.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CFC8B6] bg-[#F6F3EB] p-3"
-                >
-                  <span className="text-xs font-bold text-[#11241E]">
-                    {kartu.teks}
-                  </span>
-                  <div className="flex gap-1.5">
-                    <button
-                      type="button"
-                      disabled={sudahBenar}
-                      onClick={() => tempatkanKartuIO(kartu.id, "input")}
-                      className={`min-h-[36px] rounded-lg px-3 text-xs font-extrabold ${
-                        diInput
-                          ? "bg-[#164435] text-[#F6F3EB]"
-                          : "border border-[#CFC8B6] bg-white text-[#11241E]"
-                      }`}
-                    >
-                      Input
-                    </button>
-                    <button
-                      type="button"
-                      disabled={sudahBenar}
-                      onClick={() => tempatkanKartuIO(kartu.id, "output")}
-                      className={`min-h-[36px] rounded-lg px-3 text-xs font-extrabold ${
-                        diOutput
-                          ? "bg-[#F6D34B] text-[#11241E]"
-                          : "border border-[#CFC8B6] bg-white text-[#11241E]"
-                      }`}
-                    >
-                      Output
-                    </button>
-                  </div>
+        <div className="space-y-2">
+          {butir.kartuIO.map((kartu) => {
+            const diInput = kelompokInput.includes(kartu.id);
+            const diOutput = kelompokOutput.includes(kartu.id);
+            return (
+              <div
+                key={kartu.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] bg-[var(--tg-surface)] p-3.5"
+              >
+                <span className="text-xs font-bold text-[var(--tg-ink)]">
+                  {kartu.teks}
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    disabled={sudahBenar}
+                    onClick={() => tempatkanKartuIO(kartu.id, "input")}
+                    className={`tg-btn tg-btn--sm ${
+                      diInput ? "tg-btn--primary" : "tg-btn--soft"
+                    }`}
+                  >
+                    Input
+                  </button>
+                  <button
+                    type="button"
+                    disabled={sudahBenar}
+                    onClick={() => tempatkanKartuIO(kartu.id, "output")}
+                    className={`tg-btn tg-btn--sm ${
+                      diOutput ? "tg-btn--accent" : "tg-btn--soft"
+                    }`}
+                  >
+                    Output
+                  </button>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       )}
 
       {/* Pilih Nomor Baris Kode (I9 / I10) */}
       {butir.bentukJawaban === "nomor_baris" && butir.kodeBaris && (
-        <div className="mt-3 overflow-hidden rounded-xl bg-[#164435] p-2">
-          <p className="px-2 pb-1.5 text-[11px] font-semibold text-[#CBEAD5]">
+        <div className="overflow-hidden rounded-[18px] bg-[#0F241D] p-3">
+          <p className="px-2 pb-2 text-[11px] font-semibold text-[#9BE3B8]">
             Klik atau tekan Enter pada nomor baris yang mengandung kesalahan:
           </p>
           <div className="space-y-0.5">
@@ -286,10 +286,10 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                   type="button"
                   disabled={sudahBenar}
                   onClick={() => setBarisDipilih(no)}
-                  className={`flex w-full items-start gap-3 rounded-lg px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
+                  className={`flex w-full items-start gap-3 rounded-[10px] px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
                     aktif
-                      ? "bg-[#F6D34B] font-bold text-[#11241E]"
-                      : "text-[#F6F3EB] hover:bg-[#1E5945]"
+                      ? "bg-[#F5CF47] font-bold text-[#12241E]"
+                      : "text-[#F5F1E8] hover:bg-white/10"
                   }`}
                 >
                   <span className="w-6 shrink-0 select-none text-right opacity-70">
@@ -307,17 +307,17 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
       {umpanBalik && (
         <div
           role="status"
-          className={`mt-3 rounded-xl border px-4 py-3 text-xs leading-relaxed ${
+          className={`rounded-[18px] px-4 py-3 text-xs leading-relaxed ${
             umpanBalik.benar
-              ? "border-[#164435]/30 bg-[#CBEAD5] text-[#11241E]"
-              : "border-[#B93815]/30 bg-[#B93815]/10 text-[#8C280C]"
+              ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
+              : "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
           }`}
         >
           <div className="flex items-start gap-2">
             {umpanBalik.benar ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#164435]" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             ) : (
-              <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B93815]" aria-hidden="true" />
+              <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             )}
             <div>
               <p className="font-extrabold">
@@ -336,12 +336,12 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
       )}
 
       {!sudahBenar && (
-        <div className="mt-3 flex justify-end">
+        <div className="flex justify-end pt-1">
           <button
             type="button"
             onClick={kirimJawaban}
             disabled={!siapKirim || sedangPeriksa}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#164435] px-5 text-xs font-extrabold text-[#F6F3EB] transition-colors hover:bg-[#1E5945] disabled:opacity-45"
+            className="tg-btn tg-btn--primary tg-btn--sm"
           >
             {sedangPeriksa ? (
               <>
