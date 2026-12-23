@@ -191,13 +191,17 @@
   --tg-ink: var(--tg-scheme-shade-1);
   --tg-ink-2: var(--tg-scheme-mute-1);
   --tg-ink-3: var(--tg-scheme-mute-2);
+  --tg-ink-muted: var(--tg-scheme-mute-2);
+  --tg-ink-fixed: var(--tg-scheme-shade-1);
   --tg-bad-text: var(--tg-scheme-bad-deep);
 
   --tg-primary: var(--tg-scheme-deep);
   --tg-primary-2: var(--tg-scheme-deep-2);
   --tg-primary-ink: var(--tg-scheme-tint-1);
+  --tg-on-primary: var(--tg-scheme-tint-1);
   --tg-accent: var(--tg-scheme-accent);
   --tg-accent-ink: var(--tg-scheme-shade-1);
+  --tg-on-accent: var(--tg-scheme-shade-1);
   --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 45%, var(--tg-surface));
   --tg-good: var(--tg-scheme-good);
   --tg-good-soft: color-mix(in srgb, var(--tg-good) 50%, var(--tg-surface));
@@ -210,6 +214,7 @@
   --tg-focus: var(--tg-scheme-accent);
   --tg-line: var(--tg-scheme-shade-1);
   --tg-line-2: color-mix(in srgb, var(--tg-ink) 12%, transparent);
+  --tg-line-soft: color-mix(in srgb, var(--tg-ink) 16%, transparent);
   --tg-line-3: color-mix(in srgb, var(--tg-ink) 8%, transparent);
   --tg-edge: color-mix(in srgb, var(--tg-line) 55%, transparent);
   --tg-row-line-c: var(--tg-surface-2);
@@ -306,6 +311,10 @@
   --tg-ink: var(--tg-scheme-tint-1);
   --tg-ink-2: var(--tg-scheme-mute-4);
   --tg-ink-3: var(--tg-scheme-mute-3);
+  --tg-ink-muted: var(--tg-scheme-mute-3);
+  --tg-ink-fixed: var(--tg-scheme-shade-1);
+  --tg-on-primary: var(--tg-scheme-tint-1);
+  --tg-on-accent: var(--tg-scheme-shade-1);
   --tg-bad-text: var(--tg-scheme-bad);
   --tg-accent-mark: var(--tg-scheme-accent);
   --tg-good-mark: var(--tg-scheme-good);
@@ -315,6 +324,7 @@
   --tg-bad-soft: color-mix(in srgb, var(--tg-bad) 20%, var(--tg-surface-2));
   --tg-line: var(--tg-scheme-tint-1);
   --tg-line-2: color-mix(in srgb, var(--tg-scheme-tint-1) 14%, transparent);
+  --tg-line-soft: color-mix(in srgb, var(--tg-scheme-tint-1) 20%, transparent);
   --tg-line-3: color-mix(in srgb, var(--tg-scheme-tint-1) 8%, transparent);
   --tg-edge: color-mix(in srgb, var(--tg-scheme-tint-1) 50%, transparent);
   --tg-row-line-c: var(--tg-surface-2);
@@ -356,6 +366,7 @@
   --tg-ink: var(--tg-scheme-shade-1);
   --tg-ink-2: var(--tg-scheme-mute-1);
   --tg-ink-3: var(--tg-scheme-mute-1);
+  --tg-ink-muted: var(--tg-scheme-mute-1);
   --tg-surface-2: color-mix(in srgb, var(--tg-scheme-shade-1) 9%, transparent);
   --tg-line: var(--tg-scheme-shade-1);
   --tg-line-2: color-mix(in srgb, var(--tg-scheme-shade-1) 14%, transparent);
