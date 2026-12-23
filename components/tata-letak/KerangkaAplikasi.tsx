@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
+  ClipboardCheck,
   Compass,
   Grid2x2,
   LogOut,
@@ -112,6 +113,7 @@ export function KerangkaAplikasi({
           { href: "/materi", label: "Daftar Materi", ikon: BookOpen },
           { href: "/pemanasan", label: "Pemanasan Pointer", ikon: Compass },
           { href: "/topik/TP-SLL", label: "Matriks Operasi", ikon: Grid2x2 },
+          { href: "/evaluasi", label: "Bank 40 Soal", ikon: ClipboardCheck },
           { href: "/progres", label: "Progres & Rapor", ikon: TrendingUp },
         ];
 
