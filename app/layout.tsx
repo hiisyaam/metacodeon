@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["700", "800"],
+  display: "swap",
+});
+
+const figtree = Figtree({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -24,8 +31,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(alamatUtama),
   title: "Metacodeon | Latihan Interaktif Struktur Data & Java",
   description:
-    "Belajar struktur data dan ngoding Java langkah demi langkah lewat visualisasi pointer, studi kasus nyata, pseudocode, dan pengujian kode otomatis.",
+    "Belajar struktur data dan ngoding Java langkah demi langkah lewat visualisasi pointer, studi kasus nyata, pseudocode, bank 40 soal, dan pengujian kode otomatis.",
 };
+
+const skripAntiKilatTema = `(function(){try{var d=document.documentElement,ls=window.localStorage;if(!ls)return;var t=ls.getItem('tg:theme');if(t==='dark')d.setAttribute('data-tg-theme','dark');var s=ls.getItem('tg:scheme');if(s)d.setAttribute('data-tg-scheme',s);var den=ls.getItem('tg:density');if(den==='compact')d.setAttribute('data-tg-density','compact');var isl=ls.getItem('tg:island');if(isl==='rail')d.setAttribute('data-tg-island','rail');}catch(e){}})();`;
 
 export default function TataLetakUtama({
   children,
@@ -35,9 +44,14 @@ export default function TataLetakUtama({
   return (
     <html
       lang="id"
-      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      data-tg-scheme="green"
+      suppressHydrationWarning
+      className={`${bricolageGrotesque.variable} ${figtree.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#164435] font-sans text-[#11241E] antialiased selection:bg-[#F6D34B] selection:text-[#11241E]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: skripAntiKilatTema }} />
+      </head>
+      <body className="min-h-screen bg-[var(--tg-bg)] font-sans text-[var(--tg-on-bg)] antialiased selection:bg-[var(--tg-accent)] selection:text-[#12241E]">
         {children}
       </body>
     </html>

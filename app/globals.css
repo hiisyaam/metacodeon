@@ -2,46 +2,403 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 43 38% 95%;
-    --foreground: 161 36% 10%;
-    --card: 43 38% 95%;
-    --card-foreground: 161 36% 10%;
-    --popover: 43 38% 95%;
-    --popover-foreground: 161 36% 10%;
-    --primary: 160 51% 18%;
-    --primary-foreground: 43 38% 95%;
-    --secondary: 141 43% 86%;
-    --secondary-foreground: 161 36% 10%;
-    --muted: 43 24% 91%;
-    --muted-foreground: 157 12% 29%;
-    --accent: 47 90% 63%;
-    --accent-foreground: 161 36% 10%;
-    --destructive: 13 79% 41%;
-    --destructive-foreground: 43 38% 95%;
-    --border: 42 18% 82%;
-    --input: 42 18% 82%;
-    --ring: 160 51% 18%;
-    --radius: 0.875rem;
-  }
+/* ============================================================================
+ * TANGRAM DESIGN SYSTEM TOKENS & RECIPES UNTUK METACODEON
+ * Mengikuti Documentation/index.html & src/styles/tokens/* (Tangram 1.0.0)
+ * - Kanvas hijau dalam (#0e4a3a) + ubin bento flat tanpa border/shadow
+ * - Setiap kontrol berbentuk pil penuh (999px)
+ * - Tipografi: Bricolage Grotesque (display & KPI) + Figtree (body) + Mono
+ * - Mode terang/gelap + 5 skema warna (green, cocoa, navy, plum, calm)
+ * ============================================================================ */
 
-  * {
-    @apply border-border;
+:root {
+  color-scheme: light;
+
+  /* ── 1. Primitives: 4 keluarga skema + sinyal ── */
+  --tg-green-700: #0e4a3a;
+  --tg-green-800: #0a3a2d;
+  --tg-green-400: #5fae8e;
+  --tg-bone-100: #f5f1e8;
+  --tg-bone-200: #e9e3d5;
+  --tg-bone-300: #ddd5c3;
+  --tg-ink-900: #12241e;
+  --tg-ink-800: #1b3129;
+  --tg-ink-700: #243f37;
+  --tg-sage-700: #2d443c;
+  --tg-sage-600: #4b6057;
+  --tg-sage-350: #95a9a0;
+  --tg-sage-300: #bfc9c3;
+  --tg-butter-400: #f6d75e;
+  --tg-butter-200: #f5e5aa;
+  --tg-butter-600: #9b7d00;
+  --tg-mint-300: #c6e9d0;
+  --tg-mint-200: #deeddc;
+  --tg-mint-600: #35906a;
+  --tg-coral-500: #f26a4b;
+  --tg-coral-600: #da5436;
+  --tg-coral-200: #f4c2b1;
+  --tg-rust-700: #8f2c17;
+
+  /* cocoa */
+  --tg-cocoa-700: #4a2e22;
+  --tg-cocoa-800: #3a2319;
+  --tg-cocoa-400: #c9986e;
+  --tg-cream-100: #f7f0e6;
+  --tg-cream-200: #ede1d0;
+  --tg-cream-300: #e0d0b9;
+  --tg-bark-900: #241710;
+  --tg-bark-800: #33231a;
+  --tg-bark-700: #433024;
+  --tg-clay-700: #4f3929;
+  --tg-clay-600: #6c5444;
+  --tg-clay-350: #ae9a8a;
+  --tg-clay-300: #d6c7b8;
+  --tg-honey-400: #fec759;
+  --tg-honey-200: #fadea7;
+  --tg-honey-600: #a97600;
+  --tg-pistachio-300: #d5e5be;
+  --tg-pistachio-200: #e6ebd2;
+  --tg-pistachio-600: #69883c;
+  --tg-terracotta-500: #e76b4d;
+  --tg-terracotta-600: #d3593b;
+  --tg-terracotta-200: #f1c1b0;
+  --tg-terracotta-700: #88351c;
+
+  /* navy */
+  --tg-navy-700: #17305a;
+  --tg-navy-800: #10244a;
+  --tg-navy-400: #7ba7de;
+  --tg-paper-100: #eff1f7;
+  --tg-paper-200: #e1e5ef;
+  --tg-paper-300: #cfd6e4;
+  --tg-slate-900: #111a2b;
+  --tg-slate-800: #1a2537;
+  --tg-slate-700: #253248;
+  --tg-steel-700: #334057;
+  --tg-steel-600: #4f5c72;
+  --tg-steel-350: #8e9cb2;
+  --tg-steel-300: #c2cad9;
+  --tg-gold-400: #ffd054;
+  --tg-gold-200: #f6e2ae;
+  --tg-gold-600: #a67a00;
+  --tg-aqua-300: #bae9e8;
+  --tg-aqua-200: #d5edf0;
+  --tg-aqua-600: #148b8e;
+  --tg-rose-500: #f16366;
+  --tg-rose-600: #dd5156;
+  --tg-rose-200: #f0bfc4;
+  --tg-rose-700: #92242c;
+
+  /* plum */
+  --tg-plum-700: #4a2350;
+  --tg-plum-800: #3a1a40;
+  --tg-plum-400: #c08ccb;
+  --tg-lilac-100: #f6f0f7;
+  --tg-lilac-200: #ebe0ed;
+  --tg-lilac-300: #dccce0;
+  --tg-fig-900: #1d1020;
+  --tg-fig-800: #2a1b2e;
+  --tg-fig-700: #39263d;
+  --tg-mauve-700: #48364f;
+  --tg-mauve-600: #635369;
+  --tg-mauve-350: #a292a8;
+  --tg-mauve-300: #cdc1d0;
+  --tg-amber-400: #ffca7b;
+  --tg-amber-200: #fadfbf;
+  --tg-amber-600: #a87722;
+  --tg-jade-300: #c0e9d8;
+  --tg-jade-200: #dbede8;
+  --tg-jade-600: #2d8f73;
+  --tg-raspberry-500: #ed5c81;
+  --tg-raspberry-600: #db4c72;
+  --tg-raspberry-200: #f3bcce;
+  --tg-raspberry-700: #8f1e44;
+
+  /* ── 2. Tipografi Tangram ── */
+  --tg-font-display: var(--font-display), "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --tg-font-body: var(--font-body), "Figtree", system-ui, -apple-system, sans-serif;
+  --tg-font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tg-leading-body: 1.5;
+  --tg-leading-tight: 1.2;
+  --tg-leading-display: 1.04;
+  --tg-leading-num: 0.95;
+  --tg-track-display: -0.035em;
+  --tg-track-num: -0.045em;
+  --tg-track-title: -0.02em;
+  --tg-track-caps: 0.12em;
+
+  /* ── 3. Radius & Layout Tangram ── */
+  --tg-radius-sm: 12px;
+  --tg-radius-md: 18px;
+  --tg-radius-lg: 20px;
+  --tg-radius-xl: 28px;
+  --tg-radius-pill: 999px;
+
+  --tg-tile-pad: 22px;
+  --tg-gutter: 16px;
+  --tg-control-h: 44px;
+  --tg-control-h-sm: 36px;
+  --tg-input-h: 46px;
+  --tg-island-w: 256px;
+  --tg-island-rail-w: 78px;
+  --tg-nav-h: 42px;
+  --tg-line-w: 2px;
+  --tg-row-line-w: 1px;
+  --tg-focus-w: 3px;
+  --tg-focus-offset: 2px;
+
+  --tg-dur-1: 120ms;
+  --tg-dur-2: 240ms;
+  --tg-dur-3: 420ms;
+  --tg-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ── 4. Skema Bawaan: Green ── */
+  --tg-scheme-deep: var(--tg-green-700);
+  --tg-scheme-deep-2: var(--tg-green-800);
+  --tg-scheme-lift: var(--tg-green-400);
+  --tg-scheme-tint-1: var(--tg-bone-100);
+  --tg-scheme-tint-2: var(--tg-bone-200);
+  --tg-scheme-tint-3: var(--tg-bone-300);
+  --tg-scheme-shade-1: var(--tg-ink-900);
+  --tg-scheme-shade-2: var(--tg-ink-800);
+  --tg-scheme-shade-3: var(--tg-ink-700);
+  --tg-scheme-mute-1: var(--tg-sage-700);
+  --tg-scheme-mute-2: var(--tg-sage-600);
+  --tg-scheme-mute-3: var(--tg-sage-350);
+  --tg-scheme-mute-4: var(--tg-sage-300);
+  --tg-scheme-accent: var(--tg-butter-400);
+  --tg-scheme-accent-deep: var(--tg-butter-600);
+  --tg-scheme-good: var(--tg-mint-300);
+  --tg-scheme-good-deep: var(--tg-mint-600);
+  --tg-scheme-bad: var(--tg-coral-500);
+  --tg-scheme-bad-deep: var(--tg-rust-700);
+  --tg-scheme-bad-mark: var(--tg-coral-600);
+}
+
+:root,
+[data-tg-scheme] {
+  --tg-bg: var(--tg-scheme-deep);
+  --tg-bg-2: var(--tg-scheme-deep-2);
+  --tg-on-bg: var(--tg-scheme-tint-1);
+  --tg-on-bg-2: color-mix(in srgb, var(--tg-on-bg) 78%, var(--tg-bg));
+  --tg-on-bg-line: color-mix(in srgb, var(--tg-on-bg) 50%, var(--tg-bg));
+  --tg-on-bg-soft: color-mix(in srgb, var(--tg-on-bg) 10%, var(--tg-bg));
+
+  --tg-surface: var(--tg-scheme-tint-1);
+  --tg-surface-2: var(--tg-scheme-tint-2);
+  --tg-inset: var(--tg-scheme-tint-3);
+
+  --tg-ink: var(--tg-scheme-shade-1);
+  --tg-ink-2: var(--tg-scheme-mute-1);
+  --tg-ink-3: var(--tg-scheme-mute-2);
+  --tg-bad-text: var(--tg-scheme-bad-deep);
+
+  --tg-primary: var(--tg-scheme-deep);
+  --tg-primary-2: var(--tg-scheme-deep-2);
+  --tg-primary-ink: var(--tg-scheme-tint-1);
+  --tg-accent: var(--tg-scheme-accent);
+  --tg-accent-ink: var(--tg-scheme-shade-1);
+  --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 45%, var(--tg-surface));
+  --tg-good: var(--tg-scheme-good);
+  --tg-good-soft: color-mix(in srgb, var(--tg-good) 50%, var(--tg-surface));
+  --tg-good-mark: var(--tg-scheme-good-deep);
+  --tg-accent-mark: var(--tg-scheme-accent-deep);
+  --tg-bad: var(--tg-scheme-bad);
+  --tg-bad-soft: color-mix(in srgb, var(--tg-bad) 25%, var(--tg-surface));
+  --tg-bad-mark: var(--tg-scheme-bad-mark);
+
+  --tg-focus: var(--tg-scheme-accent);
+  --tg-line: var(--tg-scheme-shade-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-ink) 12%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-ink) 8%, transparent);
+  --tg-edge: color-mix(in srgb, var(--tg-line) 55%, transparent);
+  --tg-row-line-c: var(--tg-surface-2);
+  --tg-scrim: color-mix(in srgb, var(--tg-scheme-shade-1) 55%, transparent);
+}
+
+/* ── Skema Warna Tangram ── */
+[data-tg-scheme="cocoa"] {
+  --tg-scheme-deep: var(--tg-cocoa-700);
+  --tg-scheme-deep-2: var(--tg-cocoa-800);
+  --tg-scheme-lift: var(--tg-cocoa-400);
+  --tg-scheme-tint-1: var(--tg-cream-100);
+  --tg-scheme-tint-2: var(--tg-cream-200);
+  --tg-scheme-tint-3: var(--tg-cream-300);
+  --tg-scheme-shade-1: var(--tg-bark-900);
+  --tg-scheme-shade-2: var(--tg-bark-800);
+  --tg-scheme-shade-3: var(--tg-bark-700);
+  --tg-scheme-mute-1: var(--tg-clay-700);
+  --tg-scheme-mute-2: var(--tg-clay-600);
+  --tg-scheme-mute-3: var(--tg-clay-350);
+  --tg-scheme-mute-4: var(--tg-clay-300);
+  --tg-scheme-accent: var(--tg-honey-400);
+  --tg-scheme-accent-deep: var(--tg-honey-600);
+  --tg-scheme-good: var(--tg-pistachio-300);
+  --tg-scheme-good-deep: var(--tg-pistachio-600);
+  --tg-scheme-bad: var(--tg-terracotta-500);
+  --tg-scheme-bad-deep: var(--tg-terracotta-700);
+  --tg-scheme-bad-mark: var(--tg-terracotta-600);
+}
+
+[data-tg-scheme="navy"] {
+  --tg-scheme-deep: var(--tg-navy-700);
+  --tg-scheme-deep-2: var(--tg-navy-800);
+  --tg-scheme-lift: var(--tg-navy-400);
+  --tg-scheme-tint-1: var(--tg-paper-100);
+  --tg-scheme-tint-2: var(--tg-paper-200);
+  --tg-scheme-tint-3: var(--tg-paper-300);
+  --tg-scheme-shade-1: var(--tg-slate-900);
+  --tg-scheme-shade-2: var(--tg-slate-800);
+  --tg-scheme-shade-3: var(--tg-slate-700);
+  --tg-scheme-mute-1: var(--tg-steel-700);
+  --tg-scheme-mute-2: var(--tg-steel-600);
+  --tg-scheme-mute-3: var(--tg-steel-350);
+  --tg-scheme-mute-4: var(--tg-steel-300);
+  --tg-scheme-accent: var(--tg-gold-400);
+  --tg-scheme-accent-deep: var(--tg-gold-600);
+  --tg-scheme-good: var(--tg-aqua-300);
+  --tg-scheme-good-deep: var(--tg-aqua-600);
+  --tg-scheme-bad: var(--tg-rose-500);
+  --tg-scheme-bad-deep: var(--tg-rose-700);
+  --tg-scheme-bad-mark: var(--tg-rose-600);
+}
+
+[data-tg-scheme="plum"] {
+  --tg-scheme-deep: var(--tg-plum-700);
+  --tg-scheme-deep-2: var(--tg-plum-800);
+  --tg-scheme-lift: var(--tg-plum-400);
+  --tg-scheme-tint-1: var(--tg-lilac-100);
+  --tg-scheme-tint-2: var(--tg-lilac-200);
+  --tg-scheme-tint-3: var(--tg-lilac-300);
+  --tg-scheme-shade-1: var(--tg-fig-900);
+  --tg-scheme-shade-2: var(--tg-fig-800);
+  --tg-scheme-shade-3: var(--tg-fig-700);
+  --tg-scheme-mute-1: var(--tg-mauve-700);
+  --tg-scheme-mute-2: var(--tg-mauve-600);
+  --tg-scheme-mute-3: var(--tg-mauve-350);
+  --tg-scheme-mute-4: var(--tg-mauve-300);
+  --tg-scheme-accent: var(--tg-amber-400);
+  --tg-scheme-accent-deep: var(--tg-amber-600);
+  --tg-scheme-good: var(--tg-jade-300);
+  --tg-scheme-good-deep: var(--tg-jade-600);
+  --tg-scheme-bad: var(--tg-raspberry-500);
+  --tg-scheme-bad-deep: var(--tg-raspberry-700);
+  --tg-scheme-bad-mark: var(--tg-raspberry-600);
+}
+
+[data-tg-scheme="calm"] {
+  --tg-bg: var(--tg-scheme-tint-2);
+  --tg-bg-2: var(--tg-scheme-tint-3);
+  --tg-on-bg: var(--tg-scheme-shade-1);
+  --tg-on-bg-2: var(--tg-scheme-mute-1);
+  --tg-on-bg-line: var(--tg-scheme-shade-1);
+  --tg-on-bg-soft: color-mix(in srgb, var(--tg-scheme-shade-1) 8%, transparent);
+  --tg-focus: var(--tg-scheme-shade-1);
+}
+
+/* ── Mode Gelap Tangram (kanvas tetap, ubin menjadi tinta dengan teks gading) ── */
+[data-tg-theme="dark"],
+[data-tg-theme="dark"] [data-tg-scheme] {
+  color-scheme: dark;
+  --tg-surface: var(--tg-scheme-shade-1);
+  --tg-surface-2: var(--tg-scheme-shade-2);
+  --tg-inset: var(--tg-scheme-shade-3);
+  --tg-ink: var(--tg-scheme-tint-1);
+  --tg-ink-2: var(--tg-scheme-mute-4);
+  --tg-ink-3: var(--tg-scheme-mute-3);
+  --tg-bad-text: var(--tg-scheme-bad);
+  --tg-accent-mark: var(--tg-scheme-accent);
+  --tg-good-mark: var(--tg-scheme-good);
+  --tg-bad-mark: var(--tg-scheme-bad);
+  --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 18%, var(--tg-surface-2));
+  --tg-good-soft: color-mix(in srgb, var(--tg-good) 18%, var(--tg-surface-2));
+  --tg-bad-soft: color-mix(in srgb, var(--tg-bad) 20%, var(--tg-surface-2));
+  --tg-line: var(--tg-scheme-tint-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-scheme-tint-1) 14%, transparent);
+  --tg-line-3: color-mix(in srgb, var(--tg-scheme-tint-1) 8%, transparent);
+  --tg-edge: color-mix(in srgb, var(--tg-scheme-tint-1) 50%, transparent);
+  --tg-row-line-c: var(--tg-surface-2);
+}
+
+[data-tg-density="compact"] {
+  --tg-radius-xl: 20px;
+  --tg-tile-pad: 18px;
+  --tg-gutter: 12px;
+  --tg-control-h: 40px;
+  --tg-control-h-sm: 32px;
+  --tg-input-h: 42px;
+  --tg-nav-h: 38px;
+}
+
+[data-tg-island="rail"] {
+  --tg-island-w: var(--tg-island-rail-w);
+}
+
+/* ── Focus ring mengikuti permukaan ── */
+.tg-tile,
+.tg-island,
+.tg-drawer {
+  --tg-focus: var(--tg-ink);
+}
+
+[data-tg-theme="dark"] .tg-tile,
+[data-tg-theme="dark"] .tg-island,
+[data-tg-theme="dark"] .tg-drawer {
+  --tg-focus: var(--tg-scheme-accent);
+}
+
+/* Ubin berwarna tetap memakai teks gelap di mode terang maupun gelap */
+.tg-tile--butter,
+.tg-tile--mint,
+.tg-tile--coral,
+.tg-plan {
+  --tg-surface: var(--tg-scheme-tint-1);
+  --tg-ink: var(--tg-scheme-shade-1);
+  --tg-ink-2: var(--tg-scheme-mute-1);
+  --tg-ink-3: var(--tg-scheme-mute-1);
+  --tg-surface-2: color-mix(in srgb, var(--tg-scheme-shade-1) 9%, transparent);
+  --tg-line: var(--tg-scheme-shade-1);
+  --tg-line-2: color-mix(in srgb, var(--tg-scheme-shade-1) 14%, transparent);
+  --tg-edge: color-mix(in srgb, var(--tg-scheme-shade-1) 55%, transparent);
+  --tg-focus: var(--tg-scheme-shade-1);
+  color: var(--tg-scheme-shade-1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-family: var(--tg-font-body);
+    font-size: 14px;
+    line-height: var(--tg-leading-body);
+    background: var(--tg-bg);
+    color: var(--tg-on-bg);
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--tg-font-display);
+    font-optical-sizing: auto;
+    letter-spacing: var(--tg-track-title);
+  }
+
+  h1 {
+    font-weight: 800;
+    line-height: var(--tg-leading-display);
+    letter-spacing: var(--tg-track-display);
   }
 
   code,
   pre,
   .font-mono {
-    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--tg-font-mono);
   }
 
-  /* Aturan R-39: pointer cursor pada seluruh kontrol aktif */
   a[href],
   button:not(:disabled),
   summary,
@@ -51,22 +408,514 @@
   input[type="radio"]:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="tab"]:not([aria-disabled="true"]),
-  [role="switch"]:not([aria-disabled="true"]) {
+  [role="radio"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
 
   button:disabled,
   select:disabled,
-  input:disabled,
-  [aria-disabled="true"] {
+  input:disabled {
     cursor: not-allowed;
   }
 
-  /* Aturan R-32: indikator fokus kontras tinggi untuk navigasi keyboard */
   :focus-visible {
-    outline: 3px solid #f6d34b;
-    outline-offset: 2px;
+    outline: var(--tg-focus-w) solid var(--tg-focus);
+    outline-offset: var(--tg-focus-offset);
   }
+}
+
+/* ============================================================================
+ * KOMPONEN RESEP TANGRAM (.tg-*)
+ * ============================================================================ */
+@layer components {
+  .tg-app {
+    display: grid;
+    grid-template-columns: var(--tg-island-w) minmax(0, 1fr);
+    gap: var(--tg-gutter);
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--tg-gutter);
+    transition: grid-template-columns var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tg-gutter);
+    min-width: 0;
+  }
+
+  .tg-island {
+    position: sticky;
+    top: var(--tg-gutter);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: calc(100vh - var(--tg-gutter) * 2);
+    min-height: 540px;
+    padding: 20px 14px 14px;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+  }
+
+  .tg-brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 6px 4px;
+    color: var(--tg-ink);
+    text-decoration: none;
+  }
+
+  .tg-brand b {
+    font-family: var(--tg-font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tg-track-display);
+  }
+
+  .tg-nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .tg-nav__sec {
+    padding: 10px 14px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: var(--tg-track-caps);
+    color: var(--tg-ink-3);
+    text-transform: uppercase;
+  }
+
+  .tg-nav__item {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    height: var(--tg-nav-h);
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tg-ink-2);
+    text-align: start;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2);
+  }
+
+  .tg-nav__item:hover {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-nav__item.is-active {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--tg-good);
+    border-radius: var(--tg-radius-lg);
+  }
+
+  /* Mode Rail untuk sidebar desktop */
+  [data-tg-island="rail"] .tg-island {
+    padding: 18px 10px 12px;
+    align-items: center;
+  }
+
+  [data-tg-island="rail"] .tg-island .tg-brand b,
+  [data-tg-island="rail"] .tg-island .tg-nav__sec,
+  [data-tg-island="rail"] .tg-island .tg-nav__label,
+  [data-tg-island="rail"] .tg-island .tg-plan-detail,
+  [data-tg-island="rail"] .tg-island .tg-user-detail {
+    display: none;
+  }
+
+  [data-tg-island="rail"] .tg-island .tg-nav__item {
+    justify-content: center;
+    width: 52px;
+    padding: 0;
+  }
+
+  /* Page head di atas kanvas */
+  .tg-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8px 6px 2px;
+    color: var(--tg-on-bg);
+  }
+
+  .tg-head__title {
+    margin: 0;
+    font-family: var(--tg-font-display);
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--tg-on-bg);
+  }
+
+  .tg-head__sub {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--tg-on-bg-2);
+  }
+
+  /* Grid bento 12 kolom */
+  .tg-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--tg-gutter);
+  }
+
+  /* Ubin Tangram: flat, 28px radius, tanpa border & tanpa shadow */
+  .tg-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: var(--tg-tile-pad);
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border-radius: var(--tg-radius-xl);
+  }
+
+  .tg-tile--butter {
+    background: var(--tg-accent);
+  }
+
+  .tg-tile--mint {
+    background: var(--tg-good);
+  }
+
+  .tg-tile--coral {
+    background: var(--tg-bad);
+  }
+
+  .tg-tile--green {
+    background: var(--tg-bg-2);
+    color: var(--tg-on-bg);
+  }
+
+  .tg-tile--inset {
+    background: var(--tg-surface-2);
+  }
+
+  .tg-inset {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-md);
+  }
+
+  .tg-caps {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: var(--tg-track-caps);
+    color: var(--tg-ink-3);
+    text-transform: uppercase;
+  }
+
+  .tg-num {
+    font-family: var(--tg-font-display);
+    font-weight: 800;
+    line-height: var(--tg-leading-num);
+    letter-spacing: var(--tg-track-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tombol pil Tangram */
+  .tg-btn {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tg-control-h);
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tg-ink);
+    white-space: nowrap;
+    background: var(--tg-surface);
+    border: var(--tg-line-w) solid transparent;
+    border-radius: var(--tg-radius-pill);
+    transition:
+      background-color var(--tg-dur-2),
+      color var(--tg-dur-2),
+      border-color var(--tg-dur-2),
+      opacity var(--tg-dur-2);
+  }
+
+  .tg-btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .tg-btn--sm {
+    min-height: var(--tg-control-h-sm);
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .tg-btn--primary {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-btn--primary:hover {
+    background: var(--tg-primary-2);
+  }
+
+  .tg-btn--accent {
+    color: var(--tg-accent-ink);
+    background: var(--tg-accent);
+  }
+
+  .tg-btn--accent:hover {
+    filter: brightness(0.96);
+  }
+
+  .tg-btn--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  .tg-btn--soft {
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+  }
+
+  .tg-btn--soft:hover {
+    background: var(--tg-inset);
+  }
+
+  .tg-btn--line {
+    color: var(--tg-ink);
+    background: transparent;
+    border-color: var(--tg-edge);
+  }
+
+  .tg-btn--ghost {
+    color: var(--tg-on-bg);
+    background: transparent;
+    border-color: var(--tg-on-bg-line);
+  }
+
+  .tg-btn--ghost:hover {
+    border-color: var(--tg-on-bg);
+  }
+
+  .tg-btn--danger {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+  }
+
+  /* Chip pil Tangram */
+  .tg-chip {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-chip--good {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-good);
+  }
+
+  .tg-chip--warn {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-accent);
+  }
+
+  .tg-chip--bad {
+    color: var(--tg-scheme-shade-1);
+    background: var(--tg-bad);
+  }
+
+  .tg-chip--primary {
+    color: var(--tg-primary-ink);
+    background: var(--tg-primary);
+  }
+
+  .tg-chip--ink {
+    color: var(--tg-surface);
+    background: var(--tg-ink);
+  }
+
+  /* Input pil Tangram */
+  .tg-input-pill {
+    min-height: var(--tg-input-h);
+    width: 100%;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tg-ink);
+    background: var(--tg-surface-2);
+    border: var(--tg-line-w) solid transparent;
+    border-radius: var(--tg-radius-pill);
+    transition: background-color var(--tg-dur-2), border-color var(--tg-dur-2);
+  }
+
+  .tg-input-pill::placeholder {
+    color: var(--tg-ink-3);
+  }
+
+  .tg-input-pill:focus {
+    background: var(--tg-surface);
+    border-color: var(--tg-edge);
+    outline: none;
+  }
+
+  /* Track progres pil Tangram */
+  .tg-track {
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    background: var(--tg-line-2);
+    border-radius: var(--tg-radius-pill);
+  }
+
+  .tg-track--thin {
+    height: 8px;
+  }
+
+  .tg-track__fill {
+    display: block;
+    height: 100%;
+    background: var(--tg-primary);
+    border-radius: var(--tg-radius-pill);
+    transition: width var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-track__fill--ink {
+    background: var(--tg-line);
+  }
+
+  .tg-track__fill--good {
+    background: var(--tg-good-mark);
+  }
+
+  /* Tabel bersih Tangram */
+  .tg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tg-table th {
+    padding: 10px 12px 10px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--tg-ink-3);
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--tg-surface-2);
+  }
+
+  .tg-table td {
+    padding: 12px 12px 12px 0;
+    color: var(--tg-ink-2);
+    vertical-align: middle;
+    border-bottom: var(--tg-row-line-w) solid var(--tg-row-line-c);
+  }
+
+  /* Skip link */
+  .tg-skip {
+    position: fixed;
+    top: var(--tg-gutter);
+    left: 50%;
+    z-index: 120;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tg-ink);
+    background: var(--tg-surface);
+    border: 2px solid var(--tg-line);
+    border-radius: var(--tg-radius-pill);
+    transform: translate(-50%, -180%);
+    transition: transform var(--tg-dur-2) var(--tg-ease-out);
+  }
+
+  .tg-skip:focus-visible {
+    transform: translate(-50%, 0);
+  }
+
+  @media (max-width: 1023px) {
+    .tg-app {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px;
+    }
+  }
+}
+
+/* Harmonisasi mode gelap & skema warna untuk kelas utilitas legacy */
+[data-tg-theme="dark"] .bg-\[\#F6F3EB\] {
+  background-color: var(--tg-surface) !important;
+  color: var(--tg-ink) !important;
+}
+
+[data-tg-theme="dark"] .bg-\[\#EFECE3\],
+[data-tg-theme="dark"] .bg-\[\#E7E2D4\] {
+  background-color: var(--tg-surface-2) !important;
+  color: var(--tg-ink) !important;
+}
+
+[data-tg-theme="dark"] .bg-\[\#FFFFFF\],
+[data-tg-theme="dark"] .bg-white {
+  background-color: var(--tg-surface-2) !important;
+  color: var(--tg-ink) !important;
+}
+
+[data-tg-theme="dark"] .text-\[\#11241E\] {
+  color: var(--tg-ink) !important;
+}
+
+[data-tg-theme="dark"] .text-\[\#42544D\],
+[data-tg-theme="dark"] .text-\[\#2B433A\] {
+  color: var(--tg-ink-2) !important;
+}
+
+[data-tg-theme="dark"] .border-\[\#DDD7C7\],
+[data-tg-theme="dark"] .border-\[\#CFC8B6\] {
+  border-color: var(--tg-line-2) !important;
+}
+
+/* Pastikan kanvas luar selalu mengikuti skema warna aktif */
+.bg-\[\#164435\] {
+  background-color: var(--tg-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
