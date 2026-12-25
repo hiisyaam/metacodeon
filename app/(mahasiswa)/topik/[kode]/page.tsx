@@ -536,13 +536,13 @@ export default function HalamanJalurTopikLinear({
 
                   <div className="grid gap-3 md:grid-cols-2">
                     <div className="tg-inset space-y-1.5 p-4">
-                      <span className="tg-caps">Analogi Sehari-hari</span>
+                      <span className="tg-caps">Contoh Penerapan Komputasi</span>
                       <p className="text-sm tg-prosa text-[var(--tg-ink)]">
                         <TeksKode teks={pengantarKelompok.analogiSingkat} />
                       </p>
                     </div>
                     <div className="tg-inset space-y-1.5 p-4">
-                      <span className="tg-caps">Kenapa Struktur Ini Penting?</span>
+                      <span className="tg-caps">Perbandingan Mekanisme</span>
                       <p className="text-sm tg-prosa text-[var(--tg-ink)]">
                         <TeksKode teks={pengantarKelompok.perbandinganSingkat} />
                       </p>
@@ -568,7 +568,7 @@ export default function HalamanJalurTopikLinear({
                   <div className="rounded-[20px] bg-[var(--tg-good-soft)] p-4 text-[var(--tg-ink)]">
                     <div className="flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-[var(--tg-good-mark)]" aria-hidden="true" />
-                      <span className="tg-caps">Bayangkan Seperti Ini</span>
+                      <span className="tg-caps">Penerapan pada Sistem Nyata</span>
                     </div>
                     <p className="mt-1.5 text-sm tg-prosa">
                       <TeksKode teks={pengantarTopik.analogiNyata} />
