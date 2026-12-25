@@ -20,35 +20,35 @@ export const DAFTAR_KELOMPOK_LENGKAP: DefinisiKelompokLengkap[] = [
     urutan: 1,
     nama: "Linked List",
     deskripsi:
-      "Struktur data dinamis berbasis node dan pointer: Singly, Doubly, dan Circular Linked List.",
+      "Struktur linear berbasis node dan pointer yang memungkinkan penambahan serta penghapusan dinamis tanpa menggeser elemen memori (Singly, Doubly, dan Circular Linked List).",
   },
   {
     kode: "QUE",
     urutan: 2,
     nama: "Queue",
     deskripsi:
-      "Struktur antrean FIFO melingkar (Circular Array Queue) dan antrean berprioritas (Priority Queue).",
+      "Struktur antrean beraturan yang menjaga urutan masuk-keluar data secara konsisten melalui Circular Array Queue (FIFO) dan Priority Queue berbasis tingkat urgensi.",
   },
   {
     kode: "STK",
     urutan: 3,
     nama: "Stack",
     deskripsi:
-      "Struktur tumpukan LIFO berbasis array, linked list, serta penerapannya pada konversi dan evaluasi Infix/Postfix.",
+      "Struktur tumpukan LIFO yang memusatkan akses pada puncak (top) menggunakan array maupun linked list, serta penerapannya pada konversi dan evaluasi Infix/Postfix.",
   },
   {
     kode: "TREE",
     urutan: 4,
     nama: "Tree",
     deskripsi:
-      "Struktur pohon hierarkis dari Binary Tree, Complete Binary Tree, Max-Heap, BST, hingga AVL Tree seimbang.",
+      "Struktur hierarkis bercabang yang memangkas ruang penelusuran dan pencarian melalui Binary Tree, Complete Binary Tree, Max-Heap, BST, hingga AVL Tree seimbang otomatis.",
   },
   {
     kode: "GRAPH",
     urutan: 5,
     nama: "Graph",
     deskripsi:
-      "Representasi jaringan simpul dan sisi (Adjacency Matrix & List) serta penelusuran BFS dan DFS.",
+      "Struktur jaringan simpul dan sisi untuk memodelkan relasi bercabang maupun bersiklus lewat Adjacency Matrix, Adjacency List, serta penelusuran BFS dan DFS.",
   },
 ];
 
