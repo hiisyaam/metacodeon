@@ -1,7 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { periksaOtorisasiPengguna } from "@/lib/otentikasi/sesi";
-import { hitungMatriksOperasiTopik } from "@/lib/ronde/bantu-ronde";
+import {
+  ambilJalurTopik,
+  ambilTopikBerikutnya,
+  SEMUA_JALUR_TOPIK,
+} from "@/lib/konten/katalog-jalur-lengkap";
+
+interface CatatanGrindingDb {
+  modul_kode: string;
+  skor: number;
+  lulus: boolean;
+  percobaan: number;
+  jawaban_terakhir: Record<string, unknown> | null;
+  selesai_pada: string | null;
+}
 
 export async function GET(
   _permintaan: NextRequest,
@@ -16,17 +29,9 @@ export async function GET(
   }
 
   const { kode } = await konteks.params;
-  const supabase = await createClient();
+  const jalur = ambilJalurTopik(kode);
 
-  const { data: topik, error: galatTopik } = await supabase
-    .from("topik")
-    .select(
-      "id, kode, nama, deskripsi, renderer, kerangka_kelas, mode_level, level_buka_operasi_berikut, kelompok_materi(kode, nama)",
-    )
-    .eq("kode", kode)
-    .maybeSingle();
-
-  if (galatTopik || !topik) {
+  if (!jalur) {
     return NextResponse.json(
       {
         galat: {
@@ -38,84 +43,235 @@ export async function GET(
     );
   }
 
-  const [resOperasi, resLevel, resSemuaTopik] = await Promise.all([
-    supabase
-      .from("operasi")
-      .select(
-        "id, kode, nama, signature, ringkasan, urutan, wajib, prasyarat_id, tag_kasus",
-      )
-      .eq("topik_id", topik.id)
-      .eq("status", "terbit")
-      .order("urutan", { ascending: true }),
-    supabase
-      .from("level_kesulitan")
-      .select("id, kode, nama, julukan, deskripsi, aturan")
-      .order("id", { ascending: true }),
-    supabase
-      .from("topik")
-      .select("kode, nama")
-      .eq("status", "terbit")
-      .in("kode", ["TP-SLL", "TP-STKA", "TP-QUE"])
-      .order("urutan", { ascending: true }),
-  ]);
+  const supabase = await createClient();
+  const kodeModulDicari = [
+    ...jalur.operasiInti.map((op) => `GRINDING::${jalur.kode}::${op.kode}`),
+    `UJIAKHIR::${jalur.kode}`,
+  ];
 
-  const daftarOperasi = resOperasi.data || [];
-  let daftarProgres: {
-    operasi_id: string;
-    level_id: number;
-    status: string;
-    ronde_selesai: number;
-    ronde_bersih: number;
-    streak: number;
-    kasus_terpenuhi: string[];
-  }[] = [];
-
-  if (auth.pengguna.mahasiswaId && daftarOperasi.length > 0) {
-    const { data: prog } = await supabase
-      .from("progres_belajar")
-      .select(
-        "operasi_id, level_id, status, ronde_selesai, ronde_bersih, streak, kasus_terpenuhi",
-      )
+  let catatan: CatatanGrindingDb[] = [];
+  if (auth.pengguna.mahasiswaId) {
+    const { data } = await supabase
+      .from("progres_pemanasan")
+      .select("modul_kode, skor, lulus, percobaan, jawaban_terakhir, selesai_pada")
       .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
-      .in(
-        "operasi_id",
-        daftarOperasi.map((o) => o.id),
-      );
-    daftarProgres = prog || [];
+      .in("modul_kode", kodeModulDicari);
+    catatan = (data || []) as CatatanGrindingDb[];
   }
 
-  const matriksOperasi = hitungMatriksOperasiTopik(
-    daftarOperasi,
-    daftarProgres,
-    topik.mode_level,
-    topik.level_buka_operasi_berikut,
+  const petaCatatan = new Map<string, CatatanGrindingDb>(
+    catatan.map((c) => [c.modul_kode, c]),
   );
 
-  const totalUnit = matriksOperasi.length * 6;
-  const unitDikuasai = matriksOperasi.reduce((a, o) => a + o.jumlahDikuasai, 0);
-  const persenUnit =
-    totalUnit > 0 ? Math.round((unitDikuasai / totalUnit) * 100) : 0;
+  // Bangun daftar operasi linear (tanpa membocorkan kunci jawaban soal grinding)
+  const daftarOperasiPublik = jalur.operasiInti.map((op, idx) => {
+    const rec = petaCatatan.get(`GRINDING::${jalur.kode}::${op.kode}`);
+    const selesai = Boolean(rec?.lulus);
+    const jawabanTersimpan =
+      (rec?.jawaban_terakhir?.jawaban as Record<string, string> | undefined) || {};
 
-  const kelompokObj = Array.isArray(topik.kelompok_materi)
-    ? topik.kelompok_materi[0]
-    : topik.kelompok_materi;
+    return {
+      kode: op.kode,
+      urutan: op.urutan,
+      indeks: idx,
+      nama: op.nama,
+      signature: op.signature,
+      ringkasan: op.ringkasan,
+      penjelasanKonsep: op.penjelasanKonsep,
+      poinPenting: op.poinPenting,
+      contohKodeJava: op.contohKodeJava,
+      bingkaiVisual: op.bingkaiVisual,
+      soalGrinding: op.soalGrinding.map((s) => ({
+        id: s.id,
+        indikator: s.indikator,
+        pertanyaan: s.pertanyaan,
+        petunjuk: s.petunjuk,
+        opsi: s.opsi.map((o) => ({ id: o.id, teks: o.teks })),
+      })),
+      progres: {
+        selesai,
+        skor: rec ? Number(rec.skor || 0) : null,
+        percobaan: rec ? Number(rec.percobaan || 0) : 0,
+        jawabanTersimpan,
+      },
+    };
+  });
+
+  // Tentukan operasi aktif otomatis (operasi pertama yang belum selesai)
+  const indeksBelumSelesai = daftarOperasiPublik.findIndex(
+    (o) => !o.progres.selesai,
+  );
+  const semuaOperasiTuntas = indeksBelumSelesai === -1;
+  const indeksOperasiAktif = semuaOperasiTuntas
+    ? daftarOperasiPublik.length - 1
+    : indeksBelumSelesai;
+
+  const recUji = petaCatatan.get(`UJIAKHIR::${jalur.kode}`);
+  const detailUji = (recUji?.jawaban_terakhir || {}) as {
+    skorK1?: number;
+    skorK2?: number;
+    tahapanSekarang?: number;
+  };
+
+  const jumlahOpSelesai = daftarOperasiPublik.filter((o) => o.progres.selesai).length;
+  const totalLangkah = daftarOperasiPublik.length + 1;
+  const langkahSelesai = jumlahOpSelesai + (recUji?.lulus ? 1 : 0);
+
+  const topikBerikut = ambilTopikBerikutnya(jalur.kode);
+  const topikKelompokSama = SEMUA_JALUR_TOPIK.filter(
+    (t) => t.kelompokKode === jalur.kelompokKode,
+  ).map((t) => ({ kode: t.kode, nama: t.nama }));
 
   return NextResponse.json({
     topik: {
-      kode: topik.kode,
-      nama: topik.nama,
-      deskripsi: topik.deskripsi,
-      renderer: topik.renderer,
-      kerangkaKelas: topik.kerangka_kelas,
-      modeLevel: topik.mode_level,
-      levelBukaOperasiBerikut: topik.level_buka_operasi_berikut,
-      kelompokNama: kelompokObj?.nama || "",
-      unitDikuasai,
-      totalUnit,
-      persenUnit,
+      kode: jalur.kode,
+      nama: jalur.nama,
+      deskripsi: jalur.deskripsi,
+      kelompokKode: jalur.kelompokKode,
+      kelompokNama: jalur.kelompokNama,
+      jenisVisual: jalur.jenisVisual,
+      kerangkaKelasJava: jalur.kerangkaKelasJava,
+      pengantarMateri: jalur.pengantarMateri,
+      persenTuntas: Math.round((langkahSelesai / totalLangkah) * 100),
+      jumlahOpSelesai,
+      totalOperasi: daftarOperasiPublik.length,
     },
-    daftarLevel: resLevel.data || [],
-    topikCepat: resSemuaTopik.data || [],
-    operasi: matriksOperasi,
+    operasiInti: daftarOperasiPublik,
+    indeksOperasiAktif,
+    semuaOperasiTuntas,
+    ujiAkhir: {
+      judulTantangan: jalur.ujiAkhir.judulTantangan,
+      konteksKasus: jalur.ujiAkhir.konteksKasus,
+      narasiKasus: jalur.ujiAkhir.narasiKasus,
+      terbuka: semuaOperasiTuntas,
+      lulus: Boolean(recUji?.lulus),
+      skor: recUji?.lulus ? Number(recUji.skor || 0) : null,
+      skorK1: typeof detailUji.skorK1 === "number" ? detailUji.skorK1 : null,
+      skorK2: typeof detailUji.skorK2 === "number" ? detailUji.skorK2 : null,
+      tahapanSekarang: detailUji.tahapanSekarang ?? 1,
+    },
+    topikKelompokSama,
+    topikBerikut: topikBerikut
+      ? { kode: topikBerikut.kode, nama: topikBerikut.nama }
+      : null,
+  });
+}
+
+export async function POST(
+  permintaan: NextRequest,
+  konteks: { params: Promise<{ kode: string }> },
+) {
+  const auth = await periksaOtorisasiPengguna();
+  if (!auth.terotorisasi || !auth.pengguna.mahasiswaId) {
+    return NextResponse.json(
+      {
+        galat: {
+          kode: auth.terotorisasi ? "KHUSUS_MAHASISWA" : auth.kodeGalat,
+          pesan: auth.terotorisasi
+            ? "Silakan masuk memakai akun pelajar untuk menyimpan latihan."
+            : auth.pesan,
+        },
+      },
+      { status: auth.terotorisasi ? 403 : auth.statusHttp },
+    );
+  }
+
+  const { kode } = await konteks.params;
+  const jalur = ambilJalurTopik(kode);
+  if (!jalur) {
+    return NextResponse.json(
+      { galat: { kode: "TOPIK_TIDAK_DITEMUKAN", pesan: "Topik tidak ditemukan." } },
+      { status: 404 },
+    );
+  }
+
+  const badan = await permintaan.json();
+  const operasiKode = String(badan?.operasiKode || "");
+  const jawabanUser = (badan?.jawaban || {}) as Record<string, string>;
+
+  const op = jalur.operasiInti.find((o) => o.kode === operasiKode);
+  if (!op) {
+    return NextResponse.json(
+      { galat: { kode: "OPERASI_TIDAK_DITEMUKAN", pesan: "Operasi tidak ditemukan di topik ini." } },
+      { status: 404 },
+    );
+  }
+
+  // Periksa seluruh butir grinding operasi secara server-side
+  const hasilPerSoal = op.soalGrinding.map((s) => {
+    const dipilih = String(jawabanUser[s.id] || "");
+    const opsiDipilih = s.opsi.find((o) => o.id === dipilih);
+    const opsiBenar = s.opsi.find((o) => o.benar);
+    const benar = Boolean(opsiDipilih?.benar);
+    return {
+      id: s.id,
+      indikator: s.indikator,
+      dipilih,
+      benar,
+      alasan:
+        opsiDipilih?.alasan ||
+        (benar ? "Jawabanmu tepat!" : opsiBenar?.alasan || "Coba periksa kembali konsepnya."),
+    };
+  });
+
+  const jumlahBenar = hasilPerSoal.filter((h) => h.benar).length;
+  const totalSoal = op.soalGrinding.length;
+  const skor = totalSoal > 0 ? Math.round((jumlahBenar / totalSoal) * 100) : 100;
+  const lulus = jumlahBenar === totalSoal;
+
+  // Catat bukti indikator (0..1) untuk integrasi langsung ke rapor K1 & K2
+  const buktiIndikator = hasilPerSoal.map((h) => ({
+    indikator_id: h.indikator,
+    skor: h.benar ? 1 : 0,
+    dibuat_pada: new Date().toISOString(),
+  }));
+
+  const supabase = await createClient();
+  const modulKode = `GRINDING::${jalur.kode}::${op.kode}`;
+
+  const { data: lama } = await supabase
+    .from("progres_pemanasan")
+    .select("id, skor, lulus, percobaan")
+    .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
+    .eq("modul_kode", modulKode)
+    .maybeSingle();
+
+  const percobaanBaru = (lama?.percobaan ?? 0) + 1;
+  const skorSimpan = lama ? Math.max(Number(lama.skor || 0), skor) : skor;
+  const lulusSimpan = Boolean(lama?.lulus) || lulus;
+
+  const payloadSimpan = {
+    mahasiswa_id: auth.pengguna.mahasiswaId,
+    modul_kode: modulKode,
+    skor: skorSimpan,
+    lulus: lulusSimpan,
+    percobaan: percobaanBaru,
+    jawaban_terakhir: {
+      topikKode: jalur.kode,
+      operasiKode: op.kode,
+      jawaban: jawabanUser,
+      skorTerakhir: skor,
+      buktiIndikator,
+    },
+    selesai_pada: lulusSimpan ? new Date().toISOString() : null,
+  };
+
+  if (lama) {
+    await supabase
+      .from("progres_pemanasan")
+      .update(payloadSimpan)
+      .eq("id", lama.id);
+  } else {
+    await supabase.from("progres_pemanasan").insert(payloadSimpan);
+  }
+
+  return NextResponse.json({
+    operasiKode: op.kode,
+    skor,
+    jumlahBenar,
+    totalSoal,
+    lulus,
+    percobaan: percobaanBaru,
+    hasilPerSoal,
   });
 }
