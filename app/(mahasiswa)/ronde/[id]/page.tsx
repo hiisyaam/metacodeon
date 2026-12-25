@@ -25,13 +25,23 @@ import {
   PemutarVisualisasi,
   VisualStrukturData,
 } from "@/components/visual/VisualStrukturData";
-import { KartuButir, type DataButirKlien } from "@/components/asesmen/KartuButir";
+import {
+  KartuButir,
+  type DataButirKlien,
+} from "@/components/asesmen/KartuButir";
 import {
   SusunKartu,
   type KartuBankKlien,
   type SlotSusunKlien,
 } from "@/components/dnd/SusunKartu";
 import { EditorKodeJava } from "@/components/editor/EditorKodeJava";
+import { BlokKodeVSCode } from "@/components/kode/TampilanKodeVSCode";
+import { TeksKode } from "@/components/kode/TeksKode";
+import {
+  ambilInfoLevel,
+  formatLabelLevel,
+  labelTagKasus,
+} from "@/lib/tampilan/label-mahasiswa";
 import type {
   BingkaiVisual,
   KeadaanStrukturData,
@@ -112,13 +122,13 @@ export default function HalamanRuangRonde({
         const query = tahapKustom ? `?lihatTahap=${tahapKustom}` : "";
         const res = await fetch(`/api/ronde/${id}${query}`);
         if (!res.ok) {
-          setGalat("Ronde latihan tidak ditemukan atau kamu belum punya akses.");
+          setGalat("Sesi latihan tidak ditemukan atau kamu belum punya akses.");
           return;
         }
         const json: DataRondeKlien = await res.json();
         setData(json);
       } catch {
-        setGalat("Koneksi terputus saat memuat ruang ronde.");
+        setGalat("Koneksi terputus saat memuat ruang latihan.");
       } finally {
         setMemuat(false);
       }
@@ -239,14 +249,18 @@ export default function HalamanRuangRonde({
 
   if (memuat) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
         <UbinBento className="flex min-h-[65vh] flex-col items-center justify-center p-8">
           <Loader2
             className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
             aria-hidden="true"
           />
           <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-muted)]">
-            Membuka ruang kerja ronde latihan...
+            Membuka ruang latihan...
           </p>
         </UbinBento>
       </KerangkaAplikasi>
@@ -255,10 +269,14 @@ export default function HalamanRuangRonde({
 
   if (galat || !data) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
         <UbinBento className="p-8">
           <h1 className="font-display text-xl font-extrabold text-[var(--tg-ink)]">
-            Ruang ronde belum bisa dibuka
+            Ruang latihan belum bisa dibuka
           </h1>
           <p className="mt-2 text-sm text-[var(--tg-ink-muted)]">{galat}</p>
           <div className="mt-5">
@@ -272,26 +290,34 @@ export default function HalamanRuangRonde({
   }
 
   const tahap = data.tahapan;
-  const gagalTahapAktif = data.rondeInfo.percobaanPerTahap[data.tahapanSekarang] ?? 0;
-  const batasTahapAktif = data.rondeInfo.batasPercobaanTahap[data.tahapanSekarang] ?? 3;
-  const proyeksiBersih =
+  const infoLevel = ambilInfoLevel(data.level);
+  const gagalTahapAktif =
+    data.rondeInfo.percobaanPerTahap[data.tahapanSekarang] ?? 0;
+  const batasTahapAktif =
+    data.rondeInfo.batasPercobaanTahap[data.tahapanSekarang] ?? 3;
+  const proyeksiMandiri =
     !data.rondeInfo.solusiDibuka &&
     data.rondeInfo.hintDibuka <= data.rondeInfo.maksHintBersih &&
     gagalTahapAktif <= batasTahapAktif;
 
-  const persenRondeBersih =
+  const persenSesiMandiri =
     (data.progresUnit.rondeBersih /
       Math.max(1, data.progresUnit.targetRondeBersih)) *
     100;
   const persenStreak =
-    (data.progresUnit.streak / Math.max(1, data.progresUnit.targetStreak)) * 100;
+    (data.progresUnit.streak / Math.max(1, data.progresUnit.targetStreak)) *
+    100;
 
   return (
-    <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+    <KerangkaAplikasi
+      peran="mahasiswa"
+      namaPengguna={namaUser}
+      subLabelPengguna={subLabel}
+    >
       <div className="space-y-4">
         <KepalaHalaman
-          judul={`${data.topik.nama} / ${data.operasi.nama} · L${data.level}`}
-          subjudul={`Konteks kasus: ${data.konteks} (${data.tagKasus}) · ${data.levelNama}`}
+          judul={`${data.topik.nama} · ${data.operasi.nama}`}
+          subjudul={`${formatLabelLevel(data.level)} · ${data.konteks} (${labelTagKasus(data.tagKasus)})`}
           aksi={
             <>
               <Link
@@ -302,7 +328,7 @@ export default function HalamanRuangRonde({
                 <span>Matriks</span>
               </Link>
               <KepingStatus nada="warn">
-                Ronde ke-{data.rondeKe} · {data.tagKasus}
+                Sesi ke-{data.rondeKe} · {labelTagKasus(data.tagKasus)}
               </KepingStatus>
               <button
                 type="button"
@@ -318,11 +344,11 @@ export default function HalamanRuangRonde({
 
         {/* Layout 2 kolom: Area tahapan aktif (kiri) + Panel Progres (kanan) */}
         <div className="tg-bento">
-          <section className="tg-tile justify-between lg:col-span-9">
+          <section className="tg-tile col-span-12 justify-between lg:col-span-9">
             <div className="space-y-5">
-              {/* Stepper 6 tahapan (pil penuh) */}
+              {/* Stepper 6 tahapan */}
               <ol
-                aria-label="Tahapan ronde pembelajaran"
+                aria-label="Tahapan sesi pembelajaran"
                 className="flex flex-wrap items-center gap-1.5"
               >
                 {DAFTAR_TAHAP.map((t) => {
@@ -374,7 +400,7 @@ export default function HalamanRuangRonde({
                         Tahap 1 dari 6 · Pahami Konsep Inti
                       </span>
                       <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
-                        Cara Kerja {data.operasi.nama}
+                        Cara Kerja <TeksKode teks={data.operasi.nama} />
                       </h2>
                     </div>
 
@@ -384,15 +410,18 @@ export default function HalamanRuangRonde({
                           .split("\n\n")
                           .map((paragraf, i) => (
                             <p key={i} className="whitespace-pre-line">
-                              {paragraf.replace(/^###\s*/, "")}
+                              <TeksKode
+                                teks={paragraf.replace(/^###\s*/, "")}
+                              />
                             </p>
                           ))}
                       </div>
                     ) : (
                       <div className="tg-inset p-5 text-sm text-[var(--tg-ink-muted)]">
-                        Di Level 5 ringkasan konsep disembunyikan supaya kamu
-                        mengingat konsepnya sendiri. Kalau perlu menyegarkan
-                        ingatan, klik tombol <strong>Konsep</strong> di kanan atas.
+                        Di Level 5 (Tantangan Mandiri) ringkasan konsep
+                        disembunyikan supaya kamu mengingat alurnya sendiri.
+                        Kalau perlu menyegarkan ingatan, buka tombol{" "}
+                        <strong>Konsep</strong> di kanan atas.
                       </div>
                     )}
 
@@ -454,7 +483,7 @@ export default function HalamanRuangRonde({
 
                     <div className="tg-inset p-5">
                       <p className="text-sm font-medium leading-relaxed text-[var(--tg-ink)]">
-                        {String(tahap.narasi || "")}
+                        <TeksKode teks={String(tahap.narasi || "")} />
                       </p>
                       <div className="mt-4 grid gap-3 md:grid-cols-2">
                         <VisualStrukturData
@@ -468,7 +497,7 @@ export default function HalamanRuangRonde({
                               state={
                                 tahap.keadaanAkhirEksplisit as KeadaanStrukturData
                               }
-                              judul="KEADAAN AKHIR (CONTOH LEVEL 0-1)"
+                              judul="CONTOH HASIL AKHIR"
                               kompak
                             />
                           )}
@@ -493,7 +522,8 @@ export default function HalamanRuangRonde({
                         Tahap 4 dari 6 · Identifikasi Masalah
                       </span>
                       <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
-                        Susun Urutan Langkah Penyelesaian {data.operasi.nama}
+                        Susun Urutan Langkah{" "}
+                        <TeksKode teks={data.operasi.nama} />
                       </h2>
                     </div>
 
@@ -518,7 +548,8 @@ export default function HalamanRuangRonde({
                         Tahap 5 dari 6 · Rangkai Pseudocode
                       </span>
                       <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
-                        Susun Blok Pseudocode {data.operasi.nama}
+                        Susun Blok Pseudocode{" "}
+                        <TeksKode teks={data.operasi.nama} />
                       </h2>
                     </div>
 
@@ -552,7 +583,8 @@ export default function HalamanRuangRonde({
                         Tahap 6 dari 6 · Implementasi &amp; Uji Kode Java
                       </span>
                       <h2 className="mt-1 font-display text-xl font-extrabold text-[var(--tg-ink)]">
-                        Tulis dan Uji Method {data.operasi.nama}
+                        Tulis dan Uji Method{" "}
+                        <TeksKode teks={data.operasi.nama} />
                       </h2>
                     </div>
 
@@ -568,14 +600,18 @@ export default function HalamanRuangRonde({
                     <EditorKodeJava
                       rondeId={data.id}
                       mode={(tahap.mode as "isian" | "editor") || "isian"}
-                      namaBerkas={String(tahap.namaBerkas || "SinglyLinkedList.java")}
+                      namaBerkas={String(
+                        tahap.namaBerkas || "SinglyLinkedList.java",
+                      )}
                       template={String(tahap.template || "")}
                       petunjukIsian={
                         (tahap.petunjukIsian as Record<string, string>) || {}
                       }
                       berkasHanyaBaca={
-                        (tahap.berkasHanyaBaca as { nama: string; isi: string }[]) ||
-                        []
+                        (tahap.berkasHanyaBaca as {
+                          nama: string;
+                          isi: string;
+                        }[]) || []
                       }
                       sudahLulus={Boolean(tahap.lulusUjiKode)}
                       saatLulusUji={() => void muatRonde(lihatTahap)}
@@ -596,19 +632,31 @@ export default function HalamanRuangRonde({
                 {/* Tampilan Hint & Solusi jika dibuka */}
                 {hintTampil && (
                   <div className="rounded-[18px] bg-[var(--tg-accent)] p-4 text-xs leading-relaxed text-[var(--tg-on-accent)]">
-                    <p className="font-extrabold">Petunjuk:</p>
-                    <p className="mt-1">{hintTampil}</p>
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider opacity-75">
+                      Petunjuk Belajar
+                    </p>
+                    <p className="mt-1 font-medium">
+                      <TeksKode teks={hintTampil} />
+                    </p>
                   </div>
                 )}
 
                 {solusiTampil && (
-                  <div className="rounded-[18px] bg-[#0F241D] p-4 text-xs text-[#F5F1E8]">
-                    <p className="font-bold text-[#F5CF47]">
-                      Solusi referensi (ronde ini otomatis tercatat berstatus Dibantu):
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-[var(--tg-ink-2)]">
+                      Solusi referensi ditampilkan (sesi ini tercatat berstatus{" "}
+                      <strong>Dengan Bantuan</strong>)
                     </p>
-                    <pre className="mt-2 overflow-x-auto font-mono leading-relaxed">
-                      <code>{solusiTampil}</code>
-                    </pre>
+                    <BlokKodeVSCode
+                      kode={solusiTampil}
+                      namaBerkas={
+                        data.tahapanTampil === 6
+                          ? "SolusiReferensi.java"
+                          : "SolusiReferensi"
+                      }
+                      bahasa={data.tahapanTampil === 6 ? "java" : "pseudocode"}
+                      rapikanOtomatis={data.tahapanTampil === 6}
+                    />
                   </div>
                 )}
 
@@ -637,7 +685,7 @@ export default function HalamanRuangRonde({
                       Petunjuk ({data.rondeInfo.hintDibuka}/
                       {data.rondeInfo.maksHintBersih >= 50
                         ? "bebas"
-                        : `${data.rondeInfo.maksHintBersih} bersih`}
+                        : `${data.rondeInfo.maksHintBersih} mandiri`}
                       )
                     </span>
                   </button>
@@ -663,11 +711,14 @@ export default function HalamanRuangRonde({
                   className="tg-btn tg-btn--accent"
                 >
                   {sedangProses ? (
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
                   ) : data.tahapanSekarang === 6 ? (
                     <>
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      <span>Selesaikan Ronde</span>
+                      <span>Selesaikan Sesi</span>
                     </>
                   ) : (
                     <>
@@ -691,32 +742,38 @@ export default function HalamanRuangRonde({
           </section>
 
           {/* Panel kanan: Progres Level Ini */}
-          <aside className="tg-tile lg:col-span-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
-                Progres Level Ini
-              </h2>
-              <KepingStatus nada="warn" className="font-mono">
-                L{data.level}
-              </KepingStatus>
+          <aside className="tg-tile col-span-12 lg:col-span-3">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
+                  Progres Level Ini
+                </h2>
+                <KepingStatus nada="warn">Level {data.level}</KepingStatus>
+              </div>
+              <p className="mt-1 text-xs font-medium text-[var(--tg-ink-2)]">
+                {infoLevel.julukan}
+              </p>
             </div>
 
             <div className="tg-inset space-y-2 p-3.5">
               <div className="flex items-center justify-between text-xs font-bold text-[var(--tg-ink)]">
-                <span>Ronde bersih</span>
+                <span>Sesi Mandiri</span>
                 <span className="font-mono">
                   {data.progresUnit.rondeBersih} /{" "}
                   {data.progresUnit.targetRondeBersih}
                 </span>
               </div>
-              <JalurProgres persen={persenRondeBersih} tipis />
+              <JalurProgres persen={persenSesiMandiri} tipis />
             </div>
 
             <div className="tg-inset space-y-2 p-3.5">
               <div className="flex items-center justify-between text-xs font-bold text-[var(--tg-ink)]">
                 <span className="inline-flex items-center gap-1">
-                  <Flame className="h-3.5 w-3.5 text-[#C94D34]" aria-hidden="true" />
-                  <span>Streak bersih</span>
+                  <Flame
+                    className="h-3.5 w-3.5 text-[#C94D34]"
+                    aria-hidden="true"
+                  />
+                  <span>Beruntun</span>
                 </span>
                 <span className="font-mono">
                   {data.progresUnit.streak} / {data.progresUnit.targetStreak}
@@ -726,14 +783,14 @@ export default function HalamanRuangRonde({
             </div>
 
             <div className="tg-inset p-3.5">
-              <p className="tg-caps">Kasus Wajib Level {data.level}</p>
+              <p className="tg-caps">Skenario Uji Level {data.level}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {data.progresUnit.kasusWajib.map((tag) => {
                   const ok = data.progresUnit.kasusTerpenuhi.includes(tag);
                   return (
                     <KepingStatus key={tag} nada={ok ? "good" : "default"}>
                       {ok ? "✓ " : ""}
-                      {tag}
+                      {labelTagKasus(tag)}
                     </KepingStatus>
                   );
                 })}
@@ -741,16 +798,20 @@ export default function HalamanRuangRonde({
             </div>
 
             <div className="tg-inset p-3.5 text-xs">
-              <p className="tg-caps">Ronde ke-{data.rondeKe} (Aktif)</p>
+              <p className="tg-caps">Sesi ke-{data.rondeKe} (Aktif)</p>
               <dl className="mt-2.5 space-y-1.5">
                 <div className="flex justify-between">
-                  <dt className="text-[var(--tg-ink-muted)]">Gagal tahap ini</dt>
+                  <dt className="text-[var(--tg-ink-muted)]">
+                    Gagal tahap ini
+                  </dt>
                   <dd className="font-mono font-bold text-[var(--tg-ink)]">
                     {gagalTahapAktif} / {batasTahapAktif}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[var(--tg-ink-muted)]">Hint dipakai</dt>
+                  <dt className="text-[var(--tg-ink-muted)]">
+                    Petunjuk dipakai
+                  </dt>
                   <dd className="font-mono font-bold text-[var(--tg-ink)]">
                     {data.rondeInfo.hintDibuka} /{" "}
                     {data.rondeInfo.maksHintBersih >= 50
@@ -759,10 +820,10 @@ export default function HalamanRuangRonde({
                   </dd>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <dt className="text-[var(--tg-ink-muted)]">Status proyeksi</dt>
+                  <dt className="text-[var(--tg-ink-muted)]">Status sesi</dt>
                   <dd>
-                    <KepingStatus nada={proyeksiBersih ? "good" : "warn"}>
-                      {proyeksiBersih ? "Bersih" : "Dibantu"}
+                    <KepingStatus nada={proyeksiMandiri ? "good" : "warn"}>
+                      {proyeksiMandiri ? "Mandiri" : "Dengan Bantuan"}
                     </KepingStatus>
                   </dd>
                 </div>
@@ -783,7 +844,7 @@ export default function HalamanRuangRonde({
           <div className="tg-tile flex h-full w-full max-w-md flex-col">
             <div className="flex items-center justify-between pb-2">
               <h2 className="font-display text-base font-extrabold text-[var(--tg-ink)]">
-                Catatan Konsep · {data.operasi.nama}
+                Catatan Konsep · <TeksKode teks={data.operasi.nama} />
               </h2>
               <button
                 type="button"
@@ -797,7 +858,7 @@ export default function HalamanRuangRonde({
             <div className="flex-1 space-y-3 overflow-y-auto text-sm leading-relaxed text-[var(--tg-ink)]">
               {data.konsepLaci.penuh.split("\n\n").map((p, i) => (
                 <p key={i} className="whitespace-pre-line">
-                  {p.replace(/^###\s*/, "")}
+                  <TeksKode teks={p.replace(/^###\s*/, "")} />
                 </p>
               ))}
             </div>
@@ -805,7 +866,7 @@ export default function HalamanRuangRonde({
         </div>
       )}
 
-      {/* Modal Konfirmasi Hint Melebihi Batas Bersih */}
+      {/* Modal Konfirmasi Hint Melebihi Batas Mandiri */}
       {konfirmasiHintTerbuka && (
         <div
           role="dialog"
@@ -819,9 +880,9 @@ export default function HalamanRuangRonde({
             </h2>
             <p className="text-sm leading-relaxed text-[var(--tg-ink-muted)]">
               Kamu sudah memakai {data.rondeInfo.hintDibuka} petunjuk. Membuka
-              petunjuk ini akan membuat ronde dihitung sebagai{" "}
-              <strong className="text-[var(--tg-ink)]">Dibantu</strong> (bukan
-              ronde bersih). Tetap buka?
+              petunjuk ini akan mencatat sesi sebagai{" "}
+              <strong className="text-[var(--tg-ink)]">Dengan Bantuan</strong>{" "}
+              (bukan Sesi Mandiri). Tetap buka?
             </p>
             <div className="mt-2 flex justify-end gap-2">
               <button
