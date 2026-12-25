@@ -262,12 +262,12 @@ export function susunUmpanBalikIndikator(
 
   return {
     benar,
-    komponen: `${meta.komponen} · ${meta.namaKomponen}`,
-    aspek: `${meta.aspek} · ${meta.namaAspek}`,
-    indikator: `${meta.id} · ${meta.teks}`,
+    komponen: meta.namaKomponen,
+    aspek: meta.namaAspek,
+    indikator: meta.teks,
     kalimat: benar
       ? `Pas! Kamu sudah tepat pada bagian ${meta.teks.toLowerCase()}.`
-      : `Belum pas. Kesalahanmu ada di bagian ${meta.teks.toLowerCase()}.`,
+      : `Belum pas. Periksa lagi bagian ${meta.teks.toLowerCase()}.`,
     pertanyaanPemandu: benar ? undefined : meta.pertanyaanPemandu,
     penjelasan: tampilkanPenjelasan ? penjelasan : undefined,
   };
@@ -999,8 +999,8 @@ export function hitungRaporDuaKomponen(
     const belumDinilai = semuaKode.find((id) => (petaBukti.get(id)?.length ?? 0) === 0);
     const targetFokus = terendahPerluLatih?.id ?? belumDinilai;
     const fokusTeks = targetFokus
-      ? ` Fokus latihan berikutnya: ${targetFokus} (${KAMUS_INDIKATOR[targetFokus].teks}).`
-      : " Semua 10 indikator sudah kamu kuasai dengan sangat baik!";
+      ? ` Fokus latihan berikutnya adalah ${KAMUS_INDIKATOR[targetFokus].teks.toLowerCase()}.`
+      : " Seluruh keterampilan pemecahan masalah sudah kamu kuasai dengan sangat baik.";
 
     if ((k1.skor ?? 100) < 60) {
       catatan = `Logika dasar dan analisis masalahmu masih perlu diperkuat dulu sebelum ngebut ke kode.${fokusTeks}`;
