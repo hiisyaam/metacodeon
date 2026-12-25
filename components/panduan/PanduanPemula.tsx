@@ -246,7 +246,7 @@ export function PanduanPemula({
                   {
                     nama: "Pemanasan Pointer",
                     badge: "Disarankan di Awal",
-                    isi: "Arena pemanasan cepat tentang cara kerja referensi objek dan pointer Java. Bagus dikerjakan sekali di awal agar tidak kagok.",
+                    isi: "Latihan pemanasan singkat mengenai cara kerja referensi objek dan pointer di Java. Sangat membantu dikerjakan di awal agar kamu tidak keliru saat memanipulasi pointer pada operasi utama.",
                     ikon: Compass,
                   },
                   {
