@@ -668,16 +668,30 @@
   /* Highlight kode inline dalam teks narasi dengan font monospace berbeda */
   .tg-inline-code {
     display: inline;
-    padding: 1px 6px;
-    margin: 0 1px;
+    padding: 0.06em 0.42em;
+    margin: 0 0.08em;
     font-family: var(--tg-font-mono);
-    font-size: 0.88em;
+    font-size: 0.85em;
     font-weight: 600;
+    line-height: 1.2;
     color: #0d4a3a;
     background: #e4ece7;
     border: 1px solid rgba(13, 74, 58, 0.18);
-    border-radius: 6px;
+    border-radius: 5px;
     word-break: break-word;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Jarak baris lega untuk teks bacaan dan paragraf yang mengandung highlight kode */
+  .tg-prosa {
+    line-height: 1.95;
+  }
+
+  .tg-teks-kode,
+  p:has(.tg-inline-code),
+  li:has(.tg-inline-code) {
+    line-height: 1.95;
   }
 
   [data-tg-theme="dark"] .tg-inline-code {
