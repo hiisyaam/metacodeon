@@ -18,6 +18,8 @@ import {
   TombolPil,
   UbinBento,
 } from "@/components/tangram/KomponenTangram";
+import { BlokKodeVSCode } from "@/components/kode/TampilanKodeVSCode";
+import { TeksKode } from "@/components/kode/TeksKode";
 import type { SimulasiPointerMini } from "@/lib/pemanasan/katalog-pemanasan";
 
 interface SoalKlien {
@@ -82,7 +84,9 @@ export default function HalamanPemanasanPointer() {
           fetch("/api/auth/saya"),
         ]);
         if (!resPem.ok) {
-          setGalat("Gagal memuat modul pemanasan. Pastikan kamu sudah masuk akun.");
+          setGalat(
+            "Gagal memuat modul pemanasan. Pastikan kamu sudah masuk akun.",
+          );
           return;
         }
         const jsonPem = await resPem.json();
@@ -90,7 +94,9 @@ export default function HalamanPemanasanPointer() {
         if (resSaya.ok) {
           const jsonSaya = await resSaya.json();
           setNamaUser(jsonSaya.user?.nama || "Pelajar");
-          setSubLabel(jsonSaya.user?.nim || jsonSaya.user?.username || "Pelajar");
+          setSubLabel(
+            jsonSaya.user?.nim || jsonSaya.user?.username || "Pelajar",
+          );
         }
       } catch {
         setGalat("Tidak bisa terhubung ke server saat memuat pemanasan.");
@@ -139,7 +145,11 @@ export default function HalamanPemanasanPointer() {
 
   if (memuat) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
         <UbinBento className="flex min-h-[60vh] flex-col items-center justify-center p-8 text-center">
           <Loader2
             className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
@@ -155,7 +165,11 @@ export default function HalamanPemanasanPointer() {
 
   if (galat || !data) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
         <UbinBento className="p-8">
           <h1 className="font-display text-xl font-extrabold text-[var(--tg-ink)]">
             Gagal memuat halaman pemanasan
@@ -172,10 +186,16 @@ export default function HalamanPemanasanPointer() {
   }
 
   const simAktif = data.modul.simulasiMini[indeksSim];
-  const semuaTerjawab = data.modul.daftarSoal.every((s) => Boolean(jawaban[s.id]));
+  const semuaTerjawab = data.modul.daftarSoal.every((s) =>
+    Boolean(jawaban[s.id]),
+  );
 
   return (
-    <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+    <KerangkaAplikasi
+      peran="mahasiswa"
+      namaPengguna={namaUser}
+      subLabelPengguna={subLabel}
+    >
       <div className="space-y-4">
         <KepalaHalaman
           judul={data.modul.judul}
@@ -200,8 +220,11 @@ export default function HalamanPemanasanPointer() {
         <UbinBento
           judul={
             <span className="inline-flex items-center gap-2">
-              <Compass className="h-5 w-5 text-[var(--tg-primary)]" aria-hidden="true" />
-              <span>Bagian 1: Intip Cara Kerja Pointer di Memori</span>
+              <Compass
+                className="h-5 w-5 text-[var(--tg-link-accent)]"
+                aria-hidden="true"
+              />
+              <span>Bagian 1 · Intip Cara Kerja Pointer di Memori</span>
             </span>
           }
           aksi={
@@ -215,7 +238,7 @@ export default function HalamanPemanasanPointer() {
             <div className="tg-inset flex flex-col justify-between p-5 lg:col-span-7">
               <div>
                 <p className="font-display text-base font-extrabold text-[var(--tg-ink)]">
-                  {simAktif.judul}
+                  <TeksKode teks={simAktif.judul} />
                 </p>
 
                 <div className="mt-4 flex min-h-[148px] flex-wrap items-center justify-center gap-4 rounded-[18px] bg-[var(--tg-surface)] p-5">
@@ -232,7 +255,7 @@ export default function HalamanPemanasanPointer() {
                         ))}
                       </div>
                       <p className="text-xs text-[var(--tg-ink-muted)]">
-                        Belum ada node di memori. Semua pointer mengarah ke null.
+                        <TeksKode teks="Belum ada node di memori. Semua pointer mengarah ke null." />
                       </p>
                     </div>
                   ) : (
@@ -276,7 +299,7 @@ export default function HalamanPemanasanPointer() {
                                 {node.label}
                               </div>
                               <div className="mt-1 pt-1 font-mono text-[10px] opacity-75">
-                                next: {panahNode?.ke ? "->" : "null"}
+                                next {panahNode?.ke ? "->" : "= null"}
                               </div>
                             </div>
                           </div>
@@ -325,28 +348,32 @@ export default function HalamanPemanasanPointer() {
               </div>
             </div>
 
-            {/* Kode & penjelasan santai */}
-            <div className="flex flex-col justify-between rounded-[22px] bg-[#0F241D] p-5 text-[#F5F1E8] lg:col-span-5">
-              <div>
-                <p className="tg-caps text-[#9BE3B8]">Potongan Kode Java</p>
-                <pre className="mt-3 overflow-x-auto rounded-[16px] bg-black/30 p-4 font-mono text-xs leading-relaxed text-[#F5CF47]">
-                  <code>{simAktif.barisKode}</code>
-                </pre>
-                <p className="mt-4 text-sm leading-relaxed text-[#F5F1E8]">
-                  {simAktif.penjelasanSingkat}
-                </p>
+            {/* Kode bergaya VS Code & penjelasan */}
+            <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+              <div className="space-y-3">
+                <BlokKodeVSCode
+                  kode={simAktif.barisKode}
+                  namaBerkas="ContohPointer.java"
+                  bahasa="java"
+                  rapikanOtomatis
+                />
+                <div className="tg-inset p-4">
+                  <p className="text-sm leading-relaxed text-[var(--tg-ink)]">
+                    <TeksKode teks={simAktif.penjelasanSingkat} />
+                  </p>
+                </div>
               </div>
-              <p className="mt-4 pt-3 text-xs text-[#9BE3B8]">
-                Tips: klik &quot;Lanjut Contoh&quot; sampai slide 4 dulu sebelum
-                mencoba kuis pemanasan di bawah.
+              <p className="px-1 text-xs font-medium text-[var(--tg-ink-2)]">
+                Ikuti contoh sampai slide ke-4 terlebih dahulu sebelum mencoba
+                kuis pemanasan di bawah.
               </p>
             </div>
           </div>
         </UbinBento>
 
-        {/* Bagian 2: Trial Cek Pemahaman (4 Soal Cepat) */}
+        {/* Bagian 2: Uji Pemahaman Cepat */}
         <UbinBento
-          judul="Bagian 2: Uji Pemahaman Cepat (4 Soal)"
+          judul="Bagian 2 · Uji Pemahaman Cepat (4 Soal)"
           aksi={<KepingStatus nada="warn">Lulus minimal 3/4 benar</KepingStatus>}
         >
           <p className="text-sm text-[var(--tg-ink-muted)]">
@@ -356,11 +383,13 @@ export default function HalamanPemanasanPointer() {
 
           <div className="space-y-4">
             {data.modul.daftarSoal.map((soal, idx) => {
-              const hasilSoal = hasil?.rincian.find((r) => r.soalId === soal.id);
+              const hasilSoal = hasil?.rincian.find(
+                (r) => r.soalId === soal.id,
+              );
               return (
                 <fieldset key={soal.id} className="tg-inset space-y-3 p-5">
                   <legend className="sr-only">
-                    Soal {idx + 1}: {soal.judul}
+                    Soal {idx + 1} · {soal.judul}
                   </legend>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-extrabold uppercase text-[var(--tg-ink)]">
@@ -369,21 +398,34 @@ export default function HalamanPemanasanPointer() {
                     {hasilSoal && (
                       <KepingStatus nada={hasilSoal.benar ? "good" : "bad"}>
                         {hasilSoal.benar ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <CheckCircle2
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         ) : (
-                          <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <XCircle
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         )}
                         <span>{hasilSoal.benar ? "Benar" : "Belum pas"}</span>
                       </KepingStatus>
                     )}
                   </div>
 
-                  <p className="text-sm text-[var(--tg-ink-muted)]">{soal.konteks}</p>
-                  <pre className="overflow-x-auto rounded-[16px] bg-[#0F241D] p-4 font-mono text-xs text-[#F5F1E8]">
-                    <code>{soal.potonganKode}</code>
-                  </pre>
+                  <p className="text-sm text-[var(--tg-ink-muted)]">
+                    <TeksKode teks={soal.konteks} />
+                  </p>
+
+                  <BlokKodeVSCode
+                    kode={soal.potonganKode}
+                    namaBerkas={`Soal${idx + 1}.java`}
+                    bahasa="java"
+                    rapikanOtomatis
+                  />
+
                   <p className="text-sm font-extrabold text-[var(--tg-ink)]">
-                    {soal.pertanyaan}
+                    <TeksKode teks={soal.pertanyaan} />
                   </p>
 
                   <div className="space-y-2">
@@ -404,12 +446,17 @@ export default function HalamanPemanasanPointer() {
                             value={o.id}
                             checked={dipilih}
                             onChange={() => {
-                              setJawaban((prev) => ({ ...prev, [soal.id]: o.id }));
+                              setJawaban((prev) => ({
+                                ...prev,
+                                [soal.id]: o.id,
+                              }));
                               setHasil(null);
                             }}
                             className="mt-1 h-4 w-4 accent-[var(--tg-primary)]"
                           />
-                          <span>{o.teks}</span>
+                          <span>
+                            <TeksKode teks={o.teks} />
+                          </span>
                         </label>
                       );
                     })}
@@ -423,8 +470,12 @@ export default function HalamanPemanasanPointer() {
                           : "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
                       }`}
                     >
-                      <p className="font-extrabold">{hasilSoal.alasan}</p>
-                      <p className="mt-1 opacity-90">{hasilSoal.tipsBelajar}</p>
+                      <p className="font-extrabold">
+                        <TeksKode teks={hasilSoal.alasan} />
+                      </p>
+                      <p className="mt-1 opacity-90">
+                        <TeksKode teks={hasilSoal.tipsBelajar} />
+                      </p>
                     </div>
                   )}
                 </fieldset>
@@ -441,7 +492,7 @@ export default function HalamanPemanasanPointer() {
               }`}
             >
               <p className="font-display text-lg font-extrabold">
-                Skor Pemanasan: {hasil.skor}% ({hasil.jumlahBenar} dari{" "}
+                Skor Pemanasan {hasil.skor}% ({hasil.jumlahBenar} dari{" "}
                 {hasil.totalSoal} benar)
               </p>
               <p className="mt-1 text-sm">{hasil.pesanRingkas}</p>
@@ -457,7 +508,10 @@ export default function HalamanPemanasanPointer() {
             >
               {sedangKirim ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                   <span>Memeriksa jawaban...</span>
                 </>
               ) : (
