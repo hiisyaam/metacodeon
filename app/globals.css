@@ -611,10 +611,16 @@
     flex-direction: column;
     gap: 14px;
     min-width: 0;
+    max-width: 100%;
     padding: var(--tg-tile-pad);
     color: var(--tg-ink);
     background: var(--tg-surface);
     border-radius: var(--tg-radius-xl);
+  }
+
+  .tg-tile > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .tg-tile--butter {
@@ -724,13 +730,15 @@
     gap: 8px;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
     min-height: var(--tg-control-h);
-    padding: 0 20px;
+    padding: 8px 18px;
     font-size: 14px;
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.25;
     color: var(--tg-ink);
-    white-space: nowrap;
+    text-align: center;
+    white-space: normal;
     background: var(--tg-surface);
     border: var(--tg-line-w) solid transparent;
     border-radius: var(--tg-radius-pill);
@@ -748,7 +756,7 @@
 
   .tg-btn--sm {
     min-height: var(--tg-control-h-sm);
-    padding: 0 14px;
+    padding: 6px 14px;
     font-size: 13px;
   }
 
