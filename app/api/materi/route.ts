@@ -1,22 +1,21 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { periksaOtorisasiPengguna } from "@/lib/otentikasi/sesi";
-import { ambilDaftarOperasiSiapMain } from "@/lib/konten/katalog-operasi";
-import { tentukanDaftarKasusWajib } from "@/lib/ronde/bantu-ronde";
+import {
+  DAFTAR_KELOMPOK_LENGKAP,
+  SEMUA_JALUR_TOPIK,
+  hitungTotalOperasiInti,
+} from "@/lib/konten/katalog-jalur-lengkap";
 
-const PRASYARAT_DISARANKAN: Record<string, string[]> = {
-  "TP-DLL": ["Singly Linked List"],
-  "TP-CLL": ["Doubly Linked List"],
-  "TP-STKL": ["Singly Linked List"],
-  "TP-PFX": ["Stack menggunakan Array"],
-  "TP-QUE": ["Singly Linked List"],
-  "TP-PQ": ["Queue"],
-  "TP-HEAP": ["Complete Binary Tree"],
-  "TP-AVL": ["Binary Search Tree"],
-  "TP-ADJL": ["Singly Linked List"],
-  "TP-BFS": ["Queue"],
-  "TP-DFS": ["Stack menggunakan Array"],
-};
+interface BarisProgresModul {
+  modul_kode: string;
+  skor: number;
+  lulus: boolean;
+  percobaan: number;
+  jawaban_terakhir: Record<string, unknown> | null;
+  selesai_pada: string | null;
+  diubah_pada: string;
+}
 
 export async function GET() {
   const auth = await periksaOtorisasiPengguna();
@@ -28,208 +27,157 @@ export async function GET() {
   }
 
   const supabase = await createClient();
-  const siapMainSet = new Set(ambilDaftarOperasiSiapMain());
-
-  const [resKelompok, resTopik, resOperasi] = await Promise.all([
-    supabase
-      .from("kelompok_materi")
-      .select("id, kode, nama, deskripsi, urutan")
-      .order("urutan", { ascending: true }),
-    supabase
-      .from("topik")
-      .select("id, kelompok_id, kode, nama, deskripsi, urutan, status")
-      .eq("status", "terbit")
-      .order("urutan", { ascending: true }),
-    supabase
-      .from("operasi")
-      .select("id, topik_id, kode, nama, wajib, tag_kasus")
-      .eq("status", "terbit"),
-  ]);
-
-  const daftarKelompok = resKelompok.data || [];
-  const daftarTopik = resTopik.data || [];
-  const daftarOperasi = resOperasi.data || [];
-
-  let daftarProgres: {
-    operasi_id: string;
-    level_id: number;
-    status: string;
-    ronde_bersih: number;
-    streak: number;
-    kasus_terpenuhi: string[];
-  }[] = [];
-
-  let rondeBerjalanTerakhir: {
-    id: string;
-    operasiKode: string;
-    operasiNama: string;
-    topikKode: string;
-    topikNama: string;
-    level: number;
-    tahapanSekarang: number;
-    rondeBersih: number;
-    targetRondeBersih: number;
-    streak: number;
-    targetStreak: number;
-    kasusTerpenuhi: string[];
-    kasusWajib: string[];
-  } | null = null;
-
-  let pemanasanPointer: { lulus: boolean; skor: number } | null = null;
+  let semuaCatatan: BarisProgresModul[] = [];
 
   if (auth.pengguna.mahasiswaId) {
-    const [resProg, resRonde, resPemanasan] = await Promise.all([
-      supabase
-        .from("progres_belajar")
-        .select(
-          "operasi_id, level_id, status, ronde_bersih, streak, kasus_terpenuhi",
-        )
-        .eq("mahasiswa_id", auth.pengguna.mahasiswaId),
-      supabase
-        .from("ronde")
-        .select(
-          "id, operasi_id, level_id, tahapan_sekarang, status, diubah_pada, operasi(kode, nama, tag_kasus, topik(kode, nama))",
-        )
-        .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
-        .in("status", ["berjalan", "ditinggalkan"])
-        .order("diubah_pada", { ascending: false })
-        .limit(1)
-        .maybeSingle(),
-      supabase
-        .from("progres_pemanasan")
-        .select("lulus, skor")
-        .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
-        .eq("modul_kode", "PEMANASAN-POINTER-NODE")
-        .maybeSingle(),
-    ]);
-
-    daftarProgres = resProg.data || [];
-    if (resPemanasan.data) {
-      pemanasanPointer = {
-        lulus: resPemanasan.data.lulus,
-        skor: resPemanasan.data.skor,
-      };
-    }
-
-    if (resRonde.data) {
-      const r = resRonde.data;
-      const opObj = Array.isArray(r.operasi) ? r.operasi[0] : r.operasi;
-      const topikObj = opObj
-        ? Array.isArray(opObj.topik)
-          ? opObj.topik[0]
-          : opObj.topik
-        : null;
-      const progUnit = daftarProgres.find(
-        (p) => p.operasi_id === r.operasi_id && p.level_id === r.level_id,
-      );
-      rondeBerjalanTerakhir = {
-        id: r.id,
-        operasiKode: opObj?.kode || "",
-        operasiNama: (opObj?.nama || "").replace(/`/g, ""),
-        topikKode: topikObj?.kode || "TP-SLL",
-        topikNama: topikObj?.nama || "Singly Linked List",
-        level: r.level_id,
-        tahapanSekarang: r.tahapan_sekarang,
-        rondeBersih: progUnit?.ronde_bersih ?? 0,
-        targetRondeBersih: r.level_id === 0 ? 2 : 3,
-        streak: progUnit?.streak ?? 0,
-        targetStreak: r.level_id <= 1 ? 2 : 3,
-        kasusTerpenuhi: progUnit?.kasus_terpenuhi ?? [],
-        kasusWajib: tentukanDaftarKasusWajib(
-          r.level_id,
-          opObj?.tag_kasus || ["normal"],
-        ),
-      };
-    }
+    const { data } = await supabase
+      .from("progres_pemanasan")
+      .select("modul_kode, skor, lulus, percobaan, jawaban_terakhir, selesai_pada, diubah_pada")
+      .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
+      .order("diubah_pada", { ascending: false });
+    semuaCatatan = (data || []) as BarisProgresModul[];
   }
 
-  let totalOperasiTersedia = 0;
+  const petaCatatan = new Map<string, BarisProgresModul>(
+    semuaCatatan.map((c) => [c.modul_kode, c]),
+  );
+
+  const pemanasanRow = petaCatatan.get("PEMANASAN-POINTER-NODE");
+  const pemanasanPointer = pemanasanRow
+    ? { lulus: Boolean(pemanasanRow.lulus), skor: Number(pemanasanRow.skor || 0) }
+    : null;
+
+  let totalLangkahSelesai = 0;
+  let totalLangkahSemua = 0;
+  let totalTopikTuntas = 0;
   let totalOperasiTuntas = 0;
 
-  const kelompokHasil = daftarKelompok.map((kelompok) => {
-    const topikDalamKelompok = daftarTopik
-      .filter((t) => t.kelompok_id === kelompok.id)
-      .map((topik) => {
-        const opTopik = daftarOperasi.filter(
-          (o) => o.topik_id === topik.id && o.wajib,
-        );
-        const opSiap = opTopik.filter((o) => siapMainSet.has(o.kode));
-        let tuntas = 0;
-        let berjalan = 0;
-        let levelTertinggi = -1;
+  // Cari aktivitas topik terbaru agar tombol "Lanjutkan Belajar" langsung mengarah tepat
+  let topikAktifTerakhir: {
+    topikKode: string;
+    topikNama: string;
+    kelompokNama: string;
+    operasiTuntas: number;
+    jumlahOperasi: number;
+    ujiAkhirLulus: boolean;
+    tujuanHref: string;
+    labelLangkah: string;
+  } | null = null;
 
-        for (const op of opTopik) {
-          const progOp = daftarProgres.filter((p) => p.operasi_id === op.id);
-          const dikuasai = progOp.filter((p) => p.status === "dikuasai");
-          if (dikuasai.length >= 6) {
-            tuntas += 1;
-          } else if (progOp.length > 0) {
-            berjalan += 1;
-          }
-          for (const d of dikuasai) {
-            if (d.level_id > levelTertinggi) levelTertinggi = d.level_id;
+  const catatanTerbaruTopik = semuaCatatan.find(
+    (c) => c.modul_kode.startsWith("GRINDING::") || c.modul_kode.startsWith("UJIAKHIR::"),
+  );
+
+  const kelompokHasil = DAFTAR_KELOMPOK_LENGKAP.map((klp) => {
+    const topikKelompok = SEMUA_JALUR_TOPIK.filter(
+      (t) => t.kelompokKode === klp.kode,
+    )
+      .sort((a, b) => a.urutanTopik - b.urutanTopik)
+      .map((topik) => {
+        const jumlahOp = topik.operasiInti.length;
+        let opTuntas = 0;
+        let opDicoba = 0;
+        let akumulasiSkorGrinding = 0;
+
+        for (const op of topik.operasiInti) {
+          const rec = petaCatatan.get(`GRINDING::${topik.kode}::${op.kode}`);
+          if (rec) {
+            opDicoba += 1;
+            akumulasiSkorGrinding += Number(rec.skor || 0);
+            if (rec.lulus) opTuntas += 1;
           }
         }
 
-        totalOperasiTersedia += opTopik.length;
-        totalOperasiTuntas += tuntas;
+        const recUji = petaCatatan.get(`UJIAKHIR::${topik.kode}`);
+        const ujiAkhirLulus = Boolean(recUji?.lulus);
+        const ujiAkhirSedangJalan = Boolean(recUji && !recUji.lulus);
+        const detailUji = (recUji?.jawaban_terakhir || {}) as {
+          skorK1?: number;
+          skorK2?: number;
+          tahapanSekarang?: number;
+        };
 
-        const totalUnit = opTopik.length * 6;
-        const unitDikuasai = opTopik.reduce((acc, op) => {
-          return (
-            acc +
-            daftarProgres.filter(
-              (p) => p.operasi_id === op.id && p.status === "dikuasai",
-            ).length
-          );
-        }, 0);
+        const langkahTopik = jumlahOp + 1; // operasi inti + 1 uji akhir 6 tahapan
+        const selesaiTopik = opTuntas + (ujiAkhirLulus ? 1 : 0);
+        const persenTuntas = Math.round((selesaiTopik / langkahTopik) * 100);
 
-        const persenTuntas =
-          totalUnit > 0 ? Math.round((unitDikuasai / totalUnit) * 100) : 0;
+        totalLangkahSemua += langkahTopik;
+        totalLangkahSelesai += selesaiTopik;
+        totalOperasiTuntas += opTuntas;
+        if (ujiAkhirLulus) totalTopikTuntas += 1;
+
+        const rataSkorGrinding =
+          opDicoba > 0 ? Math.round(akumulasiSkorGrinding / opDicoba) : null;
 
         return {
           kode: topik.kode,
           nama: topik.nama,
           deskripsi: topik.deskripsi,
-          jumlahOperasi: opTopik.length,
-          jumlahSiapMain: opSiap.length,
-          operasiTuntas: tuntas,
-          sedangBerjalan: berjalan > 0,
-          levelTertinggi: levelTertinggi >= 0 ? levelTertinggi : null,
+          jumlahOperasi: jumlahOp,
+          jumlahSiapMain: jumlahOp,
+          operasiTuntas: opTuntas,
+          ujiAkhirLulus,
+          ujiAkhirSedangJalan,
+          skorUjiAkhir: recUji?.lulus ? Number(recUji.skor || 0) : null,
+          skorK1: typeof detailUji.skorK1 === "number" ? detailUji.skorK1 : null,
+          skorK2: typeof detailUji.skorK2 === "number" ? detailUji.skorK2 : null,
+          rataSkorGrinding,
+          sedangBerjalan: (opDicoba > 0 || ujiAkhirSedangJalan) && !ujiAkhirLulus,
           persenTuntas,
-          prasyaratDisarankan: PRASYARAT_DISARANKAN[topik.kode] || [],
+          prasyaratDisarankan: topik.prasyaratDisarankan,
         };
       });
 
-    const jumlahOpKelompok = topikDalamKelompok.reduce(
-      (a, t) => a + t.jumlahOperasi,
-      0,
-    );
-    const persenKelompok = topikDalamKelompok.length
+    const persenKelompok = topikKelompok.length
       ? Math.round(
-          topikDalamKelompok.reduce((a, t) => a + t.persenTuntas, 0) /
-            topikDalamKelompok.length,
+          topikKelompok.reduce((acc, t) => acc + t.persenTuntas, 0) /
+            topikKelompok.length,
         )
       : 0;
 
     return {
-      kode: kelompok.kode,
-      nama: kelompok.nama,
-      deskripsi: kelompok.deskripsi,
-      urutan: kelompok.urutan,
-      jumlahOperasi: jumlahOpKelompok,
+      kode: klp.kode,
+      nama: klp.nama,
+      deskripsi: klp.deskripsi,
+      urutan: klp.urutan,
+      jumlahOperasi: topikKelompok.reduce((a, t) => a + t.jumlahOperasi, 0),
       persenTuntas: persenKelompok,
-      topik: topikDalamKelompok,
+      topik: topikKelompok,
     };
   });
 
-  const totalUnitSemua = totalOperasiTersedia * 6;
-  const totalUnitDikuasai = daftarProgres.filter(
-    (p) => p.status === "dikuasai",
-  ).length;
+  if (catatanTerbaruTopik) {
+    const bagian = catatanTerbaruTopik.modul_kode.split("::");
+    const kodeTopikTerbaru = bagian[1];
+    for (const klp of kelompokHasil) {
+      const cocok = klp.topik.find((t) => t.kode === kodeTopikTerbaru);
+      if (cocok) {
+        const siapUji = cocok.operasiTuntas >= cocok.jumlahOperasi;
+        topikAktifTerakhir = {
+          topikKode: cocok.kode,
+          topikNama: cocok.nama,
+          kelompokNama: klp.nama,
+          operasiTuntas: cocok.operasiTuntas,
+          jumlahOperasi: cocok.jumlahOperasi,
+          ujiAkhirLulus: cocok.ujiAkhirLulus,
+          tujuanHref:
+            siapUji && !cocok.ujiAkhirLulus
+              ? `/uji-akhir/${cocok.kode}`
+              : `/topik/${cocok.kode}`,
+          labelLangkah: cocok.ujiAkhirLulus
+            ? "Topik sudah tuntas (bisa diulang kapan saja)"
+            : siapUji
+              ? "Seluruh operasi inti selesai, lanjut ke Uji Akhir 6 Tahapan"
+              : `Operasi inti ${cocok.operasiTuntas} dari ${cocok.jumlahOperasi} selesai`,
+        };
+        break;
+      }
+    }
+  }
+
   const persenKeseluruhan =
-    totalUnitSemua > 0
-      ? Math.round((totalUnitDikuasai / totalUnitSemua) * 100)
+    totalLangkahSemua > 0
+      ? Math.round((totalLangkahSelesai / totalLangkahSemua) * 100)
       : 0;
 
   return NextResponse.json({
@@ -241,15 +189,16 @@ export async function GET() {
       peran: auth.pengguna.peran,
     },
     pemanasanPointer,
-    rondeBerjalanTerakhir,
+    topikAktifTerakhir,
     ringkasan: {
       persenKeseluruhan,
-      totalUnitDikuasai,
-      totalUnitSemua,
+      totalLangkahSelesai,
+      totalLangkahSemua,
+      totalTopikTuntas,
       totalOperasiTuntas,
-      totalOperasiTersedia,
-      jumlahKelompok: kelompokHasil.length,
-      jumlahTopik: daftarTopik.length,
+      totalOperasiTersedia: hitungTotalOperasiInti(),
+      jumlahKelompok: DAFTAR_KELOMPOK_LENGKAP.length,
+      jumlahTopik: SEMUA_JALUR_TOPIK.length,
     },
     kelompok: kelompokHasil,
   });

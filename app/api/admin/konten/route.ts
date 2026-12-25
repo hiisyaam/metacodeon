@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { periksaOtorisasiPengguna } from "@/lib/otentikasi/sesi";
-import { ambilDaftarOperasiSiapMain } from "@/lib/konten/katalog-operasi";
+import {
+  DAFTAR_KELOMPOK_LENGKAP,
+  SEMUA_JALUR_TOPIK,
+} from "@/lib/konten/katalog-jalur-lengkap";
 
 export async function GET() {
   const auth = await periksaOtorisasiPengguna("admin");
@@ -13,45 +16,49 @@ export async function GET() {
   }
 
   const supabase = await createClient();
-  const siapSet = new Set(ambilDaftarOperasiSiapMain());
 
-  const [resKelompok, resTopik, resOperasi, resVarian, resBankSoal, resJawaban] =
-    await Promise.all([
-      supabase.from("kelompok_materi").select("id, kode, nama, urutan").order("urutan"),
-      supabase
-        .from("topik")
-        .select("id, kelompok_id, kode, nama, mode_level, status, urutan")
-        .order("urutan"),
-      supabase
-        .from("operasi")
-        .select("id, topik_id, kode, nama, signature, wajib, status, urutan")
-        .order("urutan"),
-      supabase.from("studi_kasus").select("operasi_id, aktif"),
-      supabase
-        .from("bank_soal_evaluasi")
-        .select(
-          "kode, kategori, nomor, kelompok_materi, topik, judul, bentuk_interaksi, indikator, level_taksonomi, skor_maks, aktif, urutan",
-        )
-        .order("urutan"),
-      supabase.from("jawaban_soal_evaluasi").select("soal_kode, skor, lulus"),
-    ]);
+  const [resBankSoal, resJawaban] = await Promise.all([
+    supabase
+      .from("bank_soal_evaluasi")
+      .select(
+        "kode, kategori, nomor, kelompok_materi, topik, judul, bentuk_interaksi, indikator, level_taksonomi, skor_maks, aktif, urutan",
+      )
+      .order("urutan"),
+    supabase.from("jawaban_soal_evaluasi").select("soal_kode, skor, lulus"),
+  ]);
 
-  const pohon = (resKelompok.data || []).map((k) => ({
-    ...k,
-    topik: (resTopik.data || [])
-      .filter((t) => t.kelompok_id === k.id)
+  const pohon = DAFTAR_KELOMPOK_LENGKAP.map((klp) => ({
+    id: klp.kode,
+    kode: klp.kode,
+    nama: klp.nama,
+    topik: SEMUA_JALUR_TOPIK.filter((t) => t.kelompokKode === klp.kode)
+      .sort((a, b) => a.urutanTopik - b.urutanTopik)
       .map((t) => ({
-        ...t,
-        operasi: (resOperasi.data || [])
-          .filter((o) => o.topik_id === t.id)
-          .map((o) => ({
-            ...o,
-            nama: o.nama.replace(/`/g, ""),
-            siapMain: siapSet.has(o.kode),
-            jumlahVarian: (resVarian.data || []).filter(
-              (v) => v.operasi_id === o.id && v.aktif,
-            ).length,
+        id: t.kode,
+        kode: t.kode,
+        nama: t.nama,
+        mode_level: "linear + uji 6 tahap",
+        status: "terbit",
+        operasi: [
+          ...t.operasiInti.map((op) => ({
+            id: op.kode,
+            kode: op.kode,
+            nama: op.nama,
+            signature: op.signature,
+            siapMain: true,
+            jumlahVarian: op.soalGrinding.length,
+            status: "terbit",
           })),
+          {
+            id: `UA-${t.kode}`,
+            kode: `UA-${t.kode}`,
+            nama: t.ujiAkhir.judulTantangan,
+            signature: "Uji Akhir 6 Tahapan (I1 sampai I10)",
+            siapMain: true,
+            jumlahVarian: t.ujiAkhir.kasusUjiJava.length,
+            status: "terbit",
+          },
+        ],
       })),
   }));
 
