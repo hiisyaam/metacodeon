@@ -13,6 +13,12 @@ import {
 } from "lucide-react";
 import type { HasilEksekusiJava } from "@/lib/pelaksana-java/pelaksana-java";
 import { VisualStrukturData } from "@/components/visual/VisualStrukturData";
+import {
+  BarisKodeTersorot,
+  BlokKodeVSCode,
+  EditorTeksVSCode,
+} from "@/components/kode/TampilanKodeVSCode";
+import { TeksKode } from "@/components/kode/TeksKode";
 
 interface PropsEditorKodeJava {
   rondeId: string;
@@ -33,7 +39,10 @@ function ekstrakBagianEditor(template: string) {
     const idxAkhir = template.indexOf(akhir);
     return {
       atas: template.slice(0, idxMulai).trimEnd(),
-      tengah: template.slice(idxMulai + mulai.length, idxAkhir).replace(/^\n/, "").replace(/\n$/, ""),
+      tengah: template
+        .slice(idxMulai + mulai.length, idxAkhir)
+        .replace(/^\n/, "")
+        .replace(/\n$/, ""),
       bawah: template.slice(idxAkhir + akhir.length).replace(/^\n/, ""),
     };
   }
@@ -57,7 +66,15 @@ export function EditorKodeJava({
   const [kodeEdit, setKodeEdit] = useState<string>(bagian.tengah);
   const [sedangJalan, setSedangJalan] = useState(false);
   const [hasilUji, setHasilUji] = useState<
-    (HasilEksekusiJava & { umpanBalik?: { komponen: string; aspek: string; indikator: string; kalimat: string } }) | null
+    | (HasilEksekusiJava & {
+        umpanBalik?: {
+          komponen: string;
+          aspek: string;
+          indikator: string;
+          kalimat: string;
+        };
+      })
+    | null
   >(null);
   const [ujiDipilihIdx, setUjiDipilihIdx] = useState<number>(0);
 
@@ -72,7 +89,6 @@ export function EditorKodeJava({
       const json = await res.json();
       setHasilUji(json);
 
-      // Pilih otomatis uji pertama yang gagal agar langsung terlihat
       const idxGagal = (json.uji || []).findIndex(
         (u: { status: string }) => u.status === "gagal",
       );
@@ -92,71 +108,36 @@ export function EditorKodeJava({
     setHasilUji(null);
   };
 
+  const indentDasarEditable = useMemo(() => {
+    if (!bagian.atas) return 0;
+    const barisPertama = bagian.tengah
+      .split("\n")
+      .find((b) => b.trim().length > 0);
+    if (!barisPertama) return 1;
+    const spasi = barisPertama.match(/^ */)?.[0].length ?? 0;
+    return Math.floor(spasi / 4);
+  }, [bagian.atas, bagian.tengah]);
+
   const renderModeIsian = () => {
-    const bagianTeks = template.split(/(\{\{b:\d+\}\})/g);
+    const daftarBaris = template.replace(/\r\n/g, "\n").split("\n");
+
     return (
-      <div className="overflow-x-auto bg-[#0F241D] p-5 font-mono text-xs leading-7 text-[#F5F1E8]">
-        <pre className="whitespace-pre-wrap">
-          {bagianTeks.map((potong, idx) => {
-            const cocok = potong.match(/^\{\{b:(\d+)\}\}$/);
-            if (!cocok) {
-              return <span key={idx}>{potong}</span>;
-            }
-            const nomor = cocok[1];
-            return (
-              <input
-                key={idx}
-                type="text"
-                aria-label={`Isian kode bagian ${nomor}: ${petunjukIsian[nomor] || ""}`}
-                value={isian[nomor] ?? ""}
-                onChange={(e) =>
-                  setIsian((prev) => ({ ...prev, [nomor]: e.target.value }))
-                }
-                placeholder={`isi #${nomor}`}
-                className="mx-1 inline-block w-32 rounded-full bg-black/40 px-3 py-0.5 font-mono text-xs font-bold text-[#F5CF47] placeholder:text-[#9BE3B8]/55 focus:outline focus:outline-2 focus:outline-[#F5CF47]"
-              />
-            );
-          })}
-        </pre>
-
-        {Object.keys(petunjukIsian).length > 0 && (
-          <div className="mt-4 pt-3 font-sans text-xs text-[#9BE3B8]">
-            <p className="font-bold">Petunjuk tiap kotak isian:</p>
-            <ul className="mt-1 space-y-0.5">
-              {Object.entries(petunjukIsian).map(([no, teks]) => (
-                <li key={no}>
-                  <span className="font-mono font-bold text-[#F5CF47]">
-                    #{no}
-                  </span>
-                  : {teks}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  const ujiAktif = hasilUji?.uji?.[ujiDipilihIdx];
-  const jumlahLulus = (hasilUji?.uji || []).filter((u) => u.status === "lulus").length;
-
-  return (
-    <div className="space-y-4">
-      {/* Header tab berkas */}
-      <div className="overflow-hidden rounded-[22px] bg-[var(--tg-inset)]">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist">
+      <div className="overflow-hidden rounded-[20px] border border-[#333333] bg-[#1e1e1e] text-[#d4d4d4]">
+        {/* Tab Bar VS Code */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d2d2d] bg-[#252526] px-2.5 py-2">
+          <div className="flex flex-wrap items-center gap-1" role="tablist">
             <button
               type="button"
               role="tab"
               aria-selected={tabAktif === namaBerkas}
               onClick={() => setTabAktif(namaBerkas)}
-              className={`tg-btn tg-btn--sm font-mono ${
-                tabAktif === namaBerkas ? "tg-btn--primary" : "tg-btn--ghost"
+              className={`inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3 font-mono text-xs font-semibold transition-colors ${
+                tabAktif === namaBerkas
+                  ? "bg-[#1e1e1e] text-[#ffffff] ring-1 ring-[#3c3c3c]"
+                  : "text-[#9ca3af] hover:bg-[#2d2d2d] hover:text-[#d4d4d4]"
               }`}
             >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Code2 className="h-3.5 w-3.5 text-[#4ec9b0]" aria-hidden="true" />
               <span>{namaBerkas}</span>
             </button>
             {berkasHanyaBaca.map((berkas) => (
@@ -166,66 +147,135 @@ export function EditorKodeJava({
                 role="tab"
                 aria-selected={tabAktif === berkas.nama}
                 onClick={() => setTabAktif(berkas.nama)}
-                className={`tg-btn tg-btn--sm font-mono ${
-                  tabAktif === berkas.nama ? "tg-btn--primary" : "tg-btn--ghost"
+                className={`inline-flex h-8 items-center gap-1.5 rounded-[10px] px-3 font-mono text-xs font-semibold transition-colors ${
+                  tabAktif === berkas.nama
+                    ? "bg-[#1e1e1e] text-[#ffffff] ring-1 ring-[#3c3c3c]"
+                    : "text-[#9ca3af] hover:bg-[#2d2d2d] hover:text-[#d4d4d4]"
                 }`}
               >
-                <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>{berkas.nama} (baca saja)</span>
+                <Lock className="h-3 w-3 text-[#9ca3af]" aria-hidden="true" />
+                <span>{berkas.nama}</span>
               </button>
             ))}
           </div>
 
-          <span className="tg-chip tg-chip--warn">
-            {mode === "isian"
-              ? "Mode Isian Celah Kode"
-              : "Mode Editor · Region Terbuka"}
+          <span className="rounded-full bg-[#323233] px-2.5 py-1 text-[11px] font-semibold text-[#dcdcaa]">
+            Lengkapi Celah Kode
           </span>
         </div>
 
-        {/* Isi editor */}
         {tabAktif !== namaBerkas ? (
-          <pre className="overflow-x-auto bg-[#0F241D] p-5 font-mono text-xs leading-relaxed text-[#9BE3B8]">
-            <code>
-              {berkasHanyaBaca.find((b) => b.nama === tabAktif)?.isi || ""}
-            </code>
-          </pre>
-        ) : mode === "isian" ? (
-          renderModeIsian()
+          <BlokKodeVSCode
+            kode={berkasHanyaBaca.find((b) => b.nama === tabAktif)?.isi || ""}
+            bahasa="java"
+            tampilkanHeader={false}
+            rapikanOtomatis
+            className="rounded-none border-0"
+          />
         ) : (
-          <div className="bg-[#0F241D] font-mono text-xs">
-            {bagian.atas && (
-              <div className="flex items-start justify-between bg-black/25 px-4 py-2.5 text-[#9BE3B8]/80">
-                <pre className="whitespace-pre-wrap">{bagian.atas}</pre>
-                <span className="shrink-0 text-[10px] opacity-60">
-                  region terkunci
-                </span>
+          <>
+            <div className="overflow-x-auto py-3 font-mono text-[13px] leading-[1.9]">
+              <div className="min-w-max">
+                {daftarBaris.map((baris, idxBaris) => {
+                  const potongan = baris.split(/(\{\{b:\d+\}\})/g);
+                  return (
+                    <div
+                      key={idxBaris}
+                      className="flex items-center hover:bg-[#2a2d2e]/60"
+                    >
+                      <span className="w-11 shrink-0 select-none border-r border-[#2d2d2d] pr-3 text-right text-xs text-[#9ca3af]">
+                        {idxBaris + 1}
+                      </span>
+                      <span className="whitespace-pre pl-4 pr-4">
+                        {potongan.map((bag, idx) => {
+                          const cocok = bag.match(/^\{\{b:(\d+)\}\}$/);
+                          if (!cocok) {
+                            return (
+                              <BarisKodeTersorot
+                                key={idx}
+                                baris={bag}
+                                bahasa="java"
+                              />
+                            );
+                          }
+                          const nomor = cocok[1];
+                          return (
+                            <input
+                              key={idx}
+                              type="text"
+                              aria-label={`Isian kode nomor ${nomor}. ${petunjukIsian[nomor] || ""}`}
+                              value={isian[nomor] ?? ""}
+                              onChange={(e) =>
+                                setIsian((prev) => ({
+                                  ...prev,
+                                  [nomor]: e.target.value,
+                                }))
+                              }
+                              placeholder={`bagian ${nomor}`}
+                              className="mx-1 inline-block w-36 rounded-md border border-[#569cd6] bg-[#252526] px-2.5 py-0.5 font-mono text-xs font-bold text-[#dcdcaa] placeholder:text-[#9ca3af] focus:border-[#f6d75e] focus:outline-none focus:ring-2 focus:ring-[#f6d75e]/40"
+                            />
+                          );
+                        })}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-            )}
-            <div className="p-3">
-              <label htmlFor="editor-java-area" className="sr-only">
-                Editor kode Java
-              </label>
-              <textarea
-                id="editor-java-area"
-                value={kodeEdit}
-                onChange={(e) => setKodeEdit(e.target.value)}
-                rows={11}
-                spellCheck={false}
-                className="w-full resize-y rounded-[14px] bg-black/30 p-3.5 font-mono text-xs leading-6 text-[#F5F1E8]"
-              />
             </div>
-            {bagian.bawah && (
-              <div className="flex items-start justify-between bg-black/25 px-4 py-2.5 text-[#9BE3B8]/80">
-                <pre className="whitespace-pre-wrap">{bagian.bawah}</pre>
-                <span className="shrink-0 text-[10px] opacity-60">
-                  region terkunci
-                </span>
+
+            {Object.keys(petunjukIsian).length > 0 && (
+              <div className="border-t border-[#2d2d2d] bg-[#252526] px-4 py-3 font-sans text-xs">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#9cdcfe]">
+                  Panduan Pengisian
+                </p>
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {Object.entries(petunjukIsian).map(([no, teks]) => (
+                    <div
+                      key={no}
+                      className="flex items-start gap-2.5 rounded-[12px] bg-[#1e1e1e] px-3 py-2 text-[#d4d4d4]"
+                    >
+                      <span className="inline-flex h-5 shrink-0 items-center justify-center rounded bg-[#323233] px-1.5 font-mono text-[11px] font-bold text-[#dcdcaa]">
+                        #{no}
+                      </span>
+                      <span className="leading-relaxed">
+                        <TeksKode teks={teks} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
-          </div>
+          </>
         )}
       </div>
+    );
+  };
+
+  const ujiAktif = hasilUji?.uji?.[ujiDipilihIdx];
+  const jumlahLulus = (hasilUji?.uji || []).filter(
+    (u) => u.status === "lulus",
+  ).length;
+
+  return (
+    <div className="space-y-4">
+      {mode === "isian" ? (
+        renderModeIsian()
+      ) : (
+        <EditorTeksVSCode
+          id="editor-java-area"
+          labelAria="Editor kode Java"
+          namaBerkas={namaBerkas}
+          nilai={kodeEdit}
+          saatUbah={setKodeEdit}
+          kodeAtasTerkunci={bagian.atas}
+          kodeBawahTerkunci={bagian.bawah}
+          indentDasarFormat={indentDasarEditable}
+          tinggiMinimumBaris={11}
+          saatReset={aturUlangKode}
+          berkasTabLain={berkasHanyaBaca}
+          tampilkanInfoMode="Editor Java"
+        />
+      )}
 
       {/* Tombol aksi kode */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -239,7 +289,7 @@ export function EditorKodeJava({
             {sedangJalan ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Mengompilasi &amp; menguji...</span>
+                <span>Mengompilasi dan menguji...</span>
               </>
             ) : (
               <>
@@ -267,7 +317,7 @@ export function EditorKodeJava({
         </button>
       </div>
 
-      {/* Panel Hasil Eksekusi (H-04a) */}
+      {/* Panel Hasil Eksekusi */}
       {hasilUji && (
         <section
           aria-label="Panel hasil pengujian kode Java"
@@ -295,12 +345,12 @@ export function EditorKodeJava({
               </span>
               {hasilUji.umpanBalik && !hasilUji.lulus && (
                 <span className="text-xs font-bold text-[var(--tg-ink)]">
-                  {hasilUji.umpanBalik.komponen} · {hasilUji.umpanBalik.indikator}
+                  {hasilUji.umpanBalik.indikator}
                 </span>
               )}
             </div>
             <span className="font-mono text-xs font-semibold text-[var(--tg-ink-muted)]">
-              Waktu: {hasilUji.waktuMs} md
+              {hasilUji.waktuMs} md
             </span>
           </div>
 
@@ -310,11 +360,14 @@ export function EditorKodeJava({
               {hasilUji.galatKompilasi.map((g, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-2 rounded-[14px] bg-[var(--tg-bad)] px-3.5 py-2.5 font-mono text-xs font-semibold text-[var(--tg-on-accent)]"
+                  className="flex items-start gap-2 rounded-[14px] bg-[var(--tg-bad)] px-3.5 py-2.5 text-xs font-semibold text-[var(--tg-on-accent)]"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
-                    Baris {g.baris}: {g.pesan}
+                    <span className="mr-1.5 rounded bg-black/15 px-1.5 py-0.5 font-mono text-[11px] font-bold">
+                      Baris {g.baris}
+                    </span>
+                    <TeksKode teks={g.pesan} />
                   </span>
                 </div>
               ))}
@@ -351,10 +404,8 @@ export function EditorKodeJava({
                   {ujiAktif.tersembunyi || ujiAktif.hanyaNama ? (
                     <p className="text-xs font-semibold text-[var(--tg-ink-muted)]">
                       Detail input dan keadaan untuk skenario{" "}
-                      <span className="font-mono font-bold text-[var(--tg-ink)]">
-                        {ujiAktif.nama}
-                      </span>{" "}
-                      disembunyikan pada level ini. Status:{" "}
+                      <code className="tg-inline-code">{ujiAktif.nama}</code>{" "}
+                      disembunyikan pada level ini. Hasilnya{" "}
                       <strong className="text-[var(--tg-ink)]">
                         {ujiAktif.status === "lulus" ? "Lulus" : "Gagal"}
                       </strong>
@@ -364,7 +415,12 @@ export function EditorKodeJava({
                     <>
                       {ujiAktif.pesanPolaSalah && (
                         <div className="rounded-[14px] bg-[var(--tg-accent)] px-3.5 py-2.5 text-xs font-bold text-[var(--tg-on-accent)]">
-                          Petunjuk perbaikan: {ujiAktif.pesanPolaSalah}
+                          <span className="block text-[10px] uppercase tracking-wider opacity-75">
+                            Saran Perbaikan
+                          </span>
+                          <p className="mt-0.5">
+                            <TeksKode teks={ujiAktif.pesanPolaSalah} />
+                          </p>
                         </div>
                       )}
 
