@@ -8,7 +8,6 @@ import {
   ClipboardCheck,
   Compass,
   FolderTree,
-  Grid2x2,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -93,6 +92,15 @@ export function KerangkaAplikasi({
   }, []);
 
   useEffect(() => {
+    if (!menuTerbuka && !panelTemaTerbuka) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [menuTerbuka, panelTemaTerbuka]);
+
+  useEffect(() => {
     const tanganiEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (panelTemaTerbuka) setPanelTemaTerbuka(false);
@@ -126,15 +134,14 @@ export function KerangkaAplikasi({
   const tautanNavigasi =
     peran === "admin"
       ? [
-          { href: "/admin", label: "Dasbor", ikon: LayoutDashboard },
+          { href: "/admin", label: "Dasbor & Nilai", ikon: LayoutDashboard },
           { href: "/admin/akun", label: "Akun Pelajar", ikon: Users },
           { href: "/admin/konten", label: "Pohon Konten", ikon: FolderTree },
-          { href: "/admin/level", label: "Aturan Level", ikon: SlidersHorizontal },
+          { href: "/admin/level", label: "Aturan Latihan", ikon: SlidersHorizontal },
         ]
       : [
           { href: "/materi", label: "Daftar Materi", ikon: BookOpen },
           { href: "/pemanasan", label: "Pemanasan Pointer", ikon: Compass },
-          { href: "/topik/TP-SLL", label: "Matriks Operasi", ikon: Grid2x2 },
           { href: "/evaluasi", label: "Bank 40 Soal", ikon: ClipboardCheck },
           { href: "/progres", label: "Progres & Rapor", ikon: TrendingUp },
         ];
@@ -148,186 +155,275 @@ export function KerangkaAplikasi({
 
   const modeRail = pengaturan.bilahSamping === "rail";
 
-  const isiPulau = (adalahMobile: boolean) => (
-    <div className="flex h-full flex-col gap-3">
-      {/* Baris Merek & Tombol Rail */}
-      <div className="flex items-center justify-between gap-2 px-1">
-        <Link
-          href={peran === "admin" ? "/admin" : "/materi"}
-          className="tg-brand"
-          onClick={() => setMenuTerbuka(false)}
-        >
-          <LogoMetacodeon />
-          <b>Metacodeon</b>
-        </Link>
-        {adalahMobile ? (
-          <button
-            type="button"
-            onClick={() => setMenuTerbuka(false)}
-            aria-label="Tutup menu navigasi"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)]"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() =>
-              perbaruiTema({ bilahSamping: modeRail ? "expanded" : "rail" })
-            }
-            aria-label={modeRail ? "Lebarkan bilah samping" : "Ringkas ke mode rail"}
-            title={modeRail ? "Lebarkan menu" : "Mode ringkas (rail)"}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink-2)] transition-colors hover:bg-[var(--tg-inset)] hover:text-[var(--tg-ink)]"
-          >
-            {modeRail ? (
-              <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-        )}
-      </div>
+  const isiPulau = (adalahMobile: boolean) => {
+    const ringkas = modeRail && !adalahMobile;
 
-      {/* Daftar Navigasi Pil */}
-      <nav aria-label="Navigasi utama" className="tg-nav">
-        <p className="tg-nav__sec">
-          {peran === "admin" ? "Panel Pengelola" : "Jalur Belajar"}
-        </p>
-        {tautanNavigasi.map((item) => {
-          const aktif =
-            item.href === "/admin"
-              ? jalurSekarang === "/admin"
-              : jalurSekarang === item.href ||
-                jalurSekarang.startsWith(`${item.href}/`);
-          const Ikon = item.ikon;
-          return (
+    return (
+      <div className="flex h-full w-full flex-col gap-3">
+        {/* Baris Merek & Tombol Ringkas/Tutup */}
+        {ringkas ? (
+          <div className="flex flex-col items-center gap-2.5">
             <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuTerbuka(false)}
-              aria-current={aktif ? "page" : undefined}
-              title={modeRail && !adalahMobile ? item.label : undefined}
-              className={`tg-nav__item ${aktif ? "is-active" : ""}`}
+              href={peran === "admin" ? "/admin" : "/materi"}
+              aria-label="Beranda Metacodeon"
+              title="Metacodeon"
+              className="inline-flex items-center justify-center rounded-2xl p-0.5 transition-opacity hover:opacity-90"
             >
-              <Ikon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-              <span className="tg-nav__label">{item.label}</span>
+              <LogoMetacodeon />
             </Link>
-          );
-        })}
-      </nav>
-
-      {/* Bagian Bawah Pulau: Kartu Progres Mint + Kontrol Tema + Profil */}
-      <div className="mt-auto space-y-2.5 pt-2">
-        {peran === "mahasiswa" && typeof persenProgres === "number" && (
-          <div className="tg-plan">
-            <div className="tg-plan-detail space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span>Progres Belajarmu</span>
-                <span className="tg-num text-sm">{persenProgres}%</span>
-              </div>
-              {ringkasProgresTeks && (
-                <p className="text-xs text-[var(--tg-ink-2)]">{ringkasProgresTeks}</p>
-              )}
-              <div className="tg-track tg-track--thin mt-1">
-                <span
-                  className="tg-track__fill tg-track__fill--ink"
-                  style={{ width: `${Math.min(100, Math.max(0, persenProgres))}%` }}
-                />
-              </div>
-              <Link
-                href="/progres"
-                className="inline-block pt-0.5 text-xs font-bold underline-offset-2 hover:underline"
+            <button
+              type="button"
+              onClick={() => perbaruiTema({ bilahSamping: "expanded" })}
+              aria-label="Lebarkan menu samping"
+              aria-expanded={false}
+              title="Lebarkan menu samping"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+            >
+              <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-2 px-1">
+            <Link
+              href={peran === "admin" ? "/admin" : "/materi"}
+              className="tg-brand"
+              onClick={() => setMenuTerbuka(false)}
+            >
+              <LogoMetacodeon />
+              <b>Metacodeon</b>
+            </Link>
+            {adalahMobile ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuTerbuka(false);
+                  tombolMenuRef.current?.focus();
+                }}
+                aria-label="Tutup menu navigasi"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)] hover:bg-[var(--tg-inset)]"
               >
-                Lihat rapor lengkap
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => perbaruiTema({ bilahSamping: "rail" })}
+                aria-label="Ringkas menu samping"
+                aria-expanded={true}
+                title="Ringkas menu samping"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink-2)] transition-colors hover:bg-[var(--tg-inset)] hover:text-[var(--tg-ink)]"
+              >
+                <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Daftar Navigasi Pil */}
+        <nav aria-label="Navigasi utama" className="tg-nav">
+          {!ringkas && (
+            <p className="tg-nav__sec">
+              {peran === "admin" ? "Panel Pengelola" : "Jalur Belajar"}
+            </p>
+          )}
+          {tautanNavigasi.map((item) => {
+            const aktif =
+              item.href === "/admin"
+                ? jalurSekarang === "/admin"
+                : item.href === "/materi"
+                  ? jalurSekarang === "/materi" ||
+                    jalurSekarang.startsWith("/topik/") ||
+                    jalurSekarang.startsWith("/uji-akhir/")
+                  : jalurSekarang === item.href ||
+                    jalurSekarang.startsWith(`${item.href}/`);
+            const Ikon = item.ikon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuTerbuka(false)}
+                aria-current={aktif ? "page" : undefined}
+                aria-label={ringkas ? item.label : undefined}
+                title={ringkas ? item.label : undefined}
+                className={`tg-nav__item ${aktif ? "is-active" : ""}`}
+              >
+                <Ikon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                {!ringkas && <span className="truncate">{item.label}</span>}
               </Link>
-            </div>
-            {modeRail && !adalahMobile && (
+            );
+          })}
+        </nav>
+
+        {/* Bagian Bawah Pulau: Progres + Kontrol Tema + Profil */}
+        {ringkas ? (
+          <div className="mt-auto flex flex-col items-center gap-2 border-t border-[var(--tg-line-2)] pt-3">
+            {peran === "mahasiswa" && typeof persenProgres === "number" && (
               <Link
                 href="/progres"
-                title={`Progres ${persenProgres}%`}
-                className="tg-num text-center text-xs font-extrabold"
+                aria-label={`Progres belajar ${persenProgres}%`}
+                title={`Progres belajar ${persenProgres}%`}
+                className="inline-flex h-10 w-12 items-center justify-center rounded-full bg-[var(--tg-good)] font-display text-xs font-extrabold text-[#12241E] transition-opacity hover:opacity-90"
               >
                 {persenProgres}%
               </Link>
             )}
-          </div>
-        )}
 
-        {/* Baris Cepat Tema & Tampilan (Pil Gaya Tangram) */}
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() =>
-              perbaruiTema({
-                tema: pengaturan.tema === "dark" ? "light" : "dark",
-              })
-            }
-            aria-label={
-              pengaturan.tema === "dark"
-                ? "Ubah ke mode terang"
-                : "Ubah ke mode gelap"
-            }
-            title={pengaturan.tema === "dark" ? "Mode Terang" : "Mode Gelap"}
-            className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--tg-surface-2)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
-          >
-            {pengaturan.tema === "dark" ? (
-              <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            )}
-            <span className="tg-user-detail">
-              {pengaturan.tema === "dark" ? "Terang" : "Gelap"}
-            </span>
-          </button>
+            <button
+              type="button"
+              onClick={() =>
+                perbaruiTema({
+                  tema: pengaturan.tema === "dark" ? "light" : "dark",
+                })
+              }
+              aria-label={
+                pengaturan.tema === "dark"
+                  ? "Ubah ke mode terang"
+                  : "Ubah ke mode gelap"
+              }
+              title={pengaturan.tema === "dark" ? "Mode Terang" : "Mode Gelap"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+            >
+              {pengaturan.tema === "dark" ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
-          {(!modeRail || adalahMobile) && (
             <button
               type="button"
               onClick={() => setPanelTemaTerbuka(true)}
               aria-label="Atur skema warna dan kepadatan"
-              className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--tg-surface-2)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+              title="Skema Warna"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
             >
-              <Palette className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Skema</span>
+              <Palette className="h-4 w-4" aria-hidden="true" />
             </button>
-          )}
-        </div>
 
-        {/* Kartu Profil & Keluar */}
-        <div className="tg-inset p-2.5">
-          <div className="flex items-center gap-2.5">
             <span
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-accent)] font-display text-xs font-extrabold text-[#12241E]"
-              aria-hidden="true"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-accent)] font-display text-xs font-extrabold text-[#12241E]"
+              title={`${namaPengguna}${subLabelPengguna ? ` (${subLabelPengguna})` : ""}`}
+              aria-label={`Akun ${namaPengguna}`}
             >
               {inisial || "MC"}
             </span>
-            <div className="tg-user-detail min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-[var(--tg-ink)]">
-                {namaPengguna}
-              </p>
-              <p className="truncate text-xs text-[var(--tg-ink-3)]">
-                {subLabelPengguna}
-              </p>
+
+            <button
+              type="button"
+              onClick={jalankanKeluar}
+              disabled={sedangKeluar}
+              aria-label="Keluar akun"
+              title="Keluar Akun"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <div className="mt-auto space-y-2.5 pt-2">
+            {peran === "mahasiswa" && typeof persenProgres === "number" && (
+              <div className="tg-plan">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span>Progres Belajarmu</span>
+                    <span className="tg-num text-sm">{persenProgres}%</span>
+                  </div>
+                  {ringkasProgresTeks && (
+                    <p className="text-xs text-[var(--tg-ink-2)]">
+                      {ringkasProgresTeks}
+                    </p>
+                  )}
+                  <div className="tg-track tg-track--thin mt-1">
+                    <span
+                      className="tg-track__fill tg-track__fill--ink"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, persenProgres))}%`,
+                      }}
+                    />
+                  </div>
+                  <Link
+                    href="/progres"
+                    onClick={() => setMenuTerbuka(false)}
+                    className="inline-block pt-0.5 text-xs font-bold underline-offset-2 hover:underline"
+                  >
+                    Lihat rapor lengkap
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* Baris Cepat Tema & Tampilan */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  perbaruiTema({
+                    tema: pengaturan.tema === "dark" ? "light" : "dark",
+                  })
+                }
+                aria-label={
+                  pengaturan.tema === "dark"
+                    ? "Ubah ke mode terang"
+                    : "Ubah ke mode gelap"
+                }
+                className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--tg-surface-2)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+              >
+                {pengaturan.tema === "dark" ? (
+                  <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+                <span>{pengaturan.tema === "dark" ? "Terang" : "Gelap"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuTerbuka(false);
+                  setPanelTemaTerbuka(true);
+                }}
+                aria-label="Atur skema warna dan kepadatan"
+                className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--tg-surface-2)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+              >
+                <Palette className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Skema</span>
+              </button>
+            </div>
+
+            {/* Kartu Profil & Keluar */}
+            <div className="tg-inset p-2.5">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-accent)] font-display text-xs font-extrabold text-[#12241E]"
+                  aria-hidden="true"
+                >
+                  {inisial || "MC"}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold text-[var(--tg-ink)]">
+                    {namaPengguna}
+                  </p>
+                  <p className="truncate text-xs text-[var(--tg-ink-3)]">
+                    {subLabelPengguna}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={jalankanKeluar}
+                disabled={sedangKeluar}
+                className="mt-2.5 flex min-h-[38px] w-full items-center justify-center gap-2 rounded-full bg-[var(--tg-surface)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
+              >
+                <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{sedangKeluar ? "Keluar..." : "Keluar Akun"}</span>
+              </button>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={jalankanKeluar}
-            disabled={sedangKeluar}
-            title="Keluar Akun"
-            className="mt-2.5 flex min-h-[38px] w-full items-center justify-center gap-2 rounded-full bg-[var(--tg-surface)] px-3 text-xs font-bold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-inset)]"
-          >
-            <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="tg-user-detail">
-              {sedangKeluar ? "Keluar..." : "Keluar Akun"}
-            </span>
-          </button>
-        </div>
+        )}
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <>
@@ -349,9 +445,12 @@ export function KerangkaAplikasi({
           >
             <div
               className="fixed inset-0 bg-[var(--tg-scrim)]"
-              onClick={() => setMenuTerbuka(false)}
+              onClick={() => {
+                setMenuTerbuka(false);
+                tombolMenuRef.current?.focus();
+              }}
             />
-            <div className="relative z-10 m-3 h-[calc(100vh-24px)] w-72 max-w-[85vw] rounded-[28px] bg-[var(--tg-surface)] p-4 text-[var(--tg-ink)]">
+            <div className="relative z-10 m-3 flex h-[calc(100vh-24px)] w-72 max-w-[85vw] flex-col overflow-hidden rounded-[28px] bg-[var(--tg-surface)] p-4 text-[var(--tg-ink)]">
               {isiPulau(true)}
             </div>
           </div>
@@ -359,7 +458,7 @@ export function KerangkaAplikasi({
 
         {/* Area Utama */}
         <div className="tg-main">
-          {/* Baris Navigasi Mobile di atas kanvas (tanpa top bar di desktop) */}
+          {/* Baris Navigasi Mobile di atas kanvas */}
           <div className="flex items-center justify-between rounded-full bg-[var(--tg-surface)] px-3 py-2 text-[var(--tg-ink)] lg:hidden">
             <Link
               href={peran === "admin" ? "/admin" : "/materi"}
@@ -378,7 +477,7 @@ export function KerangkaAplikasi({
                     tema: pengaturan.tema === "dark" ? "light" : "dark",
                   })
                 }
-                aria-label="Ganti mode terang/gelap"
+                aria-label="Ganti mode terang atau gelap"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-surface-2)] text-[var(--tg-ink)]"
               >
                 {pengaturan.tema === "dark" ? (
@@ -400,19 +499,23 @@ export function KerangkaAplikasi({
             </div>
           </div>
 
-          <main id="konten-utama" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          <main
+            id="konten-utama"
+            tabIndex={-1}
+            className="min-w-0 flex-1 focus:outline-none"
+          >
             {children}
           </main>
         </div>
       </div>
 
-      {/* Laci Pengaturan Tampilan Tangram (5 Skema Warna + Mode Gelap + Kepadatan) */}
+      {/* Laci Pengaturan Tampilan Tangram */}
       {panelTemaTerbuka && (
         <div
           className="fixed inset-0 z-50 flex justify-end p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Pengaturan Tampilan Tangram"
+          aria-label="Pengaturan Tampilan"
         >
           <div
             className="fixed inset-0 bg-[var(--tg-scrim)]"
@@ -421,7 +524,7 @@ export function KerangkaAplikasi({
           <div className="tg-drawer relative z-10 flex w-full max-w-sm flex-col gap-5 overflow-y-auto rounded-[28px] bg-[var(--tg-surface)] p-6 text-[var(--tg-ink)]">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl font-extrabold">
-                Tampilan & Tema
+                Tampilan &amp; Tema
               </h2>
               <button
                 type="button"
@@ -457,9 +560,9 @@ export function KerangkaAplikasi({
               </div>
             </div>
 
-            {/* 5 Skema Warna Tangram */}
+            {/* 5 Skema Warna */}
             <div className="space-y-2">
-              <p className="tg-caps">5 Skema Palet Tangram</p>
+              <p className="tg-caps">Pilihan Palet Warna</p>
               <div className="flex flex-wrap gap-2">
                 {DAFTAR_SKEMA_WARNA.map((sk) => {
                   const aktif = pengaturan.skema === sk.id;
@@ -495,8 +598,8 @@ export function KerangkaAplikasi({
               <div className="grid grid-cols-2 gap-2">
                 {(
                   [
-                    { id: "comfortable", label: "Nyaman (28px)" },
-                    { id: "compact", label: "Ringkas (20px)" },
+                    { id: "comfortable", label: "Nyaman" },
+                    { id: "compact", label: "Ringkas" },
                   ] as const
                 ).map((k) => (
                   <button
