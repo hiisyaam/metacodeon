@@ -32,14 +32,14 @@ export default async function HalamanUtama() {
                 Ruang Latihan Struktur Data &amp; Java
               </span>
               <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] text-[var(--tg-ink)] sm:text-5xl">
-                Paham alur pointer dulu, baru tulis kode Java tanpa bingung.
+                Pahami alur pointer terlebih dahulu, lalu terjemahkan ke kode Java dengan tepat.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--tg-ink-2)]">
-                Banyak orang ngerti gambar Linked List atau Stack di kelas, tapi
-                langsung mentok pas disuruh ngoding sendiri. Metacodeon memecah
-                setiap operasi jadi enam langkah bertahap, mulai dari pemanasan
-                pointer, simulasi visual 2D, menyusun logika, bank 40 soal, sampai
-                uji kode Java otomatis.
+                Banyak mahasiswa memahami diagram Linked List atau Stack saat kuliah,
+                tetapi mengalami kendala ketika harus mengubahnya menjadi kode program.
+                Metacodeon menjembatani celah tersebut melalui penjelasan sebab-akibat,
+                simulasi visual 2D, latihan operasi inti secara bertahap, bank 40 soal,
+                hingga pengujian kode Java otomatis.
               </p>
             </div>
 
