@@ -630,21 +630,21 @@ export default function HalamanJalurTopikLinear({
               </section>
 
               {/* Navigasi Bawah Pengantar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
-                <Link href="/materi" className="tg-btn tg-btn--soft">
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <div className="flex flex-col gap-3 border-t border-[var(--tg-line-2)] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <Link href="/materi" className="tg-btn tg-btn--soft w-full sm:w-auto">
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Kembali ke Daftar Materi</span>
                 </Link>
                 {data.operasiInti[0] && (
                   <button
                     type="button"
                     onClick={() => pilihLangkahOperasi(0, "materi")}
-                    className="tg-btn tg-btn--primary"
+                    className="tg-btn tg-btn--primary w-full sm:w-auto"
                   >
                     <span>
                       Saya Paham, Mulai Operasi 1: {data.operasiInti[0].nama}
                     </span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -794,23 +794,23 @@ export default function HalamanJalurTopikLinear({
                 </section>
 
                 {/* Navigasi Next/Back Tahap Materi -> Tahap Latihan */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
+                <div className="flex flex-col gap-3 border-t border-[var(--tg-line-2)] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   {indeksTampil === 0 ? (
                     <button
                       type="button"
                       onClick={bukaPengantarMateri}
-                      className="tg-btn tg-btn--soft"
+                      className="tg-btn tg-btn--soft w-full sm:w-auto"
                     >
-                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Kembali ke Pengantar Materi</span>
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() => pilihLangkahOperasi(indeksTampil - 1, "materi")}
-                      className="tg-btn tg-btn--soft"
+                      className="tg-btn tg-btn--soft w-full sm:w-auto"
                     >
-                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>
                         Operasi Sebelumnya ({data.operasiInti[indeksTampil - 1]?.nama})
                       </span>
@@ -820,10 +820,10 @@ export default function HalamanJalurTopikLinear({
                   <button
                     type="button"
                     onClick={() => gantiFaseOperasi("latihan")}
-                    className="tg-btn tg-btn--accent"
+                    className="tg-btn tg-btn--accent w-full sm:w-auto"
                   >
                     <span>Sudah Paham, Lanjut ke Latihan Operasi Ini</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -977,13 +977,13 @@ export default function HalamanJalurTopikLinear({
                 )}
 
                 {/* Navigasi & Tombol Periksa Jawaban */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
+                <div className="flex flex-col gap-3 border-t border-[var(--tg-line-2)] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <button
                     type="button"
                     onClick={() => gantiFaseOperasi("materi")}
-                    className="tg-btn tg-btn--soft"
+                    className="tg-btn tg-btn--soft w-full sm:w-auto"
                   >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Kembali ke Materi Operasi Ini</span>
                   </button>
 
@@ -991,7 +991,7 @@ export default function HalamanJalurTopikLinear({
                     type="button"
                     onClick={kirimJawabanGrinding}
                     disabled={sedangKirim}
-                    className="tg-btn tg-btn--ink"
+                    className="tg-btn tg-btn--ink w-full sm:w-auto"
                   >
                     {sedangKirim ? (
                       <>
