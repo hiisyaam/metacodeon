@@ -1,17 +1,20 @@
 "use client";
 
-import { use, useCallback, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   Award,
+  BookOpen,
   CheckCircle2,
+  ClipboardCheck,
   Lightbulb,
   Loader2,
   Lock,
   Play,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { KerangkaAplikasi } from "@/components/tata-letak/KerangkaAplikasi";
@@ -25,6 +28,10 @@ import { PemutarVisualTerpadu } from "@/components/visual/VisualStrukturTerpadu"
 import { BlokKodeVSCode } from "@/components/kode/TampilanKodeVSCode";
 import { TeksKode } from "@/components/kode/TeksKode";
 import type { BingkaiVisualTerpadu } from "@/lib/konten/jalur-topik-tipe";
+import type {
+  PengantarKelompokMateri,
+  PengantarTopikMateri,
+} from "@/lib/konten/pengantar-materi";
 
 interface SoalGrindingPublik {
   id: string;
@@ -64,6 +71,10 @@ interface DataTopikLinear {
     jenisVisual: string;
     kerangkaKelasJava: string;
     pengantarMateri: string;
+    pengantarLengkap?: {
+      kelompok: PengantarKelompokMateri;
+      topik: PengantarTopikMateri | null;
+    };
     persenTuntas: number;
     jumlahOpSelesai: number;
     totalOperasi: number;
@@ -94,6 +105,9 @@ interface HasilPerSoalGrinding {
   alasan: string;
 }
 
+type ModeTampilan = "pengantar" | "operasi";
+type FaseOperasi = "materi" | "latihan";
+
 export default function HalamanJalurTopikLinear({
   params,
 }: {
@@ -107,7 +121,10 @@ export default function HalamanJalurTopikLinear({
   const [memuat, setMemuat] = useState(true);
   const [galat, setGalat] = useState<string | null>(null);
 
+  const [modeTampilan, setModeTampilan] = useState<ModeTampilan>("pengantar");
   const [indeksTampil, setIndeksTampil] = useState(0);
+  const [faseOperasi, setFaseOperasi] = useState<FaseOperasi>("materi");
+
   const [jawaban, setJawaban] = useState<Record<string, string>>({});
   const [petunjukTerbuka, setPetunjukTerbuka] = useState<Record<string, boolean>>({});
   const [hasilCek, setHasilCek] = useState<{
@@ -118,8 +135,16 @@ export default function HalamanJalurTopikLinear({
   const [sedangKirim, setSedangKirim] = useState(false);
   const [galatKirim, setGalatKirim] = useState<string | null>(null);
 
+  const kotakFokusRef = useRef<HTMLDivElement | null>(null);
+
+  const gulirKeKotakFokus = () => {
+    if (kotakFokusRef.current) {
+      kotakFokusRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const muatTopik = useCallback(
-    async (tetapDiIndeks?: number) => {
+    async (opsi?: { tetapDiIndeks?: number; tetapDiFase?: FaseOperasi; tetapDiMode?: ModeTampilan }) => {
       try {
         const [resTopik, resSaya] = await Promise.all([
           fetch(`/api/topik/${kode}`),
@@ -132,11 +157,27 @@ export default function HalamanJalurTopikLinear({
         const json: DataTopikLinear = await resTopik.json();
         setData(json);
 
+        if (opsi?.tetapDiMode) {
+          setModeTampilan(opsi.tetapDiMode);
+        } else if (typeof opsi?.tetapDiIndeks === "number") {
+          setModeTampilan("operasi");
+        } else {
+          // Mahasiswa yang baru mulai topik ini otomatis masuk ke Langkah 0: Pengantar Materi dulu
+          setModeTampilan(json.topik.jumlahOpSelesai === 0 ? "pengantar" : "operasi");
+        }
+
         const idxTujuan =
-          typeof tetapDiIndeks === "number"
-            ? Math.min(tetapDiIndeks, json.operasiInti.length - 1)
+          typeof opsi?.tetapDiIndeks === "number"
+            ? Math.min(opsi.tetapDiIndeks, json.operasiInti.length - 1)
             : json.indeksOperasiAktif;
         setIndeksTampil(idxTujuan);
+
+        if (opsi?.tetapDiFase) {
+          setFaseOperasi(opsi.tetapDiFase);
+        } else {
+          setFaseOperasi("materi");
+        }
+
         const opTujuan = json.operasiInti[idxTujuan];
         setJawaban(opTujuan?.progres.jawabanTersimpan || {});
 
@@ -161,15 +202,29 @@ export default function HalamanJalurTopikLinear({
     void muatTopik();
   }, [muatTopik]);
 
-  const pilihLangkahOperasi = (idx: number) => {
+  const bukaPengantarMateri = () => {
+    setModeTampilan("pengantar");
+    setGalatKirim(null);
+    gulirKeKotakFokus();
+  };
+
+  const pilihLangkahOperasi = (idx: number, faseAwal: FaseOperasi = "materi") => {
     if (!data) return;
-    // Izinkan membuka operasi yang sudah selesai atau operasi aktif saat ini
     if (idx > data.indeksOperasiAktif && !data.semuaOperasiTuntas) return;
+    setModeTampilan("operasi");
     setIndeksTampil(idx);
+    setFaseOperasi(faseAwal);
     setJawaban(data.operasiInti[idx]?.progres.jawabanTersimpan || {});
     setHasilCek(null);
     setPetunjukTerbuka({});
     setGalatKirim(null);
+    gulirKeKotakFokus();
+  };
+
+  const gantiFaseOperasi = (faseBaru: FaseOperasi) => {
+    setFaseOperasi(faseBaru);
+    setGalatKirim(null);
+    gulirKeKotakFokus();
   };
 
   const kirimJawabanGrinding = async () => {
@@ -204,8 +259,11 @@ export default function HalamanJalurTopikLinear({
         lulus: json.lulus,
         hasilPerSoal: json.hasilPerSoal,
       });
-      // Segarkan data progres dari server sambil tetap melihat umpan balik di operasi ini
-      await muatTopik(indeksTampil);
+      await muatTopik({
+        tetapDiIndeks: indeksTampil,
+        tetapDiFase: "latihan",
+        tetapDiMode: "operasi",
+      });
     } catch {
       setGalatKirim("Koneksi terputus saat menyimpan hasil latihan.");
     } finally {
@@ -226,7 +284,7 @@ export default function HalamanJalurTopikLinear({
             aria-hidden="true"
           />
           <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-muted)]">
-            Menyiapkan alur materi dan visualisasi interaktif...
+            Menyiapkan pengantar materi dan visualisasi interaktif...
           </p>
         </UbinBento>
       </KerangkaAplikasi>
@@ -258,6 +316,8 @@ export default function HalamanJalurTopikLinear({
   const opAktif = data.operasiInti[indeksTampil] || data.operasiInti[0];
   const adaOperasiBerikut = indeksTampil < data.operasiInti.length - 1;
   const namaBerkas = `${data.topik.nama.replace(/[^A-Za-z0-9]/g, "")}.java`;
+  const pengantarKelompok = data.topik.pengantarLengkap?.kelompok;
+  const pengantarTopik = data.topik.pengantarLengkap?.topik;
 
   return (
     <KerangkaAplikasi
@@ -267,10 +327,10 @@ export default function HalamanJalurTopikLinear({
       persenProgres={data.topik.persenTuntas}
       ringkasProgresTeks={`${data.topik.jumlahOpSelesai}/${data.topik.totalOperasi} operasi inti selesai`}
     >
-      <div className="space-y-4">
+      <div className="space-y-5">
         <KepalaHalaman
           judul={data.topik.nama}
-          subjudul={`${data.topik.kelompokNama} · Selesaikan ${data.topik.totalOperasi} operasi inti secara berurutan, lalu tuntaskan Uji Akhir 6 Tahapan.`}
+          subjudul={`${data.topik.kelompokNama} · Pahami pengantar konsep terlebih dulu, pelajari ${data.topik.totalOperasi} operasi inti secara bertahap, lalu tuntaskan Uji Akhir 6 Tahapan.`}
           aksi={
             <>
               <Link href="/materi" className="tg-btn tg-btn--surface tg-btn--sm">
@@ -292,13 +352,13 @@ export default function HalamanJalurTopikLinear({
           }
         />
 
-        {/* Stepper Jalur Linear Topik (Tanpa Menu Level & Tanpa Matriks Operasi) */}
+        {/* Stepper Jalur Linear Topik: Pengantar -> Operasi 1..N -> Uji Akhir 6 Tahapan */}
         <UbinBento>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="tg-caps">Alur Belajar Topik Ini</span>
-              <p className="mt-0.5 text-xs text-[var(--tg-ink-2)]">
-                {data.topik.pengantarMateri}
+              <p className="mt-1 text-sm tg-prosa text-[var(--tg-ink-2)]">
+                <TeksKode teks={data.topik.pengantarMateri} />
               </p>
             </div>
             <KepingStatus nada={data.ujiAkhir.lulus ? "good" : "warn"}>
@@ -313,20 +373,49 @@ export default function HalamanJalurTopikLinear({
           />
 
           <div
-            className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5"
+            className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6"
             role="list"
             aria-label="Langkah belajar berurutan"
           >
+            {/* Langkah 0: Pengantar Materi */}
+            <button
+              type="button"
+              role="listitem"
+              onClick={bukaPengantarMateri}
+              className={`flex items-center gap-2.5 rounded-[18px] px-3.5 py-3 text-left transition-colors ${
+                modeTampilan === "pengantar"
+                  ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
+                  : "bg-[var(--tg-surface-2)] text-[var(--tg-ink)] hover:bg-[var(--tg-inset)]"
+              }`}
+            >
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/15">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-xs font-extrabold">
+                  Pengantar Materi
+                </p>
+                <p className="text-[10px] opacity-80">
+                  {modeTampilan === "pengantar"
+                    ? "Sedang dibaca"
+                    : "Konsep dasar"}
+                </p>
+              </div>
+            </button>
+
+            {/* Langkah 1..N: Operasi Inti */}
             {data.operasiInti.map((op, idx) => {
-              const sedangDibuka = idx === indeksTampil;
-              const terbuka = idx <= data.indeksOperasiAktif || data.semuaOperasiTuntas;
+              const sedangDibuka =
+                modeTampilan === "operasi" && idx === indeksTampil;
+              const terbuka =
+                idx <= data.indeksOperasiAktif || data.semuaOperasiTuntas;
               return (
                 <button
                   key={op.kode}
                   type="button"
                   role="listitem"
                   disabled={!terbuka}
-                  onClick={() => pilihLangkahOperasi(idx)}
+                  onClick={() => pilihLangkahOperasi(idx, "materi")}
                   className={`flex items-center gap-2.5 rounded-[18px] px-3.5 py-3 text-left transition-colors ${
                     sedangDibuka
                       ? "bg-[var(--tg-ink-fixed)] text-[#F5F1E8]"
@@ -354,10 +443,12 @@ export default function HalamanJalurTopikLinear({
                       {op.progres.selesai
                         ? `Tuntas (${op.progres.skor ?? 100}%)`
                         : sedangDibuka
-                          ? "Sedang dipelajari"
+                          ? faseOperasi === "materi"
+                            ? "Baca materi"
+                            : "Latihan soal"
                           : terbuka
                             ? "Siap dipelajari"
-                            : "Selesaikan langkah sebelumnya"}
+                            : "Selesaikan sebelumnya"}
                     </p>
                   </div>
                 </button>
@@ -398,7 +489,7 @@ export default function HalamanJalurTopikLinear({
                     Uji Akhir 6 Tahap
                   </p>
                   <p className="text-[10px]">
-                    Terbuka setelah {data.topik.totalOperasi} operasi tuntas
+                    Setelah {data.topik.totalOperasi} operasi tuntas
                   </p>
                 </div>
               </div>
@@ -406,31 +497,269 @@ export default function HalamanJalurTopikLinear({
           </div>
         </UbinBento>
 
-        {/* Konten Operasi Inti Aktif: 2 Kolom Bento (Materi & Visual kiri, Grinding kanan) */}
-        {opAktif && (
-          <div className="tg-bento">
-            {/* Kolom Kiri: Konsep + Visualisasi + Kode Referensi */}
-            <div className="col-span-12 space-y-4 lg:col-span-7">
-              <UbinBento
-                judul={`Operasi ${opAktif.urutan} dari ${data.topik.totalOperasi} · ${opAktif.nama}`}
-                aksi={
-                  <KepingStatus nada={opAktif.progres.selesai ? "good" : "primary"}>
-                    {opAktif.progres.selesai
-                      ? `Tuntas (${opAktif.progres.skor ?? 100}%)`
-                      : "Aktif Dipelajari"}
-                  </KepingStatus>
-                }
-              >
-                <p className="text-sm leading-relaxed text-[var(--tg-ink)]">
-                  <TeksKode teks={opAktif.penjelasanKonsep} />
-                </p>
+        {/* Anchor fokus utama */}
+        <div ref={kotakFokusRef} className="scroll-mt-4" />
 
-                <div className="tg-inset space-y-1.5 p-4">
+        {/* ================================================================ */}
+        {/* MODE 1: LANGKAH 0 - PENGANTAR MATERI (TANPA SOAL / TEKANAN)     */}
+        {/* ================================================================ */}
+        {modeTampilan === "pengantar" && (
+          <UbinBento className="p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tg-line-2)] pb-4">
+              <div>
+                <span className="tg-chip tg-chip--primary">
+                  Langkah 0 · Pengantar Materi
+                </span>
+                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--tg-ink)]">
+                  Kenalan dulu dengan {data.topik.kelompokNama} &amp; {data.topik.nama}
+                </h2>
+              </div>
+              <span className="text-xs font-semibold text-[var(--tg-ink-muted)]">
+                Baca santai dulu, belum ada soal di tahap ini
+              </span>
+            </div>
+
+            <div className="space-y-6 pt-2">
+              {/* Bagian A: Apa itu Kelompok (mis. Apa itu Linked List?) */}
+              {pengantarKelompok && (
+                <section className="space-y-3.5">
+                  <h3 className="font-display text-lg font-extrabold text-[var(--tg-ink)]">
+                    1. {pengantarKelompok.judul}
+                  </h3>
+                  <div className="space-y-3.5 text-[15px] tg-prosa text-[var(--tg-ink)]">
+                    {pengantarKelompok.paragraf.map((p, i) => (
+                      <p key={i}>
+                        <TeksKode teks={p} />
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div className="tg-inset space-y-1.5 p-4">
+                      <span className="tg-caps">Analogi Sehari-hari</span>
+                      <p className="text-sm tg-prosa text-[var(--tg-ink)]">
+                        <TeksKode teks={pengantarKelompok.analogiSingkat} />
+                      </p>
+                    </div>
+                    <div className="tg-inset space-y-1.5 p-4">
+                      <span className="tg-caps">Kenapa Struktur Ini Penting?</span>
+                      <p className="text-sm tg-prosa text-[var(--tg-ink)]">
+                        <TeksKode teks={pengantarKelompok.perbandinganSingkat} />
+                      </p>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* Bagian B: Apa itu Topik Ini (mis. Apa itu Singly Linked List?) */}
+              {pengantarTopik && (
+                <section className="space-y-4 border-t border-[var(--tg-line-2)] pt-6">
+                  <h3 className="font-display text-lg font-extrabold text-[var(--tg-ink)]">
+                    2. {pengantarTopik.judul}
+                  </h3>
+                  <div className="space-y-3.5 text-[15px] tg-prosa text-[var(--tg-ink)]">
+                    {pengantarTopik.paragraf.map((p, i) => (
+                      <p key={i}>
+                        <TeksKode teks={p} />
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="rounded-[20px] bg-[var(--tg-good-soft)] p-4 text-[var(--tg-ink)]">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-[var(--tg-good-mark)]" aria-hidden="true" />
+                      <span className="tg-caps">Bayangkan Seperti Ini</span>
+                    </div>
+                    <p className="mt-1.5 text-sm tg-prosa">
+                      <TeksKode teks={pengantarTopik.analogiNyata} />
+                    </p>
+                  </div>
+
+                  {/* Komponen pembentuk utama */}
+                  <div className="space-y-2.5">
+                    <h4 className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
+                      Bagian Utama yang Akan Sering Kamu Temui
+                    </h4>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {pengantarTopik.komponenUtama.map((komp, idx) => (
+                        <div key={idx} className="tg-inset space-y-1.5 p-4">
+                          <p className="font-mono text-xs font-extrabold text-[var(--tg-primary)]">
+                            {komp.nama}
+                          </p>
+                          <p className="text-sm tg-prosa text-[var(--tg-ink-2)]">
+                            <TeksKode teks={komp.peran} />
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Kapan digunakan */}
+                  <div className="tg-inset space-y-2 p-4">
+                    <span className="tg-caps">Kapan {data.topik.nama} Dipakai?</span>
+                    <ul className="space-y-2 text-sm tg-prosa text-[var(--tg-ink)]">
+                      {pengantarTopik.kapanDipakai.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <span className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--tg-primary)] font-mono text-[10px] font-bold text-[var(--tg-on-primary)]">
+                            {i + 1}
+                          </span>
+                          <span>
+                            <TeksKode teks={item} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              )}
+
+              {/* Bagian C: Kerangka Kelas Java */}
+              <section className="space-y-2.5 border-t border-[var(--tg-line-2)] pt-6">
+                <h3 className="font-display text-lg font-extrabold text-[var(--tg-ink)]">
+                  3. Bentuk Kelas Java untuk {data.topik.nama}
+                </h3>
+                <p className="text-sm tg-prosa text-[var(--tg-ink-2)]">
+                  Inilah kerangka kelas dasar yang akan kita gunakan di setiap operasi pada topik ini. Cukup kenali nama atribut dan strukturnya dulu sebelum mulai ke operasi pertama.
+                </p>
+                <BlokKodeVSCode
+                  kode={data.topik.kerangkaKelasJava}
+                  namaBerkas={`Kerangka${namaBerkas}`}
+                  bahasa="java"
+                  rapikanOtomatis
+                />
+              </section>
+
+              {/* Navigasi Bawah Pengantar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
+                <Link href="/materi" className="tg-btn tg-btn--soft">
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Kembali ke Daftar Materi</span>
+                </Link>
+                {data.operasiInti[0] && (
+                  <button
+                    type="button"
+                    onClick={() => pilihLangkahOperasi(0, "materi")}
+                    className="tg-btn tg-btn--primary"
+                  >
+                    <span>
+                      Saya Paham, Mulai Operasi 1: {data.operasiInti[0].nama}
+                    </span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </UbinBento>
+        )}
+
+        {/* ================================================================ */}
+        {/* MODE 2: KOTAK SATU OPERASI DENGAN 2 TAHAPAN TERPISAH (NEXT/BACK) */}
+        {/* ================================================================ */}
+        {modeTampilan === "operasi" && opAktif && (
+          <UbinBento className="p-6 sm:p-8">
+            {/* Header Operasi + Switcher Internal 2 Tahap */}
+            <div className="space-y-4 border-b border-[var(--tg-line-2)] pb-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span className="tg-caps">
+                    Operasi {opAktif.urutan} dari {data.topik.totalOperasi}
+                  </span>
+                  <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[var(--tg-ink)]">
+                    {opAktif.nama}
+                  </h2>
+                  <p className="mt-1 text-sm tg-prosa text-[var(--tg-ink-2)]">
+                    <TeksKode teks={opAktif.ringkasan} />
+                  </p>
+                </div>
+                <KepingStatus nada={opAktif.progres.selesai ? "good" : "primary"}>
+                  {opAktif.progres.selesai
+                    ? `Tuntas (${opAktif.progres.skor ?? 100}%)`
+                    : faseOperasi === "materi"
+                      ? "Tahap 1/2 · Pahami Materi"
+                      : "Tahap 2/2 · Latihan"}
+                </KepingStatus>
+              </div>
+
+              {/* Indikator 2 Tahap Terpisah di Dalam Kotak Satu Operasi */}
+              <div
+                className="grid gap-2.5 sm:grid-cols-2"
+                role="tablist"
+                aria-label={`Tahapan belajar operasi ${opAktif.nama}`}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={faseOperasi === "materi"}
+                  onClick={() => gantiFaseOperasi("materi")}
+                  className={`flex items-center gap-3 rounded-[18px] px-4 py-3 text-left transition-colors ${
+                    faseOperasi === "materi"
+                      ? "bg-[var(--tg-primary)] text-[var(--tg-on-primary)]"
+                      : "bg-[var(--tg-surface-2)] text-[var(--tg-ink)] hover:bg-[var(--tg-inset)]"
+                  }`}
+                >
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/15">
+                    <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-extrabold">
+                      1. Pahami Materi &amp; Visualisasi
+                    </p>
+                    <p className="text-xs opacity-85">
+                      Fokus baca konsep, simulasi, dan contoh kode dulu
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={faseOperasi === "latihan"}
+                  onClick={() => gantiFaseOperasi("latihan")}
+                  className={`flex items-center gap-3 rounded-[18px] px-4 py-3 text-left transition-colors ${
+                    faseOperasi === "latihan"
+                      ? "bg-[var(--tg-accent)] text-[var(--tg-on-accent)]"
+                      : "bg-[var(--tg-surface-2)] text-[var(--tg-ink)] hover:bg-[var(--tg-inset)]"
+                  }`}
+                >
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/15">
+                    <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-extrabold">
+                      2. Latihan Penguatan ({opAktif.soalGrinding.length} Soal)
+                    </p>
+                    <p className="text-xs opacity-85">
+                      {opAktif.progres.selesai
+                        ? `Sudah tuntas dengan nilai ${opAktif.progres.skor ?? 100}%`
+                        : "Uji pemahamanmu setelah selesai membaca materi"}
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* -------------------------------------------------------------- */}
+            {/* SUB-TAHAP 1: HANYA MATERI, SIMULASI, & KODE (ZERO SOAL!)       */}
+            {/* -------------------------------------------------------------- */}
+            {faseOperasi === "materi" && (
+              <div className="space-y-6 pt-3">
+                {/* Penjelasan Konsep */}
+                <section className="space-y-3">
+                  <h3 className="font-display text-base font-extrabold text-[var(--tg-ink)]">
+                    Cara Kerja {opAktif.nama}
+                  </h3>
+                  <p className="text-[15px] tg-prosa text-[var(--tg-ink)]">
+                    <TeksKode teks={opAktif.penjelasanKonsep} />
+                  </p>
+                </section>
+
+                {/* Poin Penting */}
+                <section className="tg-inset space-y-2.5 p-5">
                   <span className="tg-caps">Poin Penting yang Wajib Diingat</span>
-                  <ul className="mt-1 space-y-1.5 text-xs leading-relaxed text-[var(--tg-ink-2)]">
+                  <ul className="space-y-2.5 text-sm tg-prosa text-[var(--tg-ink)]">
                     {opAktif.poinPenting.map((poin, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--tg-primary)] font-mono text-[10px] font-bold text-[var(--tg-on-primary)]">
+                      <li key={i} className="flex items-start gap-3">
+                        <span className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--tg-primary)] font-mono text-[10px] font-bold text-[var(--tg-on-primary)]">
                           {i + 1}
                         </span>
                         <span>
@@ -439,17 +768,22 @@ export default function HalamanJalurTopikLinear({
                       </li>
                     ))}
                   </ul>
-                </div>
+                </section>
 
-                {/* Pemutar Visualisasi Interaktif */}
-                <PemutarVisualTerpadu
-                  frames={opAktif.bingkaiVisual}
-                  judul={`SIMULASI ${opAktif.nama.toUpperCase()}`}
-                />
+                {/* Pemutar Visualisasi Interaktif 2D (Lebar Penuh) */}
+                <section className="space-y-2.5">
+                  <h3 className="font-display text-base font-extrabold text-[var(--tg-ink)]">
+                    Simulasi Langkah Demi Langkah
+                  </h3>
+                  <PemutarVisualTerpadu
+                    frames={opAktif.bingkaiVisual}
+                    judul={`SIMULASI ${opAktif.nama.toUpperCase()}`}
+                  />
+                </section>
 
-                {/* Contoh Kode Java bergaya VS Code */}
-                <div className="space-y-2 pt-1">
-                  <h3 className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
+                {/* Contoh Implementasi Kode Java */}
+                <section className="space-y-2.5">
+                  <h3 className="font-display text-base font-extrabold text-[var(--tg-ink)]">
                     Contoh Implementasi Java
                   </h3>
                   <BlokKodeVSCode
@@ -457,41 +791,70 @@ export default function HalamanJalurTopikLinear({
                     namaBerkas={namaBerkas}
                     bahasa="java"
                   />
+                </section>
+
+                {/* Navigasi Next/Back Tahap Materi -> Tahap Latihan */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
+                  {indeksTampil === 0 ? (
+                    <button
+                      type="button"
+                      onClick={bukaPengantarMateri}
+                      className="tg-btn tg-btn--soft"
+                    >
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <span>Kembali ke Pengantar Materi</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => pilihLangkahOperasi(indeksTampil - 1, "materi")}
+                      className="tg-btn tg-btn--soft"
+                    >
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        Operasi Sebelumnya ({data.operasiInti[indeksTampil - 1]?.nama})
+                      </span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => gantiFaseOperasi("latihan")}
+                    className="tg-btn tg-btn--accent"
+                  >
+                    <span>Sudah Paham, Lanjut ke Latihan Operasi Ini</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
-              </UbinBento>
+              </div>
+            )}
 
-              {/* Kerangka Kelas Referensi */}
-              <UbinBento judul={`Kerangka Kelas · ${data.topik.nama}`}>
-                <BlokKodeVSCode
-                  kode={data.topik.kerangkaKelasJava}
-                  namaBerkas={`Kerangka${namaBerkas}`}
-                  bahasa="java"
-                  rapikanOtomatis
-                />
-              </UbinBento>
-            </div>
+            {/* -------------------------------------------------------------- */}
+            {/* SUB-TAHAP 2: HANYA LATIHAN PENGUATAN (FOKUS MENJAWAB SOAL)     */}
+            {/* -------------------------------------------------------------- */}
+            {faseOperasi === "latihan" && (
+              <div className="space-y-5 pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-[var(--tg-accent-soft)] px-5 py-4 text-[var(--tg-ink)]">
+                  <div className="space-y-1">
+                    <h3 className="font-display text-base font-extrabold">
+                      Latihan Penguatan · {opAktif.nama}
+                    </h3>
+                    <p className="text-sm tg-prosa text-[var(--tg-ink-2)]">
+                      Jawab seluruh {opAktif.soalGrinding.length} pertanyaan di bawah ini dengan tepat untuk menuntaskan operasi ini. Kalau masih ragu, kamu bisa kembali membaca materi kapan saja.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => gantiFaseOperasi("materi")}
+                    className="tg-btn tg-btn--surface tg-btn--sm"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Baca Ulang Materi</span>
+                  </button>
+                </div>
 
-            {/* Kolom Kanan: Latihan Grinding Operasi */}
-            <div className="col-span-12 space-y-4 lg:col-span-5">
-              <UbinBento
-                nada="butter"
-                judul="Latihan Grinding Operasi Ini"
-                aksi={
-                  <KepingStatus nada="ink">
-                    {opAktif.soalGrinding.length} Soal Cek
-                  </KepingStatus>
-                }
-              >
-                <p className="text-xs font-medium leading-relaxed text-[#2D443C]">
-                  Jawab seluruh pertanyaan singkat di bawah ini dengan tepat
-                  untuk menuntaskan operasi{" "}
-                  <strong className="font-extrabold text-[#12241E]">
-                    {opAktif.nama}
-                  </strong>{" "}
-                  dan membuka langkah berikutnya.
-                </p>
-
-                <div className="space-y-3">
+                {/* Daftar 3 Soal Penguatan */}
+                <div className="space-y-4">
                   {opAktif.soalGrinding.map((soal, idxSoal) => {
                     const hasilSoal = hasilCek?.hasilPerSoal.find(
                       (h) => h.id === soal.id,
@@ -499,10 +862,10 @@ export default function HalamanJalurTopikLinear({
                     return (
                       <div
                         key={soal.id}
-                        className="space-y-2.5 rounded-[20px] bg-white/90 p-4 text-[#12241E]"
+                        className="tg-inset space-y-3.5 p-5"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="rounded-full bg-[#12241E] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#F5F1E8]">
+                          <span className="tg-chip tg-chip--ink font-mono text-[11px]">
                             Soal {idxSoal + 1} · {soal.indikator}
                           </span>
                           <button
@@ -513,24 +876,29 @@ export default function HalamanJalurTopikLinear({
                                 [soal.id]: !p[soal.id],
                               }))
                             }
-                            className="inline-flex items-center gap-1 rounded-full bg-black/5 px-2.5 py-1 text-[11px] font-bold text-[#2D443C] hover:bg-black/10"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tg-surface)] px-3 py-1.5 text-xs font-bold text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                           >
-                            <Lightbulb className="h-3 w-3" aria-hidden="true" />
+                            <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Petunjuk</span>
                           </button>
                         </div>
 
-                        <p className="text-xs font-bold leading-relaxed text-[#12241E]">
+                        <p className="text-[15px] font-bold tg-prosa text-[var(--tg-ink)]">
                           <TeksKode teks={soal.pertanyaan} />
                         </p>
 
                         {petunjukTerbuka[soal.id] && (
-                          <div className="rounded-[12px] bg-[#FFF4C2] px-3 py-2 text-[11px] font-semibold text-[#12241E]">
-                            Petunjuk: <TeksKode teks={soal.petunjuk} />
+                          <div className="rounded-[14px] bg-[var(--tg-accent-soft)] px-4 py-3 text-sm font-medium tg-prosa text-[var(--tg-ink)]">
+                            <strong>Petunjuk:</strong>{" "}
+                            <TeksKode teks={soal.petunjuk} />
                           </div>
                         )}
 
-                        <div className="space-y-1.5" role="radiogroup" aria-label={soal.pertanyaan}>
+                        <div
+                          className="space-y-2.5"
+                          role="radiogroup"
+                          aria-label={soal.pertanyaan}
+                        >
                           {soal.opsi.map((op) => {
                             const dipilih = jawaban[soal.id] === op.id;
                             return (
@@ -546,22 +914,22 @@ export default function HalamanJalurTopikLinear({
                                   }));
                                   setGalatKirim(null);
                                 }}
-                                className={`flex min-h-[42px] w-full items-start gap-2.5 rounded-[14px] px-3 py-2.5 text-left text-xs font-semibold transition-colors ${
+                                className={`flex min-h-[48px] w-full items-start gap-3 rounded-[16px] px-4 py-3 text-left text-sm font-semibold transition-colors ${
                                   dipilih
                                     ? "bg-[#12241E] text-[#F5F1E8]"
-                                    : "bg-black/[0.05] text-[#12241E] hover:bg-black/[0.1]"
+                                    : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
                                 }`}
                               >
                                 <span
-                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-extrabold uppercase ${
+                                  className={`mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-extrabold uppercase ${
                                     dipilih
                                       ? "bg-[#F6D75E] text-[#12241E]"
-                                      : "bg-white text-[#12241E]"
+                                      : "bg-[var(--tg-inset)] text-[var(--tg-ink)]"
                                   }`}
                                 >
                                   {op.id}
                                 </span>
-                                <span className="leading-snug">
+                                <span className="tg-prosa">
                                   <TeksKode teks={op.teks} />
                                 </span>
                               </button>
@@ -571,7 +939,7 @@ export default function HalamanJalurTopikLinear({
 
                         {hasilSoal && (
                           <div
-                            className={`flex items-start gap-2 rounded-[14px] px-3 py-2.5 text-xs font-bold ${
+                            className={`flex items-start gap-2.5 rounded-[14px] px-4 py-3 text-sm font-bold tg-prosa ${
                               hasilSoal.benar
                                 ? "bg-[var(--tg-good)] text-[var(--tg-on-accent)]"
                                 : "bg-[var(--tg-bad)] text-[var(--tg-on-accent)]"
@@ -579,12 +947,12 @@ export default function HalamanJalurTopikLinear({
                           >
                             {hasilSoal.benar ? (
                               <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0"
+                                className="mt-1 h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
                             ) : (
                               <XCircle
-                                className="mt-0.5 h-4 w-4 shrink-0"
+                                className="mt-1 h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
                             )}
@@ -601,19 +969,29 @@ export default function HalamanJalurTopikLinear({
                 {galatKirim && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2 rounded-[16px] bg-[var(--tg-bad)] px-3.5 py-2.5 text-xs font-bold text-[var(--tg-on-accent)]"
+                    className="flex items-start gap-2 rounded-[16px] bg-[var(--tg-bad)] px-4 py-3 text-sm font-bold text-[var(--tg-on-accent)]"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{galatKirim}</span>
                   </div>
                 )}
 
-                <div className="space-y-2.5 pt-1">
+                {/* Navigasi & Tombol Periksa Jawaban */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tg-line-2)] pt-5">
+                  <button
+                    type="button"
+                    onClick={() => gantiFaseOperasi("materi")}
+                    className="tg-btn tg-btn--soft"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Kembali ke Materi Operasi Ini</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={kirimJawabanGrinding}
                     disabled={sedangKirim}
-                    className="tg-btn tg-btn--ink w-full"
+                    className="tg-btn tg-btn--ink"
                   >
                     {sedangKirim ? (
                       <>
@@ -624,71 +1002,76 @@ export default function HalamanJalurTopikLinear({
                       <span>Periksa Jawaban Operasi</span>
                     )}
                   </button>
-
-                  {opAktif.progres.selesai && (
-                    <div className="rounded-[18px] bg-white/90 p-3.5 text-[#12241E]">
-                      <p className="text-xs font-extrabold">
-                        Operasi {opAktif.nama} tuntas!
-                      </p>
-                      <div className="mt-2.5 flex flex-wrap gap-2">
-                        {adaOperasiBerikut ? (
-                          <button
-                            type="button"
-                            onClick={() => pilihLangkahOperasi(indeksTampil + 1)}
-                            className="tg-btn tg-btn--primary tg-btn--sm w-full"
-                          >
-                            <span>
-                              Lanjut ke {data.operasiInti[indeksTampil + 1]?.nama}
-                            </span>
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </button>
-                        ) : (
-                          <Link
-                            href={`/uji-akhir/${data.topik.kode}`}
-                            className="tg-btn tg-btn--primary tg-btn--sm w-full"
-                          >
-                            <Play className="h-4 w-4" aria-hidden="true" />
-                            <span>Mulai Uji Akhir 6 Tahapan</span>
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
-              </UbinBento>
 
-              {/* Kartu Ringkasan Uji Akhir Topik */}
-              <UbinBento
-                nada="mint"
-                judul="Tahap Akhir: Uji Pemecahan Masalah (6 Tahapan)"
-              >
-                <p className="text-xs font-semibold leading-relaxed text-[#12241E]">
+                {/* Panel Lanjut Setelah Operasi Tuntas */}
+                {opAktif.progres.selesai && (
+                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-[var(--tg-good)] p-5 text-[var(--tg-on-accent)]">
+                    <div className="space-y-1">
+                      <p className="font-display text-base font-extrabold">
+                        Mantap! Operasi {opAktif.nama} sudah tuntas.
+                      </p>
+                      <p className="text-sm font-medium opacity-90">
+                        {adaOperasiBerikut
+                          ? `Langkah berikutnya: pahami materi ${data.operasiInti[indeksTampil + 1]?.nama}.`
+                          : "Seluruh operasi inti topik ini sudah tuntas. Kamu siap masuk ke Uji Akhir 6 Tahapan!"}
+                      </p>
+                    </div>
+                    {adaOperasiBerikut ? (
+                      <button
+                        type="button"
+                        onClick={() => pilihLangkahOperasi(indeksTampil + 1, "materi")}
+                        className="tg-btn tg-btn--ink"
+                      >
+                        <span>
+                          Lanjut ke Materi {data.operasiInti[indeksTampil + 1]?.nama}
+                        </span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <Link
+                        href={`/uji-akhir/${data.topik.kode}`}
+                        className="tg-btn tg-btn--ink"
+                      >
+                        <Play className="h-4 w-4" aria-hidden="true" />
+                        <span>Mulai Uji Akhir 6 Tahapan</span>
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </UbinBento>
+        )}
+
+        {/* Kartu Ringkasan Uji Akhir (Hanya tampil tenang di bawah bila seluruh operasi sudah tuntas) */}
+        {data.ujiAkhir.terbuka && (
+          <UbinBento
+            nada="mint"
+            judul="Tahap Akhir Terbuka: Uji Pemecahan Masalah (6 Tahapan)"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="max-w-2xl space-y-1.5">
+                <p className="text-sm font-extrabold text-[#12241E]">
                   {data.ujiAkhir.judulTantangan}
                 </p>
-                <p className="text-xs leading-relaxed text-[#2D443C]">
-                  {data.ujiAkhir.narasiKasus}
+                <p className="text-sm tg-prosa text-[#2D443C]">
+                  <TeksKode teks={data.ujiAkhir.narasiKasus} />
                 </p>
-                {data.ujiAkhir.terbuka ? (
-                  <Link
-                    href={`/uji-akhir/${data.topik.kode}`}
-                    className="tg-btn tg-btn--ink w-full"
-                  >
-                    <Award className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {data.ujiAkhir.lulus
-                        ? `Lihat / Ulangi Uji Akhir (Nilai ${data.ujiAkhir.skor ?? 100})`
-                        : "Kerjakan Uji Akhir 6 Tahapan"}
-                    </span>
-                  </Link>
-                ) : (
-                  <p className="rounded-[14px] bg-black/10 px-3.5 py-2.5 text-xs font-bold text-[#12241E]">
-                    Selesaikan {data.topik.totalOperasi - data.topik.jumlahOpSelesai}{" "}
-                    operasi inti lagi untuk membuka Uji Akhir 6 Tahapan.
-                  </p>
-                )}
-              </UbinBento>
+              </div>
+              <Link
+                href={`/uji-akhir/${data.topik.kode}`}
+                className="tg-btn tg-btn--ink"
+              >
+                <Award className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {data.ujiAkhir.lulus
+                    ? `Lihat / Ulangi Uji Akhir (Nilai ${data.ujiAkhir.skor ?? 100})`
+                    : "Kerjakan Uji Akhir 6 Tahapan"}
+                </span>
+              </Link>
             </div>
-          </div>
+          </UbinBento>
         )}
       </div>
     </KerangkaAplikasi>
