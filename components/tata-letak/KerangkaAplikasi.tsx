@@ -100,11 +100,24 @@ export function KerangkaAplikasi({
     terapkanPengaturanTema(tersimpan);
   }, []);
 
-  // Buka panduan pemula otomatis saat pelajar pertama kali masuk di perangkat ini
+  const ambilPengenalAkun = (): string => {
+    const subBersih = subLabelPengguna.trim();
+    const namaBersih = namaPengguna.trim();
+    if (
+      !subBersih ||
+      !namaBersih ||
+      namaBersih === "Pelajar" ||
+      namaBersih.toLowerCase().startsWith("memuat")
+    ) {
+      return "";
+    }
+    return subBersih.split("·")[0].trim().toLowerCase();
+  };
+
+  // Buka panduan pemula otomatis hanya setelah identitas akun asli termuat penuh
   useEffect(() => {
     if (peran !== "mahasiswa") return;
-    // Tunggu identitas akun termuat (hindari pemicu ganda pada nama default "Pelajar" tanpa subLabel)
-    const pengenal = subLabelPengguna.trim() || (namaPengguna !== "Pelajar" ? namaPengguna.trim() : "");
+    const pengenal = ambilPengenalAkun();
     if (!pengenal) return;
     try {
       const kunci = kunciPenyimpananPanduan(pengenal);
@@ -115,13 +128,14 @@ export function KerangkaAplikasi({
     } catch {
       // Abaikan bila localStorage tidak tersedia
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [peran, subLabelPengguna, namaPengguna]);
 
   const tutupPanduan = (tandaiSelesai: boolean) => {
     setPanduanTerbuka(false);
     setTargetSorotanPanduan(null);
     if (tandaiSelesai && peran === "mahasiswa") {
-      const pengenal = subLabelPengguna.trim() || namaPengguna.trim();
+      const pengenal = ambilPengenalAkun();
       if (pengenal) {
         try {
           window.localStorage.setItem(kunciPenyimpananPanduan(pengenal), "1");
