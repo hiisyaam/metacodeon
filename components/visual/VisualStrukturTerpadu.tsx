@@ -722,12 +722,12 @@ export function PemutarVisualTerpadu({
         judul={judul}
       />
 
-      <div className="tg-inset flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-semibold leading-relaxed text-[var(--tg-ink)]">
+      <div className="tg-inset flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="min-w-0 text-sm font-semibold tg-prosa text-[var(--tg-ink)]">
           <TeksKode teks={aktif.narasi} />
         </p>
         {aktif.kodeTerkait && (
-          <div className="shrink-0">
+          <div className="max-w-full shrink-0 overflow-x-auto rounded-[12px] border border-[#333333] bg-[#1e1e1e] px-3.5 py-2 font-mono text-xs text-[#d4d4d4]">
             <BarisKodeTersorot baris={aktif.kodeTerkait} />
           </div>
         )}
