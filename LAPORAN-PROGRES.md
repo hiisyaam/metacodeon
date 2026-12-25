@@ -30,6 +30,11 @@
    - Panel Admin (`/admin`) kini dilengkapi **Tabel Rekap Nilai Peserta Uji Coba**, filter per topik, dan tombol **Unduh Rekap Nilai (CSV)** berformat UTF-8 BOM yang siap langsung diolah di Excel atau SPSS (memuat NIM, Nama, Kelas, Pemanasan, Grinding, Uji Akhir, K1, K2, I1 sampai I10, dan Bank Soal).
 
 5. **Kualitas UI Tangram, Aksesibilitas, Build, & Uji Live**
-   - Selaras penuh dengan template Tangram, 0 kemunculan `CPMK`, 0 tanda em dash (`—`), bahasa Indonesia ramah usia 18 tahun, penamaan variabel/fungsi sesuai KBBI, dan kontras WCAG AA (termasuk perbaikan kontras kode inline di tombol terpilih).
+   - Selaras penuh dengan template Tangram, 0 kemunculan `CPMK`, 0 tanda em dash, bahasa Indonesia ramah usia 18 tahun, penamaan variabel/fungsi sesuai KBBI, dan kontras WCAG AA (termasuk perbaikan kontras kode inline di tombol terpilih).
    - `npm run build` lulus dengan **0 error**.
    - Verifikasi klik langsung di browser pada `https://metacodeon.vercel.app` (desktop & mobile 390px): **0 console error**, **0 error 5xx**, **0 overflow horizontal**.
+
+6. **Revisi Pedagogis & UX Fokus Membaca Materi (`/topik/[kode]`, `lib/konten/pengantar-materi.ts`, `app/globals.css`)**
+   - Menambahkan **Langkah 0: Pengantar Materi** di setiap topik (5 kelompok dan 17 topik) sebelum masuk ke Operasi 1, menjelaskan pengertian kelompok (misalnya apa itu Linked List, Queue, Stack, Tree, Graph), pengertian topik spesifik (misalnya apa itu Singly Linked List), analogi sehari-hari, komponen pembentuk utama, waktu pemakaian, serta kerangka kelas Java tanpa ada tekanan soal.
+   - Memisahkan tampilan **Materi & Visualisasi** dengan **Latihan Grinding** di dalam satu kotak operasi menjadi 2 sub-tahap terpisah (`1. Pahami Materi & Visualisasi` -> tombol Next -> `2. Latihan Penguatan`), lengkap dengan tombol `Baca Ulang Materi` agar siswa fokus memahami materi terlebih dulu tanpa terburu-buru menjawab soal.
+   - Memperlebar jarak antar baris tulisan (`.tg-prosa` dan `.tg-teks-kode` dengan `line-height: 1.95`) serta merapikan padding dan proporsi `.tg-inline-code` agar highlight kode inline tidak bertabrakan atau memakan ruang baris tulisan di atas/bawahnya.

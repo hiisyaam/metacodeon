@@ -6,6 +6,7 @@ import {
   ambilTopikBerikutnya,
   SEMUA_JALUR_TOPIK,
 } from "@/lib/konten/katalog-jalur-lengkap";
+import { ambilPengantarLengkapTopik } from "@/lib/konten/pengantar-materi";
 
 interface CatatanGrindingDb {
   modul_kode: string;
@@ -122,6 +123,11 @@ export async function GET(
     (t) => t.kelompokKode === jalur.kelompokKode,
   ).map((t) => ({ kode: t.kode, nama: t.nama }));
 
+  const pengantarLengkap = ambilPengantarLengkapTopik(
+    jalur.kode,
+    jalur.kelompokKode,
+  );
+
   return NextResponse.json({
     topik: {
       kode: jalur.kode,
@@ -132,6 +138,7 @@ export async function GET(
       jenisVisual: jalur.jenisVisual,
       kerangkaKelasJava: jalur.kerangkaKelasJava,
       pengantarMateri: jalur.pengantarMateri,
+      pengantarLengkap,
       persenTuntas: Math.round((langkahSelesai / totalLangkah) * 100),
       jumlahOpSelesai,
       totalOperasi: daftarOperasiPublik.length,

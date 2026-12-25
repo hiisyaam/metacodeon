@@ -55,7 +55,7 @@ export function TeksKode({ teks, className }: PropsTeksKode) {
   if (!teks) return null;
 
   return (
-    <span className={className}>
+    <span className={className ? `tg-teks-kode ${className}` : "tg-teks-kode"}>
       {segmen.map((s, idx) =>
         s.adalahKode ? (
           <code key={idx} className="tg-inline-code">
