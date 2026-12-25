@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Compass,
-  Flame,
   Loader2,
   Play,
   Search,
@@ -19,6 +18,7 @@ import {
   KepingStatus,
   UbinBento,
 } from "@/components/tangram/KomponenTangram";
+import { TeksKode } from "@/components/kode/TeksKode";
 
 interface TopikItem {
   kode: string;
@@ -27,8 +27,13 @@ interface TopikItem {
   jumlahOperasi: number;
   jumlahSiapMain: number;
   operasiTuntas: number;
+  ujiAkhirLulus: boolean;
+  ujiAkhirSedangJalan: boolean;
+  skorUjiAkhir: number | null;
+  skorK1: number | null;
+  skorK2: number | null;
+  rataSkorGrinding: number | null;
   sedangBerjalan: boolean;
-  levelTertinggi: number | null;
   persenTuntas: number;
   prasyaratDisarankan: string[];
 }
@@ -52,25 +57,21 @@ interface DataDaftarMateri {
     peran: "mahasiswa" | "admin";
   };
   pemanasanPointer: { lulus: boolean; skor: number } | null;
-  rondeBerjalanTerakhir: {
-    id: string;
-    operasiKode: string;
-    operasiNama: string;
+  topikAktifTerakhir: {
     topikKode: string;
     topikNama: string;
-    level: number;
-    tahapanSekarang: number;
-    rondeBersih: number;
-    targetRondeBersih: number;
-    streak: number;
-    targetStreak: number;
-    kasusTerpenuhi: string[];
-    kasusWajib: string[];
+    kelompokNama: string;
+    operasiTuntas: number;
+    jumlahOperasi: number;
+    ujiAkhirLulus: boolean;
+    tujuanHref: string;
+    labelLangkah: string;
   } | null;
   ringkasan: {
     persenKeseluruhan: number;
-    totalUnitDikuasai: number;
-    totalUnitSemua: number;
+    totalLangkahSelesai: number;
+    totalLangkahSemua: number;
+    totalTopikTuntas: number;
     totalOperasiTuntas: number;
     totalOperasiTersedia: number;
     jumlahKelompok: number;
@@ -78,16 +79,6 @@ interface DataDaftarMateri {
   };
   kelompok: KelompokItem[];
 }
-
-const NAMA_TAHAP = [
-  "",
-  "Konsep",
-  "Visualisasi",
-  "Studi Kasus",
-  "Identifikasi Masalah",
-  "Pseudocode",
-  "Kode Java",
-];
 
 export default function HalamanDaftarMateri() {
   const [data, setData] = useState<DataDaftarMateri | null>(null);
@@ -126,7 +117,6 @@ export default function HalamanDaftarMateri() {
           (t) =>
             !q ||
             t.nama.toLowerCase().includes(q) ||
-            t.kode.toLowerCase().includes(q) ||
             t.deskripsi.toLowerCase().includes(q),
         ),
       }))
@@ -135,11 +125,18 @@ export default function HalamanDaftarMateri() {
 
   if (memuat) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna="Memuat..." subLabelPengguna="">
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna="Memuat..."
+        subLabelPengguna=""
+      >
         <div className="tg-tile flex min-h-[60vh] flex-col items-center justify-center p-8">
-          <Loader2 className="h-7 w-7 animate-spin text-[var(--tg-primary)]" aria-hidden="true" />
+          <Loader2
+            className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
+            aria-hidden="true"
+          />
           <p className="mt-3 text-sm font-semibold text-[var(--tg-ink-2)]">
-            Mengambil katalog struktur data dan progres belajarmu...
+            Mengambil katalog 17 topik struktur data dan progres belajarmu...
           </p>
         </div>
       </KerangkaAplikasi>
@@ -148,7 +145,11 @@ export default function HalamanDaftarMateri() {
 
   if (galat || !data) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna="Pelajar" subLabelPengguna="">
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna="Pelajar"
+        subLabelPengguna=""
+      >
         <UbinBento>
           <div className="flex items-center gap-2 text-[var(--tg-bad-text)]">
             <AlertCircle className="h-5 w-5" aria-hidden="true" />
@@ -171,7 +172,7 @@ export default function HalamanDaftarMateri() {
     );
   }
 
-  const rondeAktif = data.rondeBerjalanTerakhir;
+  const aktifTerakhir = data.topikAktifTerakhir;
 
   return (
     <KerangkaAplikasi
@@ -183,33 +184,38 @@ export default function HalamanDaftarMateri() {
           : data.pengguna.username
       }
       persenProgres={data.ringkasan.persenKeseluruhan}
-      ringkasProgresTeks={`${data.ringkasan.totalUnitDikuasai} dari ${data.ringkasan.totalUnitSemua} unit level dikuasai`}
+      ringkasProgresTeks={`${data.ringkasan.totalTopikTuntas} dari ${data.ringkasan.jumlahTopik} topik tuntas · ${data.ringkasan.totalOperasiTuntas} operasi inti`}
     >
       <div className="space-y-4">
         <KepalaHalaman
           judul="Daftar Materi"
-          subjudul={`Jalur Struktur Data & Pemrograman Java · ${data.ringkasan.jumlahKelompok} kelompok materi, ${data.ringkasan.jumlahTopik} topik bertahap, ditambah 40 soal evaluasi.`}
+          subjudul={`Alur belajar terarah: latih 3 sampai 4 operasi inti secara berurutan di tiap topik, lalu tutup dengan Uji Akhir 6 Tahapan (${data.ringkasan.jumlahTopik} topik siap dipelajari).`}
           aksi={
             <>
               <Link href="/evaluasi" className="tg-btn tg-btn--ghost">
                 <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
                 <span>Bank 40 Soal</span>
               </Link>
-              {rondeAktif ? (
-                <Link href={`/ronde/${rondeAktif.id}`} className="tg-btn tg-btn--accent">
+              {aktifTerakhir ? (
+                <Link
+                  href={aktifTerakhir.tujuanHref}
+                  className="tg-btn tg-btn--accent"
+                >
                   <Play className="h-4 w-4" aria-hidden="true" />
-                  <span>Lanjutkan Ronde</span>
+                  <span>Lanjutkan {aktifTerakhir.topikNama}</span>
                 </Link>
               ) : (
                 <Link
-                  href={data.pemanasanPointer?.lulus ? "/topik/TP-SLL" : "/pemanasan"}
+                  href={
+                    data.pemanasanPointer?.lulus ? "/topik/TP-SLL" : "/pemanasan"
+                  }
                   className="tg-btn tg-btn--accent"
                 >
                   <Compass className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {data.pemanasanPointer?.lulus
-                      ? "Mulai Latihan SLL"
-                      : "Coba Pemanasan Pointer"}
+                      ? "Mulai Singly Linked List"
+                      : "Mulai Pemanasan Pointer"}
                   </span>
                 </Link>
               )}
@@ -217,63 +223,39 @@ export default function HalamanDaftarMateri() {
           }
         />
 
-        {/* Baris Bento Atas Asimetris 5 - 4 - 3 (1 butter hero, 1 bone KPI, 1 mint ringkasan) */}
+        {/* Baris Bento Atas Asimetris 5 - 4 - 3 */}
         <div className="tg-bento">
           <UbinBento
             nada="butter"
             className="col-span-12 justify-between lg:col-span-5"
           >
-            {rondeAktif ? (
+            {aktifTerakhir ? (
               <>
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="tg-caps">Ronde Berjalan Terakhir</span>
-                    <KepingStatus nada="ink">Level {rondeAktif.level}</KepingStatus>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="tg-caps">Aktivitas Terakhir</span>
+                    <KepingStatus nada="ink">
+                      {aktifTerakhir.kelompokNama}
+                    </KepingStatus>
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#2D443C]">
-                    {rondeAktif.topikNama}
-                  </p>
-                  <h2 className="font-mono text-2xl font-extrabold text-[#12241E]">
-                    {rondeAktif.operasiNama}
+                  <h2 className="font-display text-2xl font-extrabold leading-tight text-[#12241E]">
+                    {aktifTerakhir.topikNama}
                   </h2>
-                  <p className="text-xs font-semibold text-[#2D443C]">
-                    Berhenti di Tahap {rondeAktif.tahapanSekarang} dari 6 ·{" "}
-                    {NAMA_TAHAP[rondeAktif.tahapanSekarang]}
+                  <p className="text-sm font-semibold text-[#2D443C]">
+                    {aktifTerakhir.labelLangkah}
                   </p>
-
-                  <div className="grid grid-cols-2 gap-2.5 pt-2">
-                    <div className="tg-inset p-3.5">
-                      <span className="tg-caps">Ronde Bersih</span>
-                      <p className="tg-num mt-1 text-3xl text-[#12241E]">
-                        {rondeAktif.rondeBersih} / {rondeAktif.targetRondeBersih}
-                      </p>
-                    </div>
-                    <div className="tg-inset p-3.5">
-                      <span className="tg-caps inline-flex items-center gap-1">
-                        <Flame className="h-3 w-3" aria-hidden="true" />
-                        <span>Streak</span>
-                      </span>
-                      <p className="tg-num mt-1 text-3xl text-[#12241E]">
-                        {rondeAktif.streak} / {rondeAktif.targetStreak}
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-                  <div className="flex flex-wrap gap-1.5">
-                    {rondeAktif.kasusWajib.map((tag) => {
-                      const ok = rondeAktif.kasusTerpenuhi.includes(tag);
-                      return (
-                        <KepingStatus key={tag} nada={ok ? "ink" : "default"}>
-                          {ok ? "v " : ""}
-                          {tag}
-                        </KepingStatus>
-                      );
-                    })}
-                  </div>
-                  <Link href={`/ronde/${rondeAktif.id}`} className="tg-btn tg-btn--ink tg-btn--sm">
-                    Lanjutkan
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+                  <span className="rounded-full bg-black/10 px-3 py-1 font-mono text-xs font-bold text-[#12241E]">
+                    Operasi {aktifTerakhir.operasiTuntas}/{aktifTerakhir.jumlahOperasi}
+                  </span>
+                  <Link
+                    href={aktifTerakhir.tujuanHref}
+                    className="tg-btn tg-btn--ink tg-btn--sm"
+                  >
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Lanjutkan Sekarang</span>
                   </Link>
                 </div>
               </>
@@ -283,27 +265,35 @@ export default function HalamanDaftarMateri() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="tg-caps">Langkah Pertama</span>
                     <KepingStatus nada="ink">
-                      {data.pemanasanPointer?.lulus ? "Siap Lanjut" : "4 Menit"}
+                      {data.pemanasanPointer?.lulus ? "Siap Mulai" : "4 Menit"}
                     </KepingStatus>
                   </div>
                   <h2 className="font-display text-2xl font-extrabold leading-tight text-[#12241E]">
                     {data.pemanasanPointer?.lulus
-                      ? "Pemanasan Pointer beres! Saatnya latihan operasi."
-                      : "Cek paham pointer dulu sebelum ngoding Linked List."}
+                      ? "Pemanasan Pointer beres! Langsung buka materi pertama."
+                      : "Cek paham pointer dulu sebelum masuk Linked List."}
                   </h2>
                   <p className="text-sm leading-relaxed text-[#2D443C]">
-                    {data.pemanasanPointer?.lulus
-                      ? `Skor pemanasanmu ${data.pemanasanPointer.skor}%. Mulai dari Singly Linked List Level 0 dan naik bertahap.`
-                      : "Banyak yang kaget sama referensi objek dan null di Java. Pemanasan singkat ini bantu kamu kebayang alurnya dulu."}
+                    {data.pemanasanPointer?.lulus ? (
+                      `Skor pemanasanmu ${data.pemanasanPointer.skor}%. Buka Singly Linked List untuk melatih 4 operasi intinya lalu selesaikan Uji Akhir 6 Tahapan.`
+                    ) : (
+                      <TeksKode teks="Pemanasan singkat ini membantu memahami referensi objek, head, tail, dan null di Java sebelum mulai latihan." />
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <Link href="/pemanasan" className="tg-btn tg-btn--ink tg-btn--sm">
+                  <Link
+                    href="/pemanasan"
+                    className="tg-btn tg-btn--ink tg-btn--sm"
+                  >
                     {data.pemanasanPointer?.lulus
                       ? "Ulangi Pemanasan"
                       : "Mulai Pemanasan Pointer"}
                   </Link>
-                  <Link href="/topik/TP-SLL" className="tg-btn tg-btn--surface tg-btn--sm">
+                  <Link
+                    href="/topik/TP-SLL"
+                    className="tg-btn tg-btn--surface tg-btn--sm"
+                  >
                     Buka Singly Linked List
                   </Link>
                 </div>
@@ -311,7 +301,7 @@ export default function HalamanDaftarMateri() {
             )}
           </UbinBento>
 
-          {/* Ubin Bone Tengah: Giant KPI Numeral */}
+          {/* Ubin Bone Tengah: Ringkasan Progres */}
           <UbinBento className="col-span-12 justify-between lg:col-span-4">
             <div>
               <span className="tg-caps">Progres Belajarmu</span>
@@ -319,9 +309,10 @@ export default function HalamanDaftarMateri() {
                 {data.ringkasan.persenKeseluruhan}%
               </p>
               <p className="mt-2 text-xs text-[var(--tg-ink-2)]">
-                {data.ringkasan.totalUnitDikuasai} dari{" "}
-                {data.ringkasan.totalUnitSemua} unit level dikuasai ·{" "}
-                {data.ringkasan.totalOperasiTuntas} operasi tuntas penuh.
+                {data.ringkasan.totalTopikTuntas} dari{" "}
+                {data.ringkasan.jumlahTopik} topik tuntas penuh ·{" "}
+                {data.ringkasan.totalOperasiTuntas} dari{" "}
+                {data.ringkasan.totalOperasiTersedia} operasi inti selesai.
               </p>
             </div>
 
@@ -331,14 +322,14 @@ export default function HalamanDaftarMateri() {
                   Pemanasan Pointer
                 </span>
                 {data.pemanasanPointer?.lulus ? (
-                  <span className="inline-flex items-center gap-1 font-extrabold text-[var(--tg-primary)]">
+                  <span className="inline-flex items-center gap-1 font-extrabold text-[var(--tg-link-accent)]">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Lulus ({data.pemanasanPointer.skor}%)</span>
                   </span>
                 ) : (
                   <Link
                     href="/pemanasan"
-                    className="font-extrabold text-[var(--tg-primary)] underline"
+                    className="font-extrabold text-[var(--tg-link-accent)] underline"
                   >
                     Belum dicoba
                   </Link>
@@ -359,7 +350,10 @@ export default function HalamanDaftarMateri() {
               <span className="tg-caps">Ringkasan 5 Kelompok</span>
               <ul className="mt-4 space-y-2.5">
                 {data.kelompok.map((k) => (
-                  <li key={k.kode} className="flex items-center gap-2.5 text-xs">
+                  <li
+                    key={k.kode}
+                    className="flex items-center gap-2.5 text-xs"
+                  >
                     <span className="w-20 shrink-0 font-bold text-[#12241E]">
                       {k.nama}
                     </span>
@@ -379,13 +373,13 @@ export default function HalamanDaftarMateri() {
               </ul>
             </div>
             <p className="text-[11px] font-medium leading-relaxed text-[#2D443C]">
-              Semua kelompok terbuka untuk dijelajahi. Urutan di bawah adalah
-              jalur paling nyaman buat pemula.
+              Seluruh 17 topik sudah siap dipelajari langsung tanpa memilih
+              level atau matriks operasi.
             </p>
           </UbinBento>
         </div>
 
-        {/* Bilah Filter Pil & Input Pencarian Pil */}
+        {/* Bilah Filter Pil & Input Pencarian */}
         <div className="tg-tile flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div
             className="flex flex-wrap gap-1.5"
@@ -432,20 +426,21 @@ export default function HalamanDaftarMateri() {
               type="search"
               value={kataCari}
               onChange={(e) => setKataCari(e.target.value)}
-              placeholder="Cari topik (mis. Singly, Stack)"
+              placeholder="Cari topik (mis. Singly, Heap, BFS)"
               className="tg-input-pill pl-10 text-xs"
             />
           </div>
         </div>
 
-        {/* Grid Katalog Kelompok & Topik */}
+        {/* Grid Katalog 5 Kelompok & 17 Topik Siap Penuh */}
         {kelompokTersaring.length === 0 ? (
           <UbinBento className="items-center py-10 text-center">
             <p className="font-display text-lg font-extrabold text-[var(--tg-ink)]">
               Tidak ada topik yang cocok dengan &quot;{kataCari}&quot;.
             </p>
             <p className="text-sm text-[var(--tg-ink-2)]">
-              Coba hapus kata kunci pencarian atau pilih tab &quot;Semua&quot;.
+              Hapus kata pencarian atau klik tab &quot;Semua&quot; untuk melihat
+              seluruh 17 topik.
             </p>
             <button
               type="button"
@@ -471,7 +466,7 @@ export default function HalamanDaftarMateri() {
                 }
               >
                 <p className="text-xs leading-relaxed text-[var(--tg-ink-2)]">
-                  {kelompok.deskripsi}
+                  <TeksKode teks={kelompok.deskripsi} />
                 </p>
 
                 <div className="space-y-2.5">
@@ -480,27 +475,32 @@ export default function HalamanDaftarMateri() {
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono text-[11px] font-bold text-[var(--tg-ink-3)]">
-                              {topik.kode}
-                            </span>
-                            {topik.jumlahSiapMain > 0 ? (
+                            {topik.ujiAkhirLulus ? (
                               <KepingStatus nada="good">
-                                {topik.jumlahSiapMain} operasi siap dilatih
+                                Tuntas · Nilai {topik.skorUjiAkhir ?? 100}
+                              </KepingStatus>
+                            ) : topik.sedangBerjalan ? (
+                              <KepingStatus nada="warn">
+                                Berjalan · {topik.operasiTuntas}/{topik.jumlahOperasi} operasi
                               </KepingStatus>
                             ) : (
-                              <KepingStatus>Segera hadir</KepingStatus>
+                              <KepingStatus nada="good">
+                                {topik.jumlahOperasi} operasi inti + Uji Akhir 6 tahap
+                              </KepingStatus>
                             )}
                           </div>
-                          <h3 className="mt-1.5 font-display text-base font-extrabold text-[var(--tg-ink)]">
+                          <h3 className="mt-2 font-display text-base font-extrabold text-[var(--tg-ink)]">
                             {topik.nama}
                           </h3>
                           <p className="mt-0.5 text-xs leading-relaxed text-[var(--tg-ink-2)]">
-                            {topik.deskripsi}
+                            <TeksKode teks={topik.deskripsi} />
                           </p>
                           {topik.prasyaratDisarankan.length > 0 && (
-                            <p className="mt-1.5 text-[11px] font-medium text-[var(--tg-ink-3)]">
-                              Disarankan setelah:{" "}
-                              {topik.prasyaratDisarankan.join(", ")}
+                            <p className="mt-2 text-[11px] font-medium text-[var(--tg-ink-3)]">
+                              Disarankan setelah memahami{" "}
+                              <strong className="font-semibold text-[var(--tg-ink-2)]">
+                                {topik.prasyaratDisarankan.join(", ")}
+                              </strong>
                             </p>
                           )}
                         </div>
@@ -509,7 +509,11 @@ export default function HalamanDaftarMateri() {
                           href={`/topik/${topik.kode}`}
                           className="tg-btn tg-btn--primary tg-btn--sm"
                         >
-                          {topik.sedangBerjalan ? "Lanjutkan" : "Buka Topik"}
+                          {topik.ujiAkhirLulus
+                            ? "Tinjau Materi"
+                            : topik.sedangBerjalan
+                              ? "Lanjutkan"
+                              : "Mulai Materi"}
                         </Link>
                       </div>
 
