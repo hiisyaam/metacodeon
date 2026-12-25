@@ -12,6 +12,8 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { TeksKode } from "@/components/kode/TeksKode";
+import { BarisKodeTersorot } from "@/components/kode/TampilanKodeVSCode";
 
 export interface SlotSusunKlien {
   posisi: number;
@@ -148,7 +150,7 @@ export function SusunKartu({
       } else {
         setPesanUmpanBalik({
           benar: false,
-          judul: json.umpanBalik?.indikator || "I3 · Menentukan algoritma",
+          judul: json.umpanBalik?.indikator || "Menentukan urutan algoritma",
           isi:
             json.pesanKesalahan ||
             json.umpanBalik?.kalimat ||
@@ -204,14 +206,22 @@ export function SusunKartu({
                     className={`flex min-h-[44px] w-full items-start gap-2 rounded-[16px] px-3.5 py-2.5 text-left text-xs font-semibold transition-colors ${
                       dipilih
                         ? "bg-[var(--tg-accent)] font-bold text-[var(--tg-on-accent)]"
-                        : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
-                    } ${tahapan === 5 ? "font-mono" : ""}`}
+                        : tahapan === 5
+                          ? "bg-[#1e1e1e] font-mono text-[#d4d4d4] hover:bg-[#2a2d2e]"
+                          : "bg-[var(--tg-surface)] text-[var(--tg-ink)] hover:bg-[var(--tg-surface-2)]"
+                    }`}
                   >
                     <GripVertical
                       className="mt-0.5 h-4 w-4 shrink-0 opacity-60"
                       aria-hidden="true"
                     />
-                    <span>{kartu.teks}</span>
+                    <span>
+                      {tahapan === 5 && !dipilih ? (
+                        <BarisKodeTersorot baris={kartu.teks} bahasa="pseudocode" />
+                      ) : (
+                        <TeksKode teks={kartu.teks} />
+                      )}
+                    </span>
                   </button>
                 );
               })
@@ -272,7 +282,9 @@ export function SusunKartu({
                               : "bg-[var(--tg-surface)] font-bold text-[var(--tg-ink)]"
                       } ${tahapan === 5 ? "font-mono" : ""}`}
                     >
-                      <span>{s.terisi.teks}</span>
+                      <span>
+                        <TeksKode teks={s.terisi.teks} />
+                      </span>
 
                       <div className="flex shrink-0 items-center gap-1">
                         {denganIndentasi && !s.terisi.terkunci && !statusBenar && (
