@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Compass,
   FolderTree,
+  HelpCircle,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -30,6 +31,11 @@ import {
   type PengaturanTema,
   type SkemaWarna,
 } from "@/lib/tema/pengelola-tema";
+import {
+  kunciPenyimpananPanduan,
+  PanduanPemula,
+  type TargetSorotanPanduan,
+} from "@/components/panduan/PanduanPemula";
 
 interface PropsKerangkaAplikasi {
   peran: "mahasiswa" | "admin";
@@ -81,6 +87,9 @@ export function KerangkaAplikasi({
   const router = useRouter();
   const [menuTerbuka, setMenuTerbuka] = useState(false);
   const [panelTemaTerbuka, setPanelTemaTerbuka] = useState(false);
+  const [panduanTerbuka, setPanduanTerbuka] = useState(false);
+  const [targetSorotanPanduan, setTargetSorotanPanduan] =
+    useState<TargetSorotanPanduan | null>(null);
   const [sedangKeluar, setSedangKeluar] = useState(false);
   const [pengaturan, setPengaturan] = useState<PengaturanTema>(PENGATURAN_BAWAAN);
   const tombolMenuRef = useRef<HTMLButtonElement>(null);
@@ -90,6 +99,38 @@ export function KerangkaAplikasi({
     setPengaturan(tersimpan);
     terapkanPengaturanTema(tersimpan);
   }, []);
+
+  // Buka panduan pemula otomatis saat pelajar pertama kali masuk di perangkat ini
+  useEffect(() => {
+    if (peran !== "mahasiswa") return;
+    // Tunggu identitas akun termuat (hindari pemicu ganda pada nama default "Pelajar" tanpa subLabel)
+    const pengenal = subLabelPengguna.trim() || (namaPengguna !== "Pelajar" ? namaPengguna.trim() : "");
+    if (!pengenal) return;
+    try {
+      const kunci = kunciPenyimpananPanduan(pengenal);
+      const sudahPernah = window.localStorage.getItem(kunci);
+      if (!sudahPernah) {
+        setPanduanTerbuka(true);
+      }
+    } catch {
+      // Abaikan bila localStorage tidak tersedia
+    }
+  }, [peran, subLabelPengguna, namaPengguna]);
+
+  const tutupPanduan = (tandaiSelesai: boolean) => {
+    setPanduanTerbuka(false);
+    setTargetSorotanPanduan(null);
+    if (tandaiSelesai && peran === "mahasiswa") {
+      const pengenal = subLabelPengguna.trim() || namaPengguna.trim();
+      if (pengenal) {
+        try {
+          window.localStorage.setItem(kunciPenyimpananPanduan(pengenal), "1");
+        } catch {
+          // Abaikan
+        }
+      }
+    }
+  };
 
   useEffect(() => {
     if (!menuTerbuka && !panelTemaTerbuka) return;
@@ -220,7 +261,14 @@ export function KerangkaAplikasi({
         )}
 
         {/* Daftar Navigasi Pil */}
-        <nav aria-label="Navigasi utama" className="tg-nav">
+        <nav
+          aria-label="Navigasi utama"
+          className={`tg-nav ${
+            !adalahMobile && targetSorotanPanduan === "nav-semua"
+              ? "rounded-[20px] p-1 ring-4 ring-[var(--tg-accent)]"
+              : ""
+          }`}
+        >
           {!ringkas && (
             <p className="tg-nav__sec">
               {peran === "admin" ? "Panel Pengelola" : "Jalur Belajar"}
@@ -237,6 +285,10 @@ export function KerangkaAplikasi({
                   : jalurSekarang === item.href ||
                     jalurSekarang.startsWith(`${item.href}/`);
             const Ikon = item.ikon;
+            const disorotPanduan =
+              !adalahMobile &&
+              targetSorotanPanduan === "nav-materi" &&
+              item.href === "/materi";
             return (
               <Link
                 key={item.href}
@@ -245,7 +297,9 @@ export function KerangkaAplikasi({
                 aria-current={aktif ? "page" : undefined}
                 aria-label={ringkas ? item.label : undefined}
                 title={ringkas ? item.label : undefined}
-                className={`tg-nav__item ${aktif ? "is-active" : ""}`}
+                className={`tg-nav__item ${aktif ? "is-active" : ""} ${
+                  disorotPanduan ? "ring-4 ring-[var(--tg-accent)]" : ""
+                }`}
               >
                 <Ikon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                 {!ringkas && <span className="truncate">{item.label}</span>}
@@ -300,6 +354,18 @@ export function KerangkaAplikasi({
               <Palette className="h-4 w-4" aria-hidden="true" />
             </button>
 
+            {peran === "mahasiswa" && (
+              <button
+                type="button"
+                onClick={() => setPanduanTerbuka(true)}
+                aria-label="Buka panduan pengenalan panel"
+                title="Panduan Panel"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-accent)] text-[#12241E] transition-opacity hover:opacity-90"
+              >
+                <HelpCircle className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+
             <span
               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-accent)] font-display text-xs font-extrabold text-[#12241E]"
               title={`${namaPengguna}${subLabelPengguna ? ` (${subLabelPengguna})` : ""}`}
@@ -320,7 +386,13 @@ export function KerangkaAplikasi({
             </button>
           </div>
         ) : (
-          <div className="mt-auto space-y-2.5 pt-2">
+          <div
+            className={`mt-auto space-y-2.5 pt-2 ${
+              !adalahMobile && targetSorotanPanduan === "bawah-pulau"
+                ? "rounded-[20px] p-1.5 ring-4 ring-[var(--tg-accent)]"
+                : ""
+            }`}
+          >
             {peran === "mahasiswa" && typeof persenProgres === "number" && (
               <div className="tg-plan">
                 <div className="space-y-1.5">
@@ -350,6 +422,20 @@ export function KerangkaAplikasi({
                   </Link>
                 </div>
               </div>
+            )}
+
+            {peran === "mahasiswa" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuTerbuka(false);
+                  setPanduanTerbuka(true);
+                }}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[var(--tg-accent-soft)] px-3 text-xs font-extrabold text-[var(--tg-ink)] transition-colors hover:bg-[var(--tg-accent)] hover:text-[#12241E]"
+              >
+                <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Panduan Panel &amp; Alur</span>
+              </button>
             )}
 
             {/* Baris Cepat Tema & Tampilan */}
@@ -431,9 +517,20 @@ export function KerangkaAplikasi({
         Lompat ke konten utama
       </a>
 
+      {/* Bilah Samping Pulau Mengambang Desktop (diangkat saat panduan menyorotnya) */}
       <div className="tg-app">
-        {/* Bilah Samping Pulau Mengambang Desktop */}
-        <aside className="tg-island hidden lg:flex">{isiPulau(false)}</aside>
+        <aside
+          className={`tg-island hidden lg:flex ${
+            panduanTerbuka &&
+            (targetSorotanPanduan === "nav-semua" ||
+              targetSorotanPanduan === "nav-materi" ||
+              targetSorotanPanduan === "bawah-pulau")
+              ? "relative z-[65]"
+              : ""
+          }`}
+        >
+          {isiPulau(false)}
+        </aside>
 
         {/* Laci Mobile */}
         {menuTerbuka && (
@@ -470,6 +567,17 @@ export function KerangkaAplikasi({
               </span>
             </Link>
             <div className="flex items-center gap-1.5">
+              {peran === "mahasiswa" && (
+                <button
+                  type="button"
+                  onClick={() => setPanduanTerbuka(true)}
+                  aria-label="Buka panduan pengenalan panel"
+                  title="Panduan Panel"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--tg-accent)] text-[#12241E]"
+                >
+                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -625,6 +733,15 @@ export function KerangkaAplikasi({
             </div>
           </div>
         </div>
+      )}
+      {/* Tur Panduan Pengenalan Panel untuk Pelajar Pemula */}
+      {peran === "mahasiswa" && (
+        <PanduanPemula
+          terbuka={panduanTerbuka}
+          namaPengguna={namaPengguna}
+          saatTutup={tutupPanduan}
+          saatUbahTarget={setTargetSorotanPanduan}
+        />
       )}
     </>
   );
