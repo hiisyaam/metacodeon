@@ -17,6 +17,8 @@ import type {
   KeadaanStrukturData,
 } from "@/lib/simulator/mesin-simulator";
 import { putarSuaraLangkah } from "@/lib/suara";
+import { TeksKode } from "@/components/kode/TeksKode";
+import { BarisKodeTersorot } from "@/components/kode/TampilanKodeVSCode";
 
 interface PropsVisualStruktur {
   state: KeadaanStrukturData;
@@ -246,7 +248,7 @@ export function PemutarVisualisasi({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
-          {frameAktif.langkahId} · {frameAktif.narasi.singkat}
+          Langkah {indeks + 1} · <TeksKode teks={frameAktif.narasi.singkat} />
         </p>
         <div className="flex items-center gap-2">
           <button
@@ -275,7 +277,9 @@ export function PemutarVisualisasi({
       />
 
       <div className="tg-inset p-4">
-        <p className="text-sm leading-relaxed text-[var(--tg-ink)]">{teksNarasi}</p>
+        <p className="text-sm leading-relaxed text-[var(--tg-ink)]">
+          <TeksKode teks={teksNarasi} />
+        </p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           {frames.length > 1 ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -343,8 +347,8 @@ export function PemutarVisualisasi({
             </span>
           )}
 
-          <code className="rounded-full bg-[#0F241D] px-3.5 py-1.5 font-mono text-xs text-[#F5CF47]">
-            {frameAktif.kodeTerkait}
+          <code className="rounded-[12px] border border-[#333333] bg-[#1e1e1e] px-3.5 py-1.5 font-mono text-xs">
+            <BarisKodeTersorot baris={frameAktif.kodeTerkait} bahasa="java" />
           </code>
         </div>
       </div>
