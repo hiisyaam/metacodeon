@@ -64,7 +64,10 @@ export default async function HalamanUtama() {
                 <span className="tg-chip tg-chip--ink font-mono">removeFirst()</span>
               </div>
               <p className="mt-3 font-display text-xl font-extrabold leading-tight text-[#12241E]">
-                Lihat ke mana head, tail, dan temp bergerak di setiap baris kode.
+                Lihat ke mana <code className="tg-inline-code">head</code>,{" "}
+                <code className="tg-inline-code">tail</code>, dan{" "}
+                <code className="tg-inline-code">temp</code> bergerak di setiap
+                baris kode.
               </p>
             </div>
 
@@ -114,9 +117,14 @@ export default async function HalamanUtama() {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 rounded-full bg-[#E9E3D5] px-4 py-2 font-mono text-xs text-[#12241E]">
-                head = head.next; // geser ke &quot;Tugas&quot;
-              </p>
+              <div className="mt-4 rounded-[12px] border border-[#333333] bg-[#1e1e1e] px-4 py-2.5 font-mono text-xs text-[#d4d4d4]">
+                <span className="text-[#9cdcfe]">head</span> ={" "}
+                <span className="text-[#9cdcfe]">head</span>.
+                <span className="text-[#9cdcfe]">next</span>;{" "}
+                <span className="italic text-[#7ec699]">
+                  {"// geser ke \"Tugas\""}
+                </span>
+              </div>
             </div>
 
             <p className="text-xs font-medium leading-relaxed text-[#2D443C]">
@@ -130,14 +138,14 @@ export default async function HalamanUtama() {
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-extrabold text-[var(--tg-ink)] sm:text-3xl">
-                Enam tahap di setiap ronde latihan
+                Latihan operasi inti lalu Uji Akhir 6 Tahapan
               </h2>
               <p className="mt-1 text-sm text-[var(--tg-ink-2)]">
-                Dimulai dari panduan penuh di Level 0, lalu bantuan dikurangi pelan-pelan sampai kamu menulis kode Java mandiri di Level 5.
+                Setiap topik langsung membimbingmu melatih 3 sampai 4 operasi inti secara berurutan, lalu ditutup Uji Akhir 6 Tahapan sampai kode Java lulus pengujian otomatis.
               </p>
             </div>
             <span className="tg-chip font-mono">
-              5 kelompok struktur data · Level 0 sampai 5
+              5 kelompok · 17 topik siap dipelajari
             </span>
           </div>
 

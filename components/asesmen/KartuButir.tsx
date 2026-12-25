@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { BlokKodeVSCode } from "@/components/kode/TampilanKodeVSCode";
+import { TeksKode } from "@/components/kode/TeksKode";
 
 export interface DataButirKlien {
   butirRondeId: string;
@@ -121,7 +123,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
     <div className="tg-inset space-y-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="tg-chip tg-chip--primary">
-          {butir.indikator.id} · {butir.indikator.teks}
+          {butir.indikator.teks}
         </span>
         {sudahBenar && (
           <span className="tg-chip tg-chip--good">
@@ -132,14 +134,17 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
       </div>
 
       <p className="font-display text-sm font-extrabold leading-relaxed text-[var(--tg-ink)]">
-        {butir.soal}
+        <TeksKode teks={butir.soal} />
       </p>
 
-      {/* Pseudocode untuk evaluasi algoritma */}
+      {/* Pseudocode untuk evaluasi algoritma dengan tampilan bergaya VS Code */}
       {butir.pseudocode && butir.pseudocode.length > 0 && (
-        <pre className="overflow-x-auto rounded-[16px] bg-[#0F241D] p-4 font-mono text-xs leading-relaxed text-[#F5F1E8]">
-          <code>{butir.pseudocode.join("\n")}</code>
-        </pre>
+        <BlokKodeVSCode
+          kode={butir.pseudocode.join("\n")}
+          namaBerkas="Pseudocode"
+          bahasa="pseudocode"
+          tampilkanSalin={false}
+        />
       )}
 
       {/* Pilihan ganda */}
@@ -169,7 +174,9 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                 >
                   {huruf}
                 </span>
-                <span className="pt-0.5">{o.teks}</span>
+                <span className="pt-0.5 leading-relaxed">
+                  <TeksKode teks={o.teks} />
+                </span>
               </button>
             );
           })}
@@ -180,7 +187,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
       {butir.bentukJawaban === "pilihan_jamak" && butir.opsi && (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-[var(--tg-ink-muted)]">
-            Pilih semua jawaban yang benar (bisa lebih dari satu):
+            Pilih semua jawaban yang benar (bisa lebih dari satu)
           </p>
           {butir.opsi.map((o) => {
             const dipilih = pilihanJamak.includes(o.id);
@@ -200,7 +207,9 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                   onChange={() => ubahPilihanJamak(o.id)}
                   className="h-4 w-4 accent-[var(--tg-primary)]"
                 />
-                <span>{o.teks}</span>
+                <span>
+                  <TeksKode teks={o.teks} />
+                </span>
               </label>
             );
           })}
@@ -214,7 +223,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
             htmlFor={`isian-${butir.butirRondeId}`}
             className="block text-xs font-bold text-[var(--tg-ink-muted)]"
           >
-            Tulis jawabanmu di bawah ini:
+            Tulis jawabanmu di bawah ini
           </label>
           <input
             id={`isian-${butir.butirRondeId}`}
@@ -222,7 +231,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
             value={teksIsian}
             disabled={sudahBenar}
             onChange={(e) => setTeksIsian(e.target.value)}
-            placeholder="Ketik jawaban singkat di sini..."
+            placeholder="Ketik jawaban singkat di sini"
             className="tg-input-pill bg-[var(--tg-surface)] font-mono"
           />
         </div>
@@ -240,7 +249,7 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] bg-[var(--tg-surface)] p-3.5"
               >
                 <span className="text-xs font-bold text-[var(--tg-ink)]">
-                  {kartu.teks}
+                  <TeksKode teks={kartu.teks} />
                 </span>
                 <div className="flex gap-1.5">
                   <button
@@ -270,40 +279,20 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
         </div>
       )}
 
-      {/* Pilih Nomor Baris Kode (I9 / I10) */}
+      {/* Pilih Nomor Baris Kode bergaya VS Code */}
       {butir.bentukJawaban === "nomor_baris" && butir.kodeBaris && (
-        <div className="overflow-hidden rounded-[18px] bg-[#0F241D] p-3">
-          <p className="px-2 pb-2 text-[11px] font-semibold text-[#9BE3B8]">
-            Klik atau tekan Enter pada nomor baris yang mengandung kesalahan:
-          </p>
-          <div className="space-y-0.5">
-            {butir.kodeBaris.map((baris, idx) => {
-              const no = idx + 1;
-              const aktif = barisDipilih === no;
-              return (
-                <button
-                  key={no}
-                  type="button"
-                  disabled={sudahBenar}
-                  onClick={() => setBarisDipilih(no)}
-                  className={`flex w-full items-start gap-3 rounded-[10px] px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
-                    aktif
-                      ? "bg-[#F5CF47] font-bold text-[#12241E]"
-                      : "text-[#F5F1E8] hover:bg-white/10"
-                  }`}
-                >
-                  <span className="w-6 shrink-0 select-none text-right opacity-70">
-                    {no}
-                  </span>
-                  <span className="whitespace-pre-wrap">{baris}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <BlokKodeVSCode
+          kode={butir.kodeBaris.join("\n")}
+          namaBerkas="PeriksaKode.java"
+          bahasa="java"
+          barisDipilih={barisDipilih}
+          saatPilihBaris={setBarisDipilih}
+          nonaktifPilih={sudahBenar}
+          labelAksiBaris="Klik atau tekan Enter pada nomor baris yang mengandung kesalahan"
+        />
       )}
 
-      {/* Umpan balik berlabel indikator */}
+      {/* Umpan balik */}
       {umpanBalik && (
         <div
           role="status"
@@ -319,16 +308,22 @@ export function KartuButir({ rondeId, butir, saatSelesai }: PropsKartuButir) {
             ) : (
               <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             )}
-            <div>
+            <div className="space-y-1">
               <p className="font-extrabold">
                 {umpanBalik.komponen} · {umpanBalik.aspek}
               </p>
-              <p className="mt-0.5 font-semibold">{umpanBalik.kalimat}</p>
+              <p className="font-semibold">
+                <TeksKode teks={umpanBalik.kalimat} />
+              </p>
               {umpanBalik.pertanyaanPemandu && (
-                <p className="mt-1 italic">{umpanBalik.pertanyaanPemandu}</p>
+                <p className="italic">
+                  <TeksKode teks={umpanBalik.pertanyaanPemandu} />
+                </p>
               )}
               {umpanBalik.penjelasan && (
-                <p className="mt-1">{umpanBalik.penjelasan}</p>
+                <p>
+                  <TeksKode teks={umpanBalik.penjelasan} />
+                </p>
               )}
             </div>
           </div>
