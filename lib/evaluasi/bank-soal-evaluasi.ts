@@ -120,20 +120,30 @@ export function hitungRingkasanNilaiEvaluasi(
 
   let skorPg = 0;
   let dijawabPg = 0;
+  let maksPgTerjawab = 0;
   let skorUraian = 0;
   let dijawabUraian = 0;
+  let maksUraianTerjawab = 0;
   let skorKinerja = 0;
   let dijawabKinerja = 0;
+  let maksKinerjaTerjawab = 0;
 
   const perMateri: Record<
     KelompokMateriEvaluasi,
-    { terjawab: number; total: number; skor: number; skorMaks: number }
+    {
+      terjawab: number;
+      total: number;
+      skor: number;
+      skorMaks: number;
+      skorMaksTerjawab: number;
+      nilaiPersen: number;
+    }
   > = {
-    "Linked List": { terjawab: 0, total: 0, skor: 0, skorMaks: 0 },
-    Queue: { terjawab: 0, total: 0, skor: 0, skorMaks: 0 },
-    Stack: { terjawab: 0, total: 0, skor: 0, skorMaks: 0 },
-    Tree: { terjawab: 0, total: 0, skor: 0, skorMaks: 0 },
-    Graph: { terjawab: 0, total: 0, skor: 0, skorMaks: 0 },
+    "Linked List": { terjawab: 0, total: 0, skor: 0, skorMaks: 0, skorMaksTerjawab: 0, nilaiPersen: 0 },
+    Queue: { terjawab: 0, total: 0, skor: 0, skorMaks: 0, skorMaksTerjawab: 0, nilaiPersen: 0 },
+    Stack: { terjawab: 0, total: 0, skor: 0, skorMaks: 0, skorMaksTerjawab: 0, nilaiPersen: 0 },
+    Tree: { terjawab: 0, total: 0, skor: 0, skorMaks: 0, skorMaksTerjawab: 0, nilaiPersen: 0 },
+    Graph: { terjawab: 0, total: 0, skor: 0, skorMaks: 0, skorMaksTerjawab: 0, nilaiPersen: 0 },
   };
 
   for (const soal of SEMUA_SOAL_EVALUASI) {
@@ -146,17 +156,29 @@ export function hitungRingkasanNilaiEvaluasi(
 
     slotMateri.terjawab += 1;
     slotMateri.skor += jawab.skor;
+    slotMateri.skorMaksTerjawab += soal.skorMaks;
 
     if (soal.kategori === "pilihan_ganda") {
       skorPg += jawab.skor;
       dijawabPg += 1;
+      maksPgTerjawab += soal.skorMaks;
     } else if (soal.kategori === "uraian") {
       skorUraian += jawab.skor;
       dijawabUraian += 1;
+      maksUraianTerjawab += soal.skorMaks;
     } else {
       skorKinerja += jawab.skor;
       dijawabKinerja += 1;
+      maksKinerjaTerjawab += soal.skorMaks;
     }
+  }
+
+  for (const kunci of Object.keys(perMateri) as KelompokMateriEvaluasi[]) {
+    const slot = perMateri[kunci];
+    slot.nilaiPersen =
+      slot.skorMaksTerjawab > 0
+        ? Math.round((slot.skor / slot.skorMaksTerjawab) * 100)
+        : 0;
   }
 
   return {
@@ -167,21 +189,29 @@ export function hitungRingkasanNilaiEvaluasi(
       terjawab: dijawabPg,
       skorMentah: skorPg,
       skorMaks: 100,
-      nilaiAkhir: Math.round((skorPg / 100) * 100),
+      skorMaksTerjawab: maksPgTerjawab,
+      nilaiAkhir: maksPgTerjawab > 0 ? Math.round((skorPg / maksPgTerjawab) * 100) : 0,
+      nilaiKeseluruhan: Math.round((skorPg / 100) * 100),
     },
     uraian: {
       total: DAFTAR_SOAL_URAIAN.length,
       terjawab: dijawabUraian,
       skorMentah: skorUraian,
       skorMaks: 50,
-      nilaiAkhir: Math.round((skorUraian / 50) * 100),
+      skorMaksTerjawab: maksUraianTerjawab,
+      nilaiAkhir:
+        maksUraianTerjawab > 0 ? Math.round((skorUraian / maksUraianTerjawab) * 100) : 0,
+      nilaiKeseluruhan: Math.round((skorUraian / 50) * 100),
     },
     kinerja: {
       total: DAFTAR_SOAL_KINERJA.length,
       terjawab: dijawabKinerja,
       skorMentah: skorKinerja,
       skorMaks: 50,
-      nilaiAkhir: Math.round((skorKinerja / 50) * 100),
+      skorMaksTerjawab: maksKinerjaTerjawab,
+      nilaiAkhir:
+        maksKinerjaTerjawab > 0 ? Math.round((skorKinerja / maksKinerjaTerjawab) * 100) : 0,
+      nilaiKeseluruhan: Math.round((skorKinerja / 50) * 100),
     },
     perMateri,
   };
