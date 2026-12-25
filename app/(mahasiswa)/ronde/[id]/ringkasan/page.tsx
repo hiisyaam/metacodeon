@@ -16,6 +16,15 @@ import {
   KepingStatus,
   UbinBento,
 } from "@/components/tangram/KomponenTangram";
+import { TeksKode } from "@/components/kode/TeksKode";
+import {
+  KAMUS_INDIKATOR,
+  type KodeIndikator,
+} from "@/lib/asesmen/mesin-asesmen";
+import {
+  formatLabelLevel,
+  labelStatusSesi,
+} from "@/lib/tampilan/label-mahasiswa";
 
 interface DataRingkasan {
   id: string;
@@ -102,7 +111,11 @@ export default function HalamanRingkasanRonde({
 
   if (memuat || !data) {
     return (
-      <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+      <KerangkaAplikasi
+        peran="mahasiswa"
+        namaPengguna={namaUser}
+        subLabelPengguna={subLabel}
+      >
         <UbinBento className="flex min-h-[60vh] items-center justify-center">
           <Loader2
             className="h-7 w-7 animate-spin text-[var(--tg-primary)]"
@@ -117,94 +130,111 @@ export default function HalamanRingkasanRonde({
   const levelBerikut = Math.min(5, data.level + 1);
 
   return (
-    <KerangkaAplikasi peran="mahasiswa" namaPengguna={namaUser} subLabelPengguna={subLabel}>
+    <KerangkaAplikasi
+      peran="mahasiswa"
+      namaPengguna={namaUser}
+      subLabelPengguna={subLabel}
+    >
       <div className="space-y-4">
         <KepalaHalaman
-          judul={`Ringkasan Ronde · ${data.operasi.nama}`}
-          subjudul={`${data.topik.nama} · Level ${data.level} · Konteks ${data.konteks}`}
+          judul={`Ringkasan Latihan · ${data.operasi.nama}`}
+          subjudul={`${data.topik.nama} · ${formatLabelLevel(data.level)} · ${data.konteks}`}
           aksi={
             <KepingStatus nada={data.status === "bersih" ? "good" : "warn"}>
-              Status Ronde: {data.status === "bersih" ? "Bersih" : "Dibantu"}
+              {labelStatusSesi(data.status)}
             </KepingStatus>
           }
         />
 
         <UbinBento className="p-6 sm:p-8">
           <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--tg-ink)] sm:text-3xl">
-            {dikuasai
-              ? `Keren! Level ${data.level} ${data.operasi.nama} sudah kamu kuasai.`
-              : data.status === "bersih"
-                ? "Mantap, ronde bersih bertambah!"
-                : "Ronde selesai! Coba lagi dengan varian baru supaya makin lancar."}
+            {dikuasai ? (
+              <TeksKode
+                teks={`Keren! Level ${data.level} untuk ${data.operasi.nama} sudah kamu kuasai.`}
+              />
+            ) : data.status === "bersih" ? (
+              "Mantap, sesi mandiri bertambah!"
+            ) : (
+              "Sesi selesai! Coba lagi dengan kasus baru supaya makin lancar."
+            )}
           </h2>
 
           {dikuasai && data.level < 5 && (
             <div className="flex items-center gap-3 rounded-[20px] bg-[var(--tg-good)] p-4 text-sm font-bold text-[var(--tg-on-accent)]">
               <Trophy className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>
-                Level {levelBerikut} sekarang sudah terbuka. Kamu bisa langsung
-                naik level atau ulangi Level {data.level} kapan saja.
+                {formatLabelLevel(levelBerikut)} sekarang sudah terbuka. Kamu
+                bisa langsung naik level atau ulangi Level {data.level} kapan
+                saja.
               </span>
             </div>
           )}
 
-          {/* Kartu progres & skor 2 komponen */}
+          {/* Kartu progres & skor 2 bidang */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="tg-inset p-4">
-              <span className="tg-caps">Ronde Bersih</span>
+              <span className="tg-caps">Sesi Mandiri</span>
               <p className="tg-num tg-num--md mt-1 text-[var(--tg-ink)]">
-                {data.progresUnit.rondeBersih}/{data.progresUnit.targetRondeBersih}
+                {data.progresUnit.rondeBersih} /{" "}
+                {data.progresUnit.targetRondeBersih}
               </p>
             </div>
             <div className="tg-inset p-4">
               <span className="tg-caps inline-flex items-center gap-1">
-                <Flame className="h-3.5 w-3.5 text-[#C94D34]" aria-hidden="true" />
-                <span>Streak</span>
+                <Flame
+                  className="h-3.5 w-3.5 text-[#C94D34]"
+                  aria-hidden="true"
+                />
+                <span>Beruntun</span>
               </span>
               <p className="tg-num tg-num--md mt-1 text-[var(--tg-ink)]">
-                {data.progresUnit.streak}/{data.progresUnit.targetStreak}
+                {data.progresUnit.streak} / {data.progresUnit.targetStreak}
               </p>
             </div>
             <div className="rounded-[20px] bg-[var(--tg-good)] p-4 text-[var(--tg-on-accent)]">
               <span className="tg-caps text-[var(--tg-ink-fixed)]">
-                K1 · Analisis &amp; Algoritma
+                Analisis &amp; Algoritma
               </span>
               <p className="tg-num tg-num--md mt-1">{data.rondeInfo.skorK1}</p>
             </div>
             <div className="rounded-[20px] bg-[var(--tg-accent)] p-4 text-[var(--tg-on-accent)]">
               <span className="tg-caps text-[var(--tg-ink-fixed)]">
-                K2 · Implementasi &amp; Debug
+                Implementasi &amp; Debugging
               </span>
               <p className="tg-num tg-num--md mt-1">{data.rondeInfo.skorK2}</p>
             </div>
           </div>
 
-          {/* Rincian butir dinilai */}
+          {/* Rincian keterampilan yang dinilai */}
           {data.rondeInfo.daftarSkorButir &&
             data.rondeInfo.daftarSkorButir.length > 0 && (
               <div className="tg-inset p-4">
-                <h3 className="tg-caps">Rincian Penilaian Indikator di Ronde Ini</h3>
+                <h3 className="tg-caps">
+                  Rincian Penilaian Keterampilan di Sesi Ini
+                </h3>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {data.rondeInfo.daftarSkorButir.map((b, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center justify-between rounded-[14px] bg-[var(--tg-surface)] px-3.5 py-2.5 text-xs"
-                    >
-                      <span className="font-semibold text-[var(--tg-ink)]">
-                        Tahap {b.tahapan} ·{" "}
-                        <span className="font-mono font-bold text-[var(--tg-ink)]">
-                          {b.indikatorId}
+                  {data.rondeInfo.daftarSkorButir.map((b, i) => {
+                    const meta =
+                      KAMUS_INDIKATOR[b.indikatorId as KodeIndikator];
+                    return (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between gap-3 rounded-[14px] bg-[var(--tg-surface)] px-3.5 py-2.5 text-xs"
+                      >
+                        <span className="font-semibold text-[var(--tg-ink)]">
+                          Tahap {b.tahapan} ·{" "}
+                          {meta ? meta.teks : "Pemecahan masalah"}
                         </span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-mono font-extrabold text-[var(--tg-ink)]">
-                        <CheckCircle2
-                          className="h-3.5 w-3.5 text-[var(--tg-primary)]"
-                          aria-hidden="true"
-                        />
-                        <span>{Math.round(b.skor * 100)}</span>
-                      </span>
-                    </div>
-                  ))}
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono font-extrabold text-[var(--tg-ink)]">
+                          <CheckCircle2
+                            className="h-3.5 w-3.5 text-[var(--tg-link-accent)]"
+                            aria-hidden="true"
+                          />
+                          <span>{Math.round(b.skor * 100)}</span>
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -228,7 +258,7 @@ export default function HalamanRingkasanRonde({
                 className="tg-btn tg-btn--accent"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
-                <span>Ronde Berikutnya (Varian Baru)</span>
+                <span>Latihan Berikutnya (Kasus Baru)</span>
               </button>
             )}
 
