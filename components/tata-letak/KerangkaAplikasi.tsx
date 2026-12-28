@@ -5,8 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
-  ClipboardCheck,
-  Compass,
   FolderTree,
   HelpCircle,
   LayoutDashboard,
@@ -46,32 +44,20 @@ interface PropsKerangkaAplikasi {
   children: React.ReactNode;
 }
 
-/** Logo geometris 4-keping gaya Tangram untuk identitas Metacodeon */
+/** Logo resmi Metacodeon (WebP 512x512 resolusi tinggi, 13 KB) */
 export function LogoMetacodeon() {
   return (
-    <svg
-      viewBox="0 0 512 512"
-      className="h-9 w-9 shrink-0"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logo-metacodeon.webp"
+      alt=""
+      width={36}
+      height={36}
+      decoding="async"
+      fetchPriority="high"
+      className="h-9 w-9 shrink-0 rounded-[9px] object-contain"
       aria-hidden="true"
-    >
-      <rect width="512" height="512" rx="124" fill="var(--tg-primary)" />
-      <path
-        fill="#F5F1E8"
-        d="M148.18 122.73A18 18 0 0 1 160.91 92L351.09 92A18 18 0 0 1 363.82 122.73L268.73 217.82A18 18 0 0 1 243.27 217.82Z"
-      />
-      <path
-        fill="#F6D75E"
-        d="M92 160.91A18 18 0 0 1 122.73 148.18L217.82 243.27A18 18 0 0 1 217.82 268.73L122.73 363.82A18 18 0 0 1 92 351.09Z"
-      />
-      <path
-        fill="#C6E9D0"
-        d="M389.27 148.18A18 18 0 0 1 420 160.91L420 241.09A18 18 0 0 1 414.73 253.82L253.82 414.73A18 18 0 0 1 241.09 420L160.91 420A18 18 0 0 1 148.18 389.27Z"
-      />
-      <path
-        fill="#F26A4B"
-        d="M389.27 330.18A18 18 0 0 1 420 342.91L420 402A18 18 0 0 1 402 420L342.91 420A18 18 0 0 1 330.18 389.27Z"
-      />
-    </svg>
+    />
   );
 }
 
@@ -79,8 +65,6 @@ export function KerangkaAplikasi({
   peran,
   namaPengguna,
   subLabelPengguna,
-  persenProgres,
-  ringkasProgresTeks,
   children,
 }: PropsKerangkaAplikasi) {
   const jalurSekarang = usePathname();
@@ -196,8 +180,6 @@ export function KerangkaAplikasi({
         ]
       : [
           { href: "/materi", label: "Daftar Materi", ikon: BookOpen },
-          { href: "/pemanasan", label: "Pemanasan Pointer", ikon: Compass },
-          { href: "/evaluasi", label: "Bank 40 Soal", ikon: ClipboardCheck },
           { href: "/progres", label: "Progres & Rapor", ikon: TrendingUp },
         ];
 
@@ -294,6 +276,9 @@ export function KerangkaAplikasi({
                 ? jalurSekarang === "/admin"
                 : item.href === "/materi"
                   ? jalurSekarang === "/materi" ||
+                    jalurSekarang.startsWith("/materi/") ||
+                    jalurSekarang === "/pemanasan" ||
+                    jalurSekarang.startsWith("/pemanasan/") ||
                     jalurSekarang.startsWith("/topik/") ||
                     jalurSekarang.startsWith("/uji-akhir/")
                   : jalurSekarang === item.href ||
@@ -322,20 +307,9 @@ export function KerangkaAplikasi({
           })}
         </nav>
 
-        {/* Bagian Bawah Pulau: Progres + Kontrol Tema + Profil */}
+        {/* Bagian Bawah Pulau: Kontrol Tema + Profil */}
         {ringkas ? (
           <div className="mt-auto flex flex-col items-center gap-2 border-t border-[var(--tg-line-2)] pt-3">
-            {peran === "mahasiswa" && typeof persenProgres === "number" && (
-              <Link
-                href="/progres"
-                aria-label={`Progres belajar ${persenProgres}%`}
-                title={`Progres belajar ${persenProgres}%`}
-                className="inline-flex h-10 w-12 items-center justify-center rounded-full bg-[var(--tg-good)] font-display text-xs font-extrabold text-[#12241E] transition-opacity hover:opacity-90"
-              >
-                {persenProgres}%
-              </Link>
-            )}
-
             <button
               type="button"
               onClick={() =>
@@ -407,37 +381,6 @@ export function KerangkaAplikasi({
                 : ""
             }`}
           >
-            {peran === "mahasiswa" && typeof persenProgres === "number" && (
-              <div className="tg-plan">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span>Progres Belajarmu</span>
-                    <span className="tg-num text-sm">{persenProgres}%</span>
-                  </div>
-                  {ringkasProgresTeks && (
-                    <p className="text-xs text-[var(--tg-ink-2)]">
-                      {ringkasProgresTeks}
-                    </p>
-                  )}
-                  <div className="tg-track tg-track--thin mt-1">
-                    <span
-                      className="tg-track__fill tg-track__fill--ink"
-                      style={{
-                        width: `${Math.min(100, Math.max(0, persenProgres))}%`,
-                      }}
-                    />
-                  </div>
-                  <Link
-                    href="/progres"
-                    onClick={() => setMenuTerbuka(false)}
-                    className="inline-block pt-0.5 text-xs font-bold underline-offset-2 hover:underline"
-                  >
-                    Lihat rapor lengkap
-                  </Link>
-                </div>
-              </div>
-            )}
-
             {peran === "mahasiswa" && (
               <button
                 type="button"

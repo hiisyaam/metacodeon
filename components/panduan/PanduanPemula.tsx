@@ -8,13 +8,11 @@ import {
   Award,
   BookOpen,
   CheckCircle2,
-  ClipboardCheck,
   Compass,
   HelpCircle,
   Layers,
   Palette,
   Play,
-  Sparkles,
   TrendingUp,
   X,
 } from "lucide-react";
@@ -119,7 +117,7 @@ export function PanduanPemula({
         <div className="flex items-center justify-between gap-3 border-b border-[var(--tg-line-2)] px-5 py-4 sm:px-7">
           <div className="flex items-center gap-2.5">
             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-accent)] text-[#12241E]">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <Compass className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
               <p className="tg-caps">Panduan Pemula Metacodeon</p>
@@ -177,8 +175,8 @@ export function PanduanPemula({
                 {[
                   {
                     no: "1",
-                    judul: "Pemanasan Pointer",
-                    isi: "Latihan ringan membiasakan cara baca node, head, tail, dan next.",
+                    judul: "Pilih Kelompok Materi",
+                    isi: "Buka salah satu dari 5 materi utama (Linked List hingga Graph). Pemanasan Pointer tersedia di awal materi Linked List.",
                     ikon: Compass,
                   },
                   {
@@ -222,17 +220,17 @@ export function PanduanPemula({
             </div>
           )}
 
-          {/* LANGKAH 2: PENGENALAN 4 PANEL MENU NAVIGASI */}
+          {/* LANGKAH 2: PENGENALAN 2 MENU NAVIGASI */}
           {langkah === 1 && (
             <div className="space-y-4">
               <h2
                 id="judul-panduan-pemula"
                 className="font-display text-2xl font-extrabold tracking-tight text-[var(--tg-ink)]"
               >
-                Kenali 4 Panel di Menu Navigasi
+                Kenali 2 Menu di Bilah Navigasi
               </h2>
               <p className="text-sm tg-prosa text-[var(--tg-ink-2)]">
-                Di bilah samping kiri (atau tombol menu di pojok kanan atas pada layar HP), kamu akan menemukan empat panel utama:
+                Di bilah samping kiri (atau tombol menu di pojok kanan atas pada layar ponsel), hanya ada dua menu utama agar kamu tetap fokus belajar:
               </p>
 
               <div className="space-y-2.5">
@@ -240,25 +238,13 @@ export function PanduanPemula({
                   {
                     nama: "Daftar Materi",
                     badge: "Menu Utama",
-                    isi: "Berisi 5 kelompok materi (Linked List, Queue, Stack, Tree, Graph) dengan 17 topik lengkap. Pilih topik yang sedang kamu pelajari dari sini.",
+                    isi: "Menampilkan 5 kotak materi utama (Linked List, Queue, Stack, Tree, dan Graph). Klik salah satu kotak untuk melihat peta sub-materi di dalamnya, termasuk Pemanasan Pointer di dalam Linked List.",
                     ikon: BookOpen,
-                  },
-                  {
-                    nama: "Pemanasan Pointer",
-                    badge: "Disarankan di Awal",
-                    isi: "Latihan pemanasan singkat mengenai cara kerja referensi objek dan pointer di Java. Sangat membantu dikerjakan di awal agar kamu tidak keliru saat memanipulasi pointer pada operasi utama.",
-                    ikon: Compass,
-                  },
-                  {
-                    nama: "Bank 40 Soal",
-                    badge: "Evaluasi Tambahan",
-                    isi: "Kumpulan soal evaluasi per kelompok materi. Nilaimu dihitung proporsional berdasarkan materi yang kamu kerjakan.",
-                    ikon: ClipboardCheck,
                   },
                   {
                     nama: "Progres & Rapor",
                     badge: "Pantau Nilai",
-                    isi: "Menampilkan ringkasan nilai pemecahan masalah, capaian setiap indikator, dan daftar topik yang sudah tuntas.",
+                    isi: "Menampilkan ringkasan nilai dari Uji Akhir 6 Tahapan, perkembangan kemampuanmu di setiap bidang, dan daftar topik yang sudah tuntas.",
                     ikon: TrendingUp,
                   },
                 ].map((panel) => {
@@ -350,34 +336,20 @@ export function PanduanPemula({
             </div>
           )}
 
-          {/* LANGKAH 4: PANEL PROGRES, TEMA, & BANTUAN */}
+          {/* LANGKAH 4: TEMA NYAMAN & TOMBOL BANTUAN */}
           {langkah === 3 && (
             <div className="space-y-4">
               <h2
                 id="judul-panduan-pemula"
                 className="font-display text-2xl font-extrabold tracking-tight text-[var(--tg-ink)]"
               >
-                Panel Progres, Tema Nyaman, &amp; Tombol Bantuan
+                Pengaturan Tema &amp; Tombol Bantuan
               </h2>
               <p className="text-sm tg-prosa text-[var(--tg-ink-2)]">
-                Di bagian bawah menu samping, ada tiga kontrol berguna yang bisa kamu pakai kapan saja selama sesi belajar:
+                Di bagian bawah menu samping, ada dua kontrol yang bisa kamu pakai kapan saja selama sesi belajar:
               </p>
 
               <div className="space-y-2.5">
-                <div className="tg-inset flex items-start gap-3 p-4">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-good)] text-[#12241E]">
-                    <TrendingUp className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="space-y-1">
-                    <p className="font-display text-sm font-extrabold text-[var(--tg-ink)]">
-                      Kartu Progres Belajar
-                    </p>
-                    <p className="text-xs leading-relaxed text-[var(--tg-ink-2)]">
-                      Menunjukkan persentase ketuntasanmu secara real-time. Semua jawaban dan nilaimu otomatis tersimpan di akunmu.
-                    </p>
-                  </div>
-                </div>
-
                 <div className="tg-inset flex items-start gap-3 p-4">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--tg-surface)] text-[var(--tg-ink)]">
                     <Palette className="h-4 w-4" aria-hidden="true" />
@@ -424,18 +396,18 @@ export function PanduanPemula({
                   Kamu sudah siap mencoba Metacodeon!
                 </h2>
                 <p className="mt-2 text-sm tg-prosa text-[#2D443C]">
-                  Saran terbaik untuk pertama kali: kerjakan Pemanasan Pointer sebentar, lalu buka Daftar Materi dan pilih topik yang ingin dipelajari (misalnya Singly Linked List).
+                  Saran untuk pertama kali: buka materi Linked List, selesaikan Pemanasan Pointer di dalamnya, lalu lanjut ke Singly Linked List.
                 </p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => pergiKe("/pemanasan")}
+                  onClick={() => pergiKe("/materi/LL")}
                   className="tg-btn tg-btn--primary w-full"
                 >
                   <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Mulai dari Pemanasan Pointer</span>
+                  <span>Buka Materi Linked List</span>
                 </button>
                 <button
                   type="button"
@@ -443,7 +415,7 @@ export function PanduanPemula({
                   className="tg-btn tg-btn--accent w-full"
                 >
                   <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Langsung ke Daftar Materi</span>
+                  <span>Lihat 5 Daftar Materi</span>
                 </button>
               </div>
             </div>
