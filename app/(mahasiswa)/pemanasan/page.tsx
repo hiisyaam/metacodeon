@@ -20,6 +20,11 @@ import {
 } from "@/components/tangram/KomponenTangram";
 import { BlokKodeVSCode } from "@/components/kode/TampilanKodeVSCode";
 import { TeksKode } from "@/components/kode/TeksKode";
+import {
+  BreadcrumbMateri,
+  PetaMiniSubMateri,
+  type ItemPetaMini,
+} from "@/components/materi/NavigasiMateri";
 import type { SimulasiPointerMini } from "@/lib/pemanasan/katalog-pemanasan";
 
 interface SoalKlien {
@@ -47,6 +52,7 @@ interface DataPemanasan {
     percobaan: number;
     selesaiPada: string | null;
   } | null;
+  topikLinkedList?: { kode: string; nama: string; selesai: boolean }[];
 }
 
 interface HasilPeriksa {
@@ -190,6 +196,26 @@ export default function HalamanPemanasanPointer() {
     Boolean(jawaban[s.id]),
   );
 
+  const daftarPetaLinkedList: ItemPetaMini[] = [
+    {
+      kode: "PEMANASAN",
+      nama: "Pemanasan Pointer",
+      href: "/pemanasan",
+      selesai: Boolean(data.progres?.lulus),
+      adalahPemanasan: true,
+    },
+    ...(data.topikLinkedList || [
+      { kode: "TP-SLL", nama: "Singly Linked List", selesai: false },
+      { kode: "TP-DLL", nama: "Doubly Linked List", selesai: false },
+      { kode: "TP-CLL", nama: "Circular Linked List", selesai: false },
+    ]).map((t) => ({
+      kode: t.kode,
+      nama: t.nama,
+      href: `/topik/${t.kode}`,
+      selesai: Boolean(t.selesai),
+    })),
+  ];
+
   return (
     <KerangkaAplikasi
       peran="mahasiswa"
@@ -197,23 +223,43 @@ export default function HalamanPemanasanPointer() {
       subLabelPengguna={subLabel}
     >
       <div className="space-y-4">
-        <KepalaHalaman
-          judul={data.modul.judul}
-          subjudul={data.modul.ringkasan}
-          aksi={
-            <>
-              <Link href="/materi" className="tg-btn tg-btn--surface tg-btn--sm">
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Daftar Materi</span>
-              </Link>
-              {data.progres?.lulus && (
-                <KepingStatus nada="good">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Lulus Pemanasan ({data.progres.skor}%)</span>
-                </KepingStatus>
-              )}
-            </>
-          }
+        <div className="space-y-2">
+          <BreadcrumbMateri
+            item={[
+              { label: "Daftar Materi", href: "/materi" },
+              { label: "Linked List", href: "/materi/LL" },
+              { label: "Pemanasan Pointer" },
+            ]}
+          />
+
+          <KepalaHalaman
+            judul={data.modul.judul}
+            subjudul={data.modul.ringkasan}
+            aksi={
+              <>
+                <Link
+                  href="/materi/LL"
+                  className="tg-btn tg-btn--surface tg-btn--sm"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Linked List</span>
+                </Link>
+                {data.progres?.lulus && (
+                  <KepingStatus nada="good">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Lulus Pemanasan ({data.progres.skor}%)</span>
+                  </KepingStatus>
+                )}
+              </>
+            }
+          />
+        </div>
+
+        <PetaMiniSubMateri
+          kelompokNama="Linked List"
+          kelompokHref="/materi/LL"
+          kodeAktif="PEMANASAN"
+          daftar={daftarPetaLinkedList}
         />
 
         {/* Bagian 1: Simulasi Interaktif Pointer */}

@@ -7,6 +7,10 @@ import {
   SEMUA_JALUR_TOPIK,
 } from "@/lib/konten/katalog-jalur-lengkap";
 import { ambilPengantarLengkapTopik } from "@/lib/konten/pengantar-materi";
+import {
+  ambilProfilPedagogiTopik,
+  hitungEstimasiDurasiMenit,
+} from "@/lib/konten/pedagogi-topik";
 
 interface CatatanGrindingDb {
   modul_kode: string;
@@ -44,11 +48,35 @@ export async function GET(
     );
   }
 
+  const profilPedagogi = ambilProfilPedagogiTopik(jalur.kode);
+  const kodeModulPrasyarat: string[] = [];
+  if (profilPedagogi?.butuhPemanasanPointer) {
+    kodeModulPrasyarat.push("PEMANASAN-POINTER-NODE");
+  }
+  for (const p of profilPedagogi?.prasyaratTopik || []) {
+    const jalurPrasyarat = ambilJalurTopik(p.kode);
+    if (jalurPrasyarat) {
+      kodeModulPrasyarat.push(
+        ...jalurPrasyarat.operasiInti.map((o) => `GRINDING::${p.kode}::${o.kode}`),
+        `UJIAKHIR::${p.kode}`,
+      );
+    }
+  }
+
+  const topikSamaKelompokRaw = SEMUA_JALUR_TOPIK.filter(
+    (t) => t.kelompokKode === jalur.kelompokKode,
+  ).sort((a, b) => a.urutanTopik - b.urutanTopik);
+
   const supabase = await createClient();
-  const kodeModulDicari = [
-    ...jalur.operasiInti.map((op) => `GRINDING::${jalur.kode}::${op.kode}`),
-    `UJIAKHIR::${jalur.kode}`,
-  ];
+  const kodeModulDicari = Array.from(
+    new Set([
+      ...jalur.operasiInti.map((op) => `GRINDING::${jalur.kode}::${op.kode}`),
+      `UJIAKHIR::${jalur.kode}`,
+      ...topikSamaKelompokRaw.map((t) => `UJIAKHIR::${t.kode}`),
+      ...(jalur.kelompokKode === "LL" ? ["PEMANASAN-POINTER-NODE"] : []),
+      ...kodeModulPrasyarat,
+    ]),
+  );
 
   let catatan: CatatanGrindingDb[] = [];
   if (auth.pengguna.mahasiswaId) {
@@ -119,14 +147,61 @@ export async function GET(
   const langkahSelesai = jumlahOpSelesai + (recUji?.lulus ? 1 : 0);
 
   const topikBerikut = ambilTopikBerikutnya(jalur.kode);
-  const topikKelompokSama = SEMUA_JALUR_TOPIK.filter(
-    (t) => t.kelompokKode === jalur.kelompokKode,
-  ).map((t) => ({ kode: t.kode, nama: t.nama }));
+  const topikKelompokSama = topikSamaKelompokRaw.map((t) => ({
+    kode: t.kode,
+    nama: t.nama,
+    selesai: Boolean(petaCatatan.get(`UJIAKHIR::${t.kode}`)?.lulus),
+  }));
+  const pemanasanPointerLulus = Boolean(
+    petaCatatan.get("PEMANASAN-POINTER-NODE")?.lulus,
+  );
 
   const pengantarLengkap = ambilPengantarLengkapTopik(
     jalur.kode,
     jalur.kelompokKode,
   );
+
+  // Hitung prasyarat 2 tingkat yang BELUM terpenuhi (kosong bila semua sudah tuntas)
+  const prasyaratBelumTerpenuhi: {
+    tipe: "fundamental" | "topik";
+    kode: string;
+    nama: string;
+    href: string;
+    alasan: string;
+  }[] = [];
+
+  if (profilPedagogi?.butuhPemanasanPointer) {
+    const pemRec = petaCatatan.get("PEMANASAN-POINTER-NODE");
+    if (!pemRec?.lulus) {
+      prasyaratBelumTerpenuhi.push({
+        tipe: "fundamental",
+        kode: "PEMANASAN-POINTER-NODE",
+        nama: "Pemanasan Pointer & Node",
+        href: "/pemanasan",
+        alasan:
+          profilPedagogi.alasanPemanasanPointer ||
+          "Memahami referensi objek, alamat memori, dan null sebelum memanipulasi pointer.",
+      });
+    }
+  }
+
+  for (const p of profilPedagogi?.prasyaratTopik || []) {
+    const jalurPrasyarat = ambilJalurTopik(p.kode);
+    if (!jalurPrasyarat) continue;
+    const ujiPrasyaratLulus = Boolean(petaCatatan.get(`UJIAKHIR::${p.kode}`)?.lulus);
+    const semuaOpPrasyaratLulus = jalurPrasyarat.operasiInti.every((o) =>
+      Boolean(petaCatatan.get(`GRINDING::${p.kode}::${o.kode}`)?.lulus),
+    );
+    if (!ujiPrasyaratLulus && !semuaOpPrasyaratLulus) {
+      prasyaratBelumTerpenuhi.push({
+        tipe: "topik",
+        kode: p.kode,
+        nama: p.nama,
+        href: `/topik/${p.kode}`,
+        alasan: p.alasan,
+      });
+    }
+  }
 
   return NextResponse.json({
     topik: {
@@ -139,6 +214,17 @@ export async function GET(
       kerangkaKelasJava: jalur.kerangkaKelasJava,
       pengantarMateri: jalur.pengantarMateri,
       pengantarLengkap,
+      pedagogi: profilPedagogi
+        ? {
+            nomorUrut: profilPedagogi.nomorUrut,
+            peranPedagogis: profilPedagogi.peranPedagogis,
+            kompetensiRingkas: profilPedagogi.kompetensiRingkas,
+            tujuanPembelajaran: profilPedagogi.tujuanPembelajaran,
+            posisiPeta: profilPedagogi.posisiPeta,
+            estimasiMenit: hitungEstimasiDurasiMenit(daftarOperasiPublik.length),
+            prasyaratBelumTerpenuhi,
+          }
+        : null,
       persenTuntas: Math.round((langkahSelesai / totalLangkah) * 100),
       jumlahOpSelesai,
       totalOperasi: daftarOperasiPublik.length,
@@ -158,6 +244,7 @@ export async function GET(
       tahapanSekarang: detailUji.tahapanSekarang ?? 1,
     },
     topikKelompokSama,
+    pemanasanPointerLulus,
     topikBerikut: topikBerikut
       ? { kode: topikBerikut.kode, nama: topikBerikut.nama }
       : null,

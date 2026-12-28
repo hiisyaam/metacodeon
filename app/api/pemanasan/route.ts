@@ -5,6 +5,7 @@ import {
   ambilModulPemanasan,
   periksaJawabanPemanasan,
 } from "@/lib/pemanasan/katalog-pemanasan";
+import { ambilDaftarTopikPerKelompok } from "@/lib/konten/katalog-jalur-lengkap";
 
 export async function GET() {
   const auth = await periksaOtorisasiPengguna();
@@ -16,29 +17,38 @@ export async function GET() {
   }
 
   const modul = ambilModulPemanasan();
+  const daftarTopikLL = ambilDaftarTopikPerKelompok("LL");
   let progres: {
     skor: number;
     lulus: boolean;
     percobaan: number;
     selesaiPada: string | null;
   } | null = null;
+  const statusTopikLL = new Map<string, boolean>();
 
   if (auth.pengguna.mahasiswaId) {
     const supabase = await createClient();
+    const kodeDicari = [
+      modul.kode,
+      ...daftarTopikLL.map((t) => `UJIAKHIR::${t.kode}`),
+    ];
     const { data } = await supabase
       .from("progres_pemanasan")
-      .select("skor, lulus, percobaan, selesai_pada")
+      .select("modul_kode, skor, lulus, percobaan, selesai_pada")
       .eq("mahasiswa_id", auth.pengguna.mahasiswaId)
-      .eq("modul_kode", modul.kode)
-      .maybeSingle();
+      .in("modul_kode", kodeDicari);
 
-    if (data) {
-      progres = {
-        skor: data.skor,
-        lulus: data.lulus,
-        percobaan: data.percobaan,
-        selesaiPada: data.selesai_pada,
-      };
+    for (const row of data || []) {
+      if (row.modul_kode === modul.kode) {
+        progres = {
+          skor: row.skor,
+          lulus: row.lulus,
+          percobaan: row.percobaan,
+          selesaiPada: row.selesai_pada,
+        };
+      } else if (row.modul_kode.startsWith("UJIAKHIR::")) {
+        statusTopikLL.set(row.modul_kode.replace("UJIAKHIR::", ""), Boolean(row.lulus));
+      }
     }
   }
 
@@ -61,6 +71,11 @@ export async function GET() {
       })),
     },
     progres,
+    topikLinkedList: daftarTopikLL.map((t) => ({
+      kode: t.kode,
+      nama: t.nama,
+      selesai: Boolean(statusTopikLL.get(t.kode)),
+    })),
   });
 }
 

@@ -138,6 +138,7 @@ function bangunResponsPublik(
     topik: {
       kode: jalur.kode,
       nama: jalur.nama,
+      kelompokKode: jalur.kelompokKode,
       kelompokNama: jalur.kelompokNama,
     },
     semuaGrindingSelesai,
@@ -552,13 +553,23 @@ export async function POST(
     // Validasi syarat selesai tiap tahap
     if (dariTahap === 1 && !state.butir[ua.soalTahap1.id]?.selesai) {
       return NextResponse.json(
-        { galat: { kode: "BELUM_SELESAI", pesan: "Jawab dulu cek konsep Tahap 1 sampai benar ya." } },
+        {
+          galat: {
+            kode: "BELUM_SELESAI",
+            pesan: "Silakan jawab soal pemahaman studi kasus pada Tahap 1 hingga benar terlebih dahulu.",
+          },
+        },
         { status: 409 },
       );
     }
     if (dariTahap === 2 && !state.butir[ua.soalTahap2.id]?.selesai) {
       return NextResponse.json(
-        { galat: { kode: "BELUM_SELESAI", pesan: "Jawab dulu soal trace visualisasi Tahap 2 sampai benar." } },
+        {
+          galat: {
+            kode: "BELUM_SELESAI",
+            pesan: "Silakan selesaikan soal pengamatan alur data pada Tahap 2 terlebih dahulu.",
+          },
+        },
         { status: 409 },
       );
     }
@@ -568,13 +579,23 @@ export async function POST(
         !state.butir[ua.soalTahap3I2.id]?.selesai)
     ) {
       return NextResponse.json(
-        { galat: { kode: "BELUM_SELESAI", pesan: "Selesaikan kedua soal studi kasus di Tahap 3 dulu." } },
+        {
+          galat: {
+            kode: "BELUM_SELESAI",
+            pesan: "Silakan selesaikan kedua soal analisis input dan output pada Tahap 3 terlebih dahulu.",
+          },
+        },
         { status: 409 },
       );
     }
     if (dariTahap === 4 && !state.tahap4Selesai) {
       return NextResponse.json(
-        { galat: { kode: "BELUM_SELESAI", pesan: "Susun langkah identifikasi masalah sampai benar dulu." } },
+        {
+          galat: {
+            kode: "BELUM_SELESAI",
+            pesan: "Silakan susun urutan langkah solusi pada Tahap 4 hingga benar terlebih dahulu.",
+          },
+        },
         { status: 409 },
       );
     }
@@ -583,7 +604,12 @@ export async function POST(
       (!state.tahap5Selesai || !state.butir[ua.soalEvaluasiAlgoritma.id]?.selesai)
     ) {
       return NextResponse.json(
-        { galat: { kode: "BELUM_SELESAI", pesan: "Selesaikan susun pseudocode dan evaluasi algoritma di Tahap 5." } },
+        {
+          galat: {
+            kode: "BELUM_SELESAI",
+            pesan: "Silakan lengkapi susunan pseudocode dan soal pemeriksaan algoritma pada Tahap 5 terlebih dahulu.",
+          },
+        },
         { status: 409 },
       );
     }
@@ -601,7 +627,7 @@ export async function POST(
             galat: {
               kode: "BELUM_SELESAI",
               pesan:
-                "Selesaikan cek variabel, jalankan kode Java hingga lulus semua uji, dan jawab 3 soal pengujian program di Tahap 6.",
+                "Silakan selesaikan pemilihan variabel, jalankan kode Java hingga semua uji lulus, dan jawab ketiga soal pengujian program pada Tahap 6.",
             },
           },
           { status: 409 },
